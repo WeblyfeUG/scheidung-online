@@ -7,7 +7,8 @@ const STANDARD = {
   antwortzeiten: { anfrage: '48 Stunden', kosten: '2 Werktage' },
   mail: { absender: process.env.MAIL_FROM || 'Kanzlei Janine D. Wagner <kanzlei@scheidung-online.de>', empfaenger_intern: process.env.MAIL_INTERN || '', termin_link: '' },
   ki: { aktiv: true, pseudonymisiert: true },
-  erinnerungen: { erste_tage: 3, zweite_tage: 7 },
+  // Abstimmung 02.12.2026: erste Erinnerung nach etwa einer Woche, zweite nach zwei Wochen
+  erinnerungen: { erste_tage: 7, zweite_tage: 14 },
   // Testbetrieb: Mandat ohne Widerrufsbelehrung/Gebührenhinweis anbieten (fehlende Texte werden als TESTDOKUMENT markiert)
   test: { mandat_ohne_texte: false },
   kanzlei: {

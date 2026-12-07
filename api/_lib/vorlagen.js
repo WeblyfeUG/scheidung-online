@@ -1,5 +1,5 @@
 /* ============================================================
-   Vorlagen (so_vorlagen): E-Mails A1.1–A1.10 + Absage und die
+   Vorlagen (so_vorlagen): E-Mails A1.1–A1.10 (+ A1.9a, A1.tj) + Absage und die
    Dokumenttexte für das Mandat (DOK.*). Standardtexte im Code
    (wörtlich aus dem Design „Mandant“), Änderungen aus dem HQ (B5)
    überschreiben sie. Platzhalter {{feld}}, Sonderzeilen:
@@ -28,19 +28,25 @@ const STANDARD = [
     text: 'Guten Tag {{as_anrede}},\n\nvor einigen Tagen haben wir Ihnen den Link zu Mandat und Fragebogen gesendet. Damit wir Ihren Antrag vorbereiten können, fehlt noch:\n\n{{fehlend}}\n\nSie können jederzeit genau dort weitermachen, wo Sie aufgehört haben.\n\n[button: Weitermachen | {{link_mandat}}]' },
   { id: 'A1.5', name: 'Kostenübersicht', automatisch: false,
     betreff: 'Ihre voraussichtlichen Kosten – eine Orientierung',
-    text: 'Guten Tag {{as_anrede}},\n\n{{persoenlicher_text}}\n\nGrundlage ist der Gegenstandswert, der sich aus dem dreifachen gemeinsamen Nettoeinkommen und den Rentenanrechten ergibt.\n\n[tabelle]\n\n[hinweis: Unverbindliche Orientierung nach RVG und FamGKG. Die endgültige Festsetzung nimmt das Gericht vor. Bei geringem Einkommen kann Verfahrenskostenhilfe in Betracht kommen – sprechen Sie uns gern an.]' },
+    text: 'Guten Tag {{as_anrede}},\n\n{{persoenlicher_text}}\n\nGrundlage ist der Gegenstandswert, der sich aus dem dreifachen gemeinsamen Nettoeinkommen zuzüglich einer Pauschale von 1.000 € für den Versorgungsausgleich ergibt.\n\n[tabelle]\n\n[hinweis: Unverbindliche Orientierung nach RVG und FamGKG. Die endgültige Festsetzung nimmt das Gericht vor. Bei geringem Einkommen kann Verfahrenskostenhilfe in Betracht kommen – sprechen Sie uns gern an.]' },
   { id: 'A1.6', name: 'Vorschussrechnung', automatisch: false,
     betreff: 'Ihre Vorschussrechnung',
     text: 'Guten Tag {{as_anrede}},\n\nanbei erhalten Sie unsere Vorschussrechnung für Ihr Scheidungsverfahren. Bitte überweisen Sie den Betrag innerhalb von 14 Tagen auf das angegebene Konto.\n\nSobald der Vorschuss eingegangen ist, reichen wir den Scheidungsantrag beim Familiengericht ein.' },
   { id: 'A1.7', name: 'Antrag eingereicht', automatisch: true,
     betreff: 'Ihr Scheidungsantrag ist eingereicht',
-    text: 'Guten Tag {{as_anrede}},\n\nheute habe ich Ihren Scheidungsantrag beim {{gericht}} – Familiengericht – eingereicht. Das Aktenzeichen des Gerichts lautet {{az_gericht}}.\n\nSo geht es weiter: Das Gericht fordert zunächst den Gerichtskostenvorschuss an. Außerdem erhalten Sie und Ihr Ehepartner vom Gericht den Fragebogen zum Versorgungsausgleich. Bitte füllen Sie ihn zügig aus – bei Fragen helfen wir gern.\n\n[button: Stand Ihres Verfahrens | {{link_status}}]' },
+    text: 'Guten Tag {{as_anrede}},\n\nheute habe ich Ihren Scheidungsantrag beim {{gericht}} – Familiengericht – eingereicht.\n\nSo geht es weiter: Das Gericht fordert zunächst den Gerichtskostenvorschuss an. Erst nach dessen Eingang vergibt es das gerichtliche Aktenzeichen und stellt Ihrem Ehepartner den Scheidungsantrag zu. Außerdem erhalten Sie und Ihr Ehepartner vom Gericht die Fragebögen zum Versorgungsausgleich. Bitte füllen Sie diese zügig aus – bei Fragen helfen wir gern.\n\n[button: Stand Ihres Verfahrens | {{link_status}}]' },
   { id: 'A1.8', name: 'Vorbereitung Gerichtstermin', automatisch: true,
     betreff: 'Ihr Gerichtstermin am {{termin_datum}}',
     text: 'Guten Tag {{as_anrede}},\n\ndas Familiengericht hat den Termin zur Scheidung festgesetzt:\n\n{{termin_datum}}, {{termin_uhrzeit}} Uhr\n{{termin_ort}}\n\nBitte bringen Sie Ihren Personalausweis mit. Wenn Sie im Ausland geheiratet haben, bitte auch die Original-Heiratsurkunde. Der Termin dauert meist nur 10 bis 15 Minuten, und ich bin an Ihrer Seite.\n\n[hinweis: Ein kurzes Telefonat zur Vorbereitung bieten wir Ihnen in der Woche vor dem Termin an.]\n\n[button: Stand Ihres Verfahrens | {{link_status}}]' },
   { id: 'A1.9', name: 'Scheidung rechtskräftig', automatisch: true,
     betreff: 'Ihre Scheidung ist rechtskräftig',
-    text: 'Guten Tag {{as_anrede}},\n\nder Scheidungsbeschluss ist seit heute rechtskräftig. Damit ist Ihr Verfahren abgeschlossen.\n\nDen Beschluss mit Rechtskraftvermerk erhalten Sie in den nächsten Tagen per Post. Bewahren Sie ihn gut auf – Sie brauchen ihn zum Beispiel beim Standesamt oder bei der Rentenversicherung.\n\nIch wünsche Ihnen für den neuen Abschnitt alles Gute.' },
+    text: 'Guten Tag {{as_anrede}},\n\nder Scheidungsbeschluss ist seit heute rechtskräftig. Damit ist Ihr Verfahren abgeschlossen.\n\nDen Beschluss mit Rechtskraftvermerk erhalten Sie in den nächsten Tagen per Post. Bitte bewahren Sie ihn sorgfältig auf – Sie brauchen ihn zum Beispiel beim Standesamt, bei der Rentenversicherung oder bei einer erneuten Heirat.\n\nIch wünsche Ihnen für den neuen Abschnitt alles Gute.' },
+  { id: 'A1.9a', name: 'Scheidungsbeschluss (noch nicht rechtskräftig)', automatisch: false,
+    betreff: 'Ihr Scheidungsbeschluss',
+    text: 'Guten Tag {{as_anrede}},\n\nanbei erhalten Sie den Scheidungsbeschluss des {{gericht}}.\n\nBitte beachten Sie: Der Beschluss ist noch nicht rechtskräftig. Gegen ihn kann innerhalb eines Monats ein Rechtsmittel eingelegt werden. Ist diese Frist abgelaufen, wird der Beschluss rechtskräftig; die rechtskräftige Ausfertigung senden wir Ihnen in der Regel etwa sechs Wochen nach dem Termin zu.\n\nSie müssen jetzt nichts weiter tun.\n\n[button: Stand Ihres Verfahrens | {{link_status}}]' },
+  { id: 'A1.tj', name: 'Trennungsjahr noch nicht abgelaufen', automatisch: false,
+    betreff: 'Ihre Anfrage zur Scheidung',
+    text: 'Guten Tag {{as_anrede}},\n\nvielen Dank für Ihre Anfrage und Ihr Vertrauen.\n\nNach Ihren Angaben ist das Trennungsjahr noch nicht abgelaufen. Ein Scheidungsantrag kann in der Regel erst gestellt werden, wenn Sie mindestens ein Jahr getrennt leben; das Gericht prüft das im Verfahren.\n\n{{persoenlicher_text}}\n\nGern besprechen wir Ihre Situation in einem kurzen Telefonat und klären, ab wann ein Antrag möglich ist und was Sie schon jetzt vorbereiten können. Antworten Sie dazu einfach auf diese E-Mail oder rufen Sie uns an unter {{kanzlei_telefon}} ({{oeffnungszeiten}}).\n\n[button: Termin wählen | {{link_termin}}]' },
   { id: 'A1.10', name: 'Infoschreiben Ehepartner', automatisch: false,
     betreff: 'Information zum Scheidungsverfahren',
     text: 'Guten Tag,\n\nIhr Ehepartner hat mich mit der Durchführung der Ehescheidung beauftragt. Mit dieser Nachricht möchte ich Ihnen kurz erklären, was das für Sie bedeutet.\n\nBei einer einvernehmlichen Scheidung brauchen Sie keinen eigenen Anwalt. Sie können der Scheidung im Gerichtstermin selbst zustimmen; nur wer eigene Anträge stellen möchte, benötigt eine anwaltliche Vertretung.\n\nBitte beachten Sie: Ich vertrete ausschließlich die antragstellende Person und kann Sie nicht beraten. Bei Fragen zu Ihren Rechten wenden Sie sich bitte an eine Anwältin oder einen Anwalt Ihres Vertrauens.' },

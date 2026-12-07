@@ -139,7 +139,7 @@ const linkAus = (m, art) => { const x = new RegExp('http://localhost:' + PORT + 
   r = await api('GET', '/api/hq/akte?id=' + id);
   ok(r.status === 200 && r.body.anfrage.status === 'fragebogen_vollstaendig', 'Status fragebogen_vollstaendig');
   ok(r.body.checkliste.filter((c) => c.ok).length >= 4, 'Checkliste: ' + r.body.checkliste.map((c) => c.label + (c.ok ? '✓' : '–')).join(', '));
-  ok(r.body.kosten.wert_scheidung === 17100 && r.body.kosten.wert_va === 5130 && r.body.kosten.gesamt === 3652.63, 'Kosten 17.100 / 5.130 / 3.652,63 €');
+  ok(r.body.kosten.wert_scheidung === 17100 && r.body.kosten.wert_va === 1000 && r.body.kosten.gesamt === 3203.38, 'Kosten 17.100 / 1.000 (VA-Pauschale) / 3.203,38 €');
   ok(r.body.widerruf_laeuft === true, 'Widerrufsfrist läuft');
   r = await api('PATCH', '/api/hq/fragebogen?id=' + id, { daten: { ehe_registernr: 'E 124/2014' } });
   ok(r.status === 200 && r.body.geaendert.includes('ehe_registernr'), 'Kanzlei-Änderung protokolliert');
@@ -158,13 +158,13 @@ const linkAus = (m, art) => { const x = new RegExp('http://localhost:' + PORT + 
   ok(r.body.anfrage.status === 'antrag_vorbereitung' && r.body.dokumente.some((d) => d.art === 'antrag_docx'), 'Status antrag_vorbereitung + Ablage');
   r = await api('POST', '/api/hq/mails?id=' + id, { vorlage: 'A1.5', persoenlicher_text: 'anbei die Kosten.' });
   ok(r.status === 200 && r.body.gesendet, 'A1.5 Kostenübersicht gesendet');
-  ok(letzteMail('voraussichtlichen Kosten').html.includes('3.652,63'), 'A1.5 enthält Kostentabelle');
+  ok(letzteMail('voraussichtlichen Kosten').html.includes('3.203,38'), 'A1.5 enthält Kostentabelle');
 
   console.log('8. beA, Termin, Status-Seite, Abschluss');
   r = await api('POST', '/api/hq/aktion?id=' + id, { art: 'bea' });
-  ok(r.status === 409 && r.body.error === 'az_gericht_fehlt', 'beA ohne Aktenzeichen → 409');
-  r = await api('POST', '/api/hq/aktion?id=' + id, { art: 'bea', az_gericht: '612 F 1234/26' });
-  ok(r.status === 200 && r.body.anfrage.status === 'eingereicht', 'eingereicht, A1.7');
+  ok(r.status === 200 && r.body.anfrage.status === 'eingereicht' && !r.body.anfrage.az_gericht, 'eingereicht ohne Aktenzeichen (vergibt das Gericht erst nach Vorschuss), A1.7');
+  r = await api('PATCH', '/api/hq/anfragen?id=' + id, { az_gericht: '612 F 1234/26' });
+  ok(r.status === 200, 'Aktenzeichen nachgetragen');
   const sToken = linkAus(letzteMail('eingereicht'), 's');
   ok(!!sToken, 'A1.7 enthält Status-Link');
   r = await api('POST', '/api/hq/termine?id=' + id, { datum: '2026-12-03', uhrzeit: '10:30', ort: 'Amtsgericht Hannover, Saal 112' });

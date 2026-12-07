@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Scheidung-Online Dummy</title>
+
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: Übergabe-Seite für einen klickbaren Prototyp
+   IDEA Kanzleibriefbogen: Navy-Kopfband, Goldlinie, drei Eingänge wie Register
+   PICTURE die drei Bereiche als große Karten mit Miniatur der jeweiligen Oberfläche
+   COLOUR Papier #FBFAF7, Navy #1F3D57, Gold #C99A51, Tinte #172332
+   TYPE Inter 800 + Inter (wie die Seite)
+   LAYOUT Kopfband mit Titel und Zugang; darunter drei Karten nebeneinander, Ablauf als Zeitleiste; Phone: gestapelt */
+:root{color-scheme:light dark;--bg:light-dark(#FBFAF7,#0f1b27);--ink:light-dark(#172332,#eef1f4);--soft:light-dark(#49545F,#b3bcc6);--navy:#1F3D57;--navy-d:#142D42;--gold:#C99A51;--card:light-dark(#ffffff,#16283a);--line:light-dark(#e4e0d6,#27405a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+.kopf{background:var(--navy);color:#f4f1ea;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 40px);padding-bottom:36px;border-bottom:4px solid var(--gold)}
+.kopf .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px;align-items:end}
+h1{font-size:clamp(32px,4.4vw,50px);line-height:1.05;letter-spacing:-.02em;margin:0 0 12px;font-weight:800}
+.kopf p{margin:0;color:#d9dee4;max-width:58ch}
+.zugang{background:var(--navy-d);border:1px solid rgba(201,164,92,.5);border-radius:12px;padding:16px 18px}
+.zugang b{display:block;color:var(--gold);font-size:14px;margin-bottom:6px}
+.zugang dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0}
+.zugang dt{color:#b9c3cd}.zugang dd{margin:0;font-weight:700;white-space:nowrap}
+.karten{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:-0px auto 0;padding-block:32px}
+.karte{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.karte h2{margin:0;font-size:22px;letter-spacing:-.01em}
+.karte p{margin:0;color:var(--soft)}
+.mini{height:132px;border-radius:10px;background:var(--navy);position:relative;overflow:hidden}
+.mini svg{position:absolute;inset:0;width:100%;height:100%}
+.knopf{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:10px;background:var(--navy);color:#fff;text-decoration:none;font-weight:700}
+.knopf.zweit{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.knoepfe{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+ul.links{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;margin-top:auto}
+.zeile{display:grid;grid-template-columns:1fr auto;grid-template-areas:"was pfeil" "wer pfeil";padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink)}
+.zeile:hover,.knopf.zweit:hover{border-color:var(--gold)}
+.z-was{grid-area:was;font-weight:700}.z-wer{grid-area:wer;color:var(--soft);font-size:14px}.pfeil{grid-area:pfeil;align-self:center;color:var(--gold);font-weight:700}
+.ablauf{padding-block:8px 48px}
+.ablauf h2{font-size:26px;margin:0 0 16px;letter-spacing:-.01em}
+ol.schritte{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;counter-reset:s;border-top:3px solid var(--gold)}
+ol.schritte li{counter-increment:s;padding:18px 16px 0 0;position:relative}
+ol.schritte li::before{content:counter(s);position:absolute;top:-15px;left:0;width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;font-weight:700;font-size:14px;display:grid;place-items:center;border:2px solid var(--gold)}
+ol.schritte b{display:block;margin:6px 0 4px}
+ol.schritte span{color:var(--soft);font-size:15px}
+.fuss{border-top:1px solid var(--line);padding-block:20px 32px;color:var(--soft);font-size:14px}
+a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media(max-width:900px){.karten{grid-template-columns:minmax(0,1fr)}.kopf .wrap{grid-template-columns:minmax(0,1fr)}ol.schritte{grid-template-columns:minmax(0,1fr);border-top:0;border-left:3px solid var(--gold);padding-left:22px}ol.schritte li{padding:0 0 18px}ol.schritte li::before{left:-38px;top:0}}
+</style>
+</head>
+<body>
+<header class="kopf band"><div class="wrap">
+<div><h1>Scheidung-Online als klickbarer Dummy</h1>
+<p>Website, Kanzlei-HQ und Mandantenbereich im aktuellen Design aus dem main-Branch. Es läuft der echte Ablauf mit Beispieldaten. Nichts wird verschickt oder gespeichert außer in diesem Browser.</p></div>
+<div class="zugang"><b>Anmeldung im Kanzlei-HQ</b><dl><dt>Benutzer</dt><dd>kanzlei</dd><dt>Passwort</dt><dd>Demo-2026</dd></dl></div>
+</div></header>
+<main class="band"><div class="wrap">
+<section class="karten" aria-label="Bereiche">
+<article class="karte"><div class="mini" aria-hidden="true"><svg viewBox="0 0 300 132" preserveAspectRatio="xMidYMid slice"><rect width="300" height="132" fill="#FBFAF7"/><rect width="300" height="18" fill="#fff"/><rect x="12" y="6" width="54" height="6" rx="3" fill="#1F3D57"/><rect x="200" y="5" width="28" height="8" rx="4" fill="#e4e0d6"/><rect x="234" y="5" width="54" height="8" rx="4" fill="#1F3D57"/><rect x="16" y="34" width="130" height="12" rx="3" fill="#172332"/><rect x="16" y="52" width="104" height="12" rx="3" fill="#172332"/><rect x="16" y="74" width="120" height="5" rx="2" fill="#9aa3ad"/><rect x="16" y="84" width="96" height="5" rx="2" fill="#9aa3ad"/><rect x="16" y="100" width="76" height="18" rx="5" fill="#1F3D57"/><rect x="168" y="28" width="118" height="96" rx="8" fill="#1F3D57"/><circle cx="227" cy="66" r="20" fill="#C99A51"/><rect x="190" y="94" width="74" height="22" rx="11" fill="#142D42"/></svg></div>
+<h2>Website</h2><p>Startseite mit Online-Antrag, Kostenrechner, Unterlagen, Kontakt. Abgeschickte Anfragen landen im HQ.</p>
+<div class="knoepfe"><a class="knopf" href="start.html">Desktop öffnen</a><a class="knopf zweit" href="mobil.html">Mobil-Ansicht</a></div></article>
+<article class="karte"><div class="mini" aria-hidden="true"><svg viewBox="0 0 300 132" preserveAspectRatio="xMidYMid slice"><rect width="300" height="132" fill="#FBFAF7"/><rect width="300" height="20" fill="#fff"/><rect x="10" y="7" width="40" height="6" rx="3" fill="#1F3D57"/><rect x="64" y="7" width="34" height="6" rx="3" fill="#C99A51"/><rect x="106" y="7" width="26" height="6" rx="3" fill="#c5cbd1"/><rect x="140" y="7" width="30" height="6" rx="3" fill="#c5cbd1"/><g fill="#fff" stroke="#e4e0d6"><rect x="10" y="30" width="66" height="94" rx="6"/><rect x="83" y="30" width="66" height="94" rx="6"/><rect x="156" y="30" width="66" height="94" rx="6"/><rect x="229" y="30" width="62" height="94" rx="6"/></g><rect x="16" y="40" width="54" height="22" rx="4" fill="#EDF1F5"/><rect x="16" y="68" width="54" height="22" rx="4" fill="#EDF1F5"/><rect x="89" y="40" width="54" height="22" rx="4" fill="#EAF1ED"/><rect x="162" y="40" width="54" height="22" rx="4" fill="#f6ecd9"/><rect x="162" y="68" width="54" height="22" rx="4" fill="#f6ecd9"/><rect x="235" y="40" width="50" height="22" rx="4" fill="#EDF1F5"/></svg></div>
+<h2>Kanzlei-HQ</h2><p>Posteingang mit KI-Einordnung, Akten, Kostenberechnung, Scheidungsantrag, Vorlagen, Einstellungen, Team.</p>
+<div class="knoepfe"><a class="knopf" href="hq.html">HQ öffnen</a></div></article>
+<article class="karte"><div class="mini" aria-hidden="true"><svg viewBox="0 0 300 132" preserveAspectRatio="xMidYMid slice"><rect width="300" height="132" fill="#FBFAF7"/><rect x="90" y="10" width="120" height="112" rx="8" fill="#fff" stroke="#e4e0d6"/><rect x="104" y="22" width="70" height="7" rx="3" fill="#172332"/><rect x="104" y="36" width="92" height="4" rx="2" fill="#9aa3ad"/><rect x="104" y="44" width="80" height="4" rx="2" fill="#9aa3ad"/><rect x="104" y="58" width="92" height="30" rx="4" fill="#EDF1F5"/><path d="M110 78 q10 -14 20 0 t20 0 t20 -6" fill="none" stroke="#1F3D57" stroke-width="2"/><rect x="104" y="96" width="92" height="16" rx="5" fill="#1F3D57"/></svg></div>
+<h2>Mandantenbereich</h2><p>So sehen Mandantinnen und Mandanten ihre persönlichen Links aus den E-Mails.</p>
+<ul class="links"><li><a class="zeile" href="mandant.html#m/H-bndEI-gapzmkErMTsCPuikBYKv0cf07cW6dhnQl6Y"><span class="z-was">Mandat unterschreiben</span><span class="z-wer">Andreas Becker</span><span class="pfeil" aria-hidden="true">→</span></a></li><li><a class="zeile" href="mandant.html#f/N-_BejT6CydOkM6HgHVZdJCdLkc0V8Tn1RiTkfIQ6qA"><span class="z-was">Fragebogen ausfüllen</span><span class="z-wer">Julia Neumann</span><span class="pfeil" aria-hidden="true">→</span></a></li><li><a class="zeile" href="mandant.html#s/ZxtQR-22RNSuZpsQ0lOnNGiwdF-0tF0adlDFDtwkwXo"><span class="z-was">Stand des Verfahrens</span><span class="z-wer">Katrin Schulz</span><span class="pfeil" aria-hidden="true">→</span></a></li></ul></article>
+</section>
+<section class="ablauf" aria-labelledby="ab"><h2 id="ab">Einmal komplett durchspielen</h2>
+<ol class="schritte">
+<li><b>Anfrage stellen</b><span>Auf der Website den Online-Antrag ausfüllen und absenden.</span></li>
+<li><b>Im HQ einordnen</b><span>Die Anfrage erscheint im Posteingang. KI-Einordnung starten.</span></li>
+<li><b>Mandat anbieten</b><span>Der Testbetrieb ist an, weil Widerrufsbelehrung und Gebührenhinweis noch fehlen.</span></li>
+<li><b>Link aus dem Postausgang</b><span>Unten links „Dummy“ öffnen, die E-Mail aufklappen, Link anklicken.</span></li>
+<li><b>Unterschreiben und Fragebogen</b><span>Danach im HQ Akte, Kosten, Antrag und Termin weiterführen.</span></li>
+</ol></section>
+<p class="fuss">Alle Namen und Daten sind Beispiele. Dokumente lassen sich in dieser Vorschau nicht herunterladen. Den Ausgangszustand stellt „Dummy zurücksetzen“ im Dummy-Menü wieder her.</p>
+</div></main>
+</body>
+</html>

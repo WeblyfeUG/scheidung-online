@@ -8,7 +8,11 @@ var RVG={basis:51.5,stufen:[[2000,500,41.5],[10000,1000,59.5],[25000,3000,55],[5
 var GK={basis:40,stufen:[[2000,500,21],[10000,1000,22.5],[25000,3000,30.5],[50000,5000,40.5],[200000,15000,140],[500000,30000,210],[Infinity,50000,210]]};
 function fee(tab,vw){var g=tab.basis,unten=500;for(var i=0;i<tab.stufen.length;i++){var st=tab.stufen[i];if(vw<=unten)break;var oben=Math.min(vw,st[0]);g+=Math.ceil((oben-unten)/st[1])*st[2];unten=st[0];}return g;}
 function kosten(vw){var r=fee(RVG,vw);var anwalt=(2.5*r+20)*1.19;var gericht=2*fee(GK,vw);return {anwalt:anwalt,gericht:gericht,sum:anwalt+gericht};}
-function spanne(a,b,kids){var drei=(a+b)*3;var sLow=Math.max(3000,drei-kids*750),sHigh=Math.max(3000,drei);var va=Math.max(1000,drei*0.10);return {low:kosten(sLow+2*va),high:kosten(sHigh+4*va)};}
+/* Kanzlei-Praxis (J. D. Wagner, 03.12.2026): Verfahrenswert = 3 × Monatsnetto beider Ehegatten (mind. 3.000 €)
+   + pauschal 1.000 € Versorgungsausgleich, höchstens 150.000 €. Untere Grenze: Abzug je Kind (250 €/Monat). */
+var VA_PAUSCHAL=1000,MAX_WERT=150000;
+function wert(s){return Math.min(MAX_WERT,Math.max(3000,s)+VA_PAUSCHAL);}
+function spanne(a,b,kids){var drei=(a+b)*3;return {low:kosten(wert(drei-kids*750)),high:kosten(wert(drei))};}
 function r50(x){return Math.round(x/50)*50;}
 function eur(x){return r50(x).toLocaleString('de-DE')+'\u00a0\u20ac';}
 function span(lo,hi){return r50(lo)===r50(hi)?'rund '+eur(lo):eur(lo)+' \u2013 '+eur(hi);}
@@ -30,7 +34,7 @@ function render(root){
   '<div class="ks-range muted" id="ks-range">Tragen Sie die Nettoeinkommen ein \u2014 die Spanne erscheint sofort.</div>'+
   '<span class="ks-sub" id="ks-sub"></span>'+
   '<dl class="ks-break" id="ks-break" hidden><div><dt>Anwaltskosten (eine Anw\u00e4ltin)</dt><dd id="ks-anw"></dd></div><div><dt>Gerichtskosten</dt><dd id="ks-ger"></dd></div></dl>'+
-  '<p class="ks-why"><strong>Warum eine Spanne?</strong> Den Verfahrenswert setzt das Familiengericht fest \u2014 vor allem nach dem Einkommen beider Ehegatten und den Rentenanrechten im Versorgungsausgleich. Die Gerichtskosten werden in der Regel zwischen den Ehegatten geteilt.</p>'+
+  '<p class="ks-why"><strong>Warum eine Spanne?</strong> Den Verfahrenswert setzt das Familiengericht fest \u2014 vor allem nach dem Einkommen beider Ehegatten und dem Versorgungsausgleich. Die Gerichtskosten werden in der Regel zwischen den Ehegatten geteilt.</p>'+
   '<div class="ks-vkh" id="ks-vkh" hidden>Bei diesem Einkommen kann <a href="'+vkh+'">Verfahrenskostenhilfe</a> in Frage kommen \u2014 wir pr\u00fcfen das kostenfrei mit Ihnen.</div>'+
   '<a class="ks-cta" href="'+cta+'">'+TICK+' Unverbindlich online starten</a>'+
   '</div></div>'+

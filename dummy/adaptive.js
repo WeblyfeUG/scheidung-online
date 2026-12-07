@@ -18,10 +18,9 @@
   var MAP = {
     '': 'mobil.html',
     'index': 'mobil.html',
-    'start': 'mobil.html',
     'Startseite': 'mobil.html',
     'scheidungsunterlagen': 'scheidungsunterlagen-mobil.html',
-    'scheidung-ohne-anwalt': 'scheidung-ohne-anwalt-mobil.html',
+    'start': 'mobil.html',
     'scheidungskosten': 'scheidungskosten-mobil.html',
     'anwaeltin-hannover': 'anwaeltin-hannover-mobil.html'
   };

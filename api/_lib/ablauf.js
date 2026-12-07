@@ -107,8 +107,8 @@ async function aktion(store, a, art, { text, az_gericht: azG, benutzer, req, man
     ergebnis = { anfrage: neu, mail: null };
   } else if (art === 'bea') {
     const az = typeof azG === 'string' ? azG.trim().slice(0, 60) : '';
-    if (!az) { const e = new Error('az_gericht_fehlt'); e.code = 'az_gericht_fehlt'; throw e; }
-    const neu = await setStatus(store, a, 'eingereicht', benutzer, { patch: { az_gericht: az }, info: { az_gericht: az } });
+    /* Aktenzeichen vergibt das Gericht erst nach Eingang des Gerichtskostenvorschusses → optional, später in der Akte nachtragen */
+    const neu = await setStatus(store, a, 'eingereicht', benutzer, az ? { patch: { az_gericht: az }, info: { az_gericht: az } } : {});
     const token = await links.erzeugen(store, a.id, 'status', 365);
     const m = await mail.senden(store, { anfrage: neu, vorlageId: 'A1.7', fragebogen: fbDaten, werte: { gericht: neu.gericht || 'zuständigen Amtsgericht', link_status: links.url(basis, 'status', token) }, benutzer, req });
     ergebnis = { anfrage: neu, mail: m.mail };

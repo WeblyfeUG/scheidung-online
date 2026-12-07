@@ -972,10 +972,9 @@
   }
   function beaDialog() {
     var a = S.akte.anfrage;
-    var az = h('input', { value: a.az_gericht || '', placeholder: 'z. B. 612 F 1234/26', maxlength: '60', required: true });
+    var az = h('input', { value: a.az_gericht || '', placeholder: 'z. B. 612 F 1234/26', maxlength: '60' });
     var box = h('div', null, h('p', { class: 'muted', text: 'Vorschau wird geladen …' }));
-    modalOeffnen({ titel: 'Als eingereicht markieren', sub: 'Status wird „Eingereicht“, die Mandantin/der Mandant erhält E-Mail A1.7 mit Link zur Status-Seite.', inhalt: [h('label', null, ['Aktenzeichen des Gerichts (Pflicht)', az]), box], okText: 'Eingereicht – E-Mail senden', onOk: function () {
-      if (!az.value.trim()) { toast(FEHLER.az_gericht_fehlt, 'fehler'); az.focus(); return false; }
+    modalOeffnen({ titel: 'Als eingereicht markieren', sub: 'Status wird „Eingereicht“, die Mandantin/der Mandant erhält E-Mail A1.7 mit Link zur Status-Seite.', inhalt: [h('label', null, ['Aktenzeichen des Gerichts (optional – vergibt das Gericht meist erst nach Eingang des Vorschusses)', az]), box], okText: 'Eingereicht – E-Mail senden', onOk: function () {
       return api('POST', 'aktion', 'id=' + a.id, { art: 'bea', az_gericht: az.value.trim() }).then(function (r) {
         if (!r.ok) { toast(fehlerText(r), 'fehler'); return false; }
         toast(r.mail && r.mail.status === 'fehler' ? 'Eingereicht, aber E-Mail fehlgeschlagen. Siehe Kommunikation.' : 'Als eingereicht markiert, E-Mail gesendet.', r.mail && r.mail.status === 'fehler' ? 'warn' : 'ok');

@@ -20,7 +20,6 @@
     'index': 'mobil.html',
     'Startseite': 'mobil.html',
     'scheidungsunterlagen': 'scheidungsunterlagen-mobil.html',
-    'scheidung-ohne-anwalt': 'scheidung-ohne-anwalt-mobil.html',
     'scheidungskosten': 'scheidungskosten-mobil.html',
     'anwaeltin-hannover': 'anwaeltin-hannover-mobil.html'
   };

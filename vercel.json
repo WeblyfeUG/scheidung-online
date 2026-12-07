@@ -1,6 +1,7 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
+  "regions": ["fra1"],
   "functions": {
     "api/lead.js": { "includeFiles": "downloads/scheidungsunterlagen-checkliste.pdf", "maxDuration": 60 },
     "api/hq/[route].js": { "includeFiles": "{api/_templates/**,downloads/scheidungsunterlagen-checkliste.pdf}", "maxDuration": 60 },
@@ -9,6 +10,12 @@
   },
   "crons": [
     { "path": "/api/cron/erinnerungen", "schedule": "0 7 * * *" }
+  ],
+  "redirects": [
+    { "source": "/scheidung-ohne-anwalt", "destination": "/#faq", "permanent": true },
+    { "source": "/scheidung-ohne-anwalt.html", "destination": "/#faq", "permanent": true },
+    { "source": "/scheidung-ohne-anwalt-mobil", "destination": "/mobil#faq", "permanent": true },
+    { "source": "/scheidung-ohne-anwalt-mobil.html", "destination": "/mobil#faq", "permanent": true }
   ],
   "rewrites": [
     { "source": "/m/:token", "destination": "/mandant" },

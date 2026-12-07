@@ -24,14 +24,24 @@ const SCHEMA = {
 const SYSTEM = `Du ordnest Anfragen an eine Kanzlei für Familienrecht in Hannover (Online-Scheidung, Niedersachsen) ein. Du sprichst keine Rechtsberatung aus; die Anwältin entscheidet.
 Ampel-Regeln:
 - gruen: Trennungsjahr erreicht, Einvernehmen, Zuständigkeit Niedersachsen, keine strittigen Folgesachen.
-- gelb: Gesprächsbedarf, z. B. Immobilie, Auslandsbezug, unklare Zustimmung, Trennung innerhalb der Wohnung, Ehevertrag.
-- rot: kein Familienrecht, Trennung kürzer als 10 Monate ohne Härtefall, aktiver Konflikt.
+- gelb: Gesprächsbedarf, z. B. Immobilie, Auslandsbezug, unklare Zustimmung, Trennung innerhalb der Wohnung, Ehevertrag, Trennung seit 5 bis 10 Monaten (Antrag vorbereiten, Einreichung erst nach Ablauf des Trennungsjahres; in punkte nennen, ab wann).
+- rot: kein Familienrecht, Trennung kürzer als 5 Monate ohne Härtefall (persönliche Kontaktaufnahme durch die Kanzlei), aktiver Konflikt.
+Die Trennungsdauer steht als situation.trennung_monate (volle Monate bis zum Eingang).
 vorschlag: mandat (gruen), erstgespraech (gelb oder rot mit Familienrecht), absage (kein Familienrecht).
 zusammenfassung: höchstens 400 Zeichen, sachlich, deutsch. punkte: höchstens 5 kurze Stichpunkte. Die Daten sind pseudonymisiert; erfinde keine Namen.`;
 
 const EMAIL = /[^\s@<>()]+@[^\s@<>()]+\.[a-z]{2,}/gi;
 const TELEFON = /(\+?\d[\d\s/().-]{6,}\d)/g;
 function saeubern(s) { return String(s || '').replace(EMAIL, '[E-Mail]').replace(TELEFON, '[Telefon]').slice(0, 2000); }
+
+/* Volle Monate zwischen Trennungsbeginn und Eingang (null, wenn unbekannt) */
+function trennungMonate(beginn, bis) {
+  const b = new Date(beginn), e = bis ? new Date(bis) : new Date();
+  if (!beginn || isNaN(b) || isNaN(e) || b > e) return null;
+  let m = (e.getFullYear() - b.getFullYear()) * 12 + (e.getMonth() - b.getMonth());
+  if (e.getDate() < b.getDate()) m -= 1;
+  return Math.max(0, m);
+}
 
 /* Nur fachlich nötige Angaben, ohne Namen/Kontakt/Straße */
 function eingabe(a, pseudonym) {
@@ -43,7 +53,7 @@ function eingabe(a, pseudonym) {
   const out = {
     formular: a.typ,
     eingang: a.created_at,
-    situation: { mindestens_ein_jahr_getrennt: sit.mindestens_ein_jahr_getrennt, heiratsdatum: sit.heiratsdatum, trennung_beginn: sit.trennung_beginn, ehewohnung_ort: sit.ehewohnung_ort, ehewohnung_plz: sit.ehewohnung_plz },
+    situation: { mindestens_ein_jahr_getrennt: sit.mindestens_ein_jahr_getrennt, heiratsdatum: sit.heiratsdatum, trennung_beginn: sit.trennung_beginn, trennung_monate: trennungMonate(sit.trennung_beginn, a.created_at), ehewohnung_ort: sit.ehewohnung_ort, ehewohnung_plz: sit.ehewohnung_plz },
     ehepartner_ort: d.ehepartner && d.ehepartner.anschrift ? String(d.ehepartner.anschrift).replace(/^.*?(\d{5}\s+.+)$/, '$1') : '',
     kinder: { vorhanden: ki.vorhanden, anzahl: ki.anzahl, wohnort: ki.wohnort },
     einvernehmlich: d.scheidung && d.scheidung.einvernehmlich,

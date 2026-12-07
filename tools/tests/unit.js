@@ -25,16 +25,16 @@ let f = 0; const ok = (b, t) => { console.log((b ? '  ✓ ' : '  ✗ ') + t); if
   ok(r.fehler === 'ki_invalid', 'KI: ungültige Antwort verworfen');
   global.fetch = async () => ({ ok: true, json: async () => ({ stop_reason: 'refusal', content: [] }) });
   ok((await ki.einordnen(store, a)).fehler === 'ki_refusal', 'KI: refusal behandelt');
-  // Cron: Mandat vor 4 Tagen angeboten → 1. Erinnerung; nochmal → keine; nach 8 Tagen → 2.; später → keine Reaktion
+  // Cron: Mandat vor 8 Tagen angeboten → 1. Erinnerung; nochmal → keine; nach 15 Tagen → 2.; später → keine Reaktion
   await ablauf.setStatus(store, a, 'mandat_angeboten', 'test');
   const db = () => JSON.parse(require('fs').readFileSync(process.env.SO_STORE_FILE));
   const zurueck = (tage) => { const d = db(); d.tabellen.so_ereignisse.forEach((x) => { if (x.art === 'status') x.zeit = new Date(Date.now() - tage * 864e5).toISOString(); }); (d.tabellen.so_mails || []).forEach((m) => { m.created_at = new Date(Date.now() - (tage - 1) * 864e5).toISOString(); }); require('fs').writeFileSync(process.env.SO_STORE_FILE, JSON.stringify(d)); };
   const req = { headers: { host: 'localhost' } };
-  zurueck(2); ok((await cron.lauf(store, req)).erinnert === 0, 'Cron: nach 2 Tagen keine Erinnerung');
-  zurueck(4); ok((await cron.lauf(store, req)).erinnert === 1, 'Cron: nach 4 Tagen 1. Erinnerung');
+  zurueck(5); ok((await cron.lauf(store, req)).erinnert === 0, 'Cron: nach 5 Tagen keine Erinnerung');
+  zurueck(8); ok((await cron.lauf(store, req)).erinnert === 1, 'Cron: nach 8 Tagen 1. Erinnerung');
   ok((await cron.lauf(store, req)).erinnert === 0, 'Cron: gleicher Tag – keine doppelte Erinnerung');
-  zurueck(8); ok((await cron.lauf(store, req)).erinnert === 1, 'Cron: nach 8 Tagen 2. Erinnerung');
-  zurueck(11); const x = await cron.lauf(store, req); ok(x.erinnert === 0 && x.keine_reaktion === 1, 'Cron: danach Notiz „keine Reaktion“');
+  zurueck(15); ok((await cron.lauf(store, req)).erinnert === 1, 'Cron: nach 15 Tagen 2. Erinnerung');
+  zurueck(22); const x = await cron.lauf(store, req); ok(x.erinnert === 0 && x.keine_reaktion === 1, 'Cron: danach Notiz „keine Reaktion“');
   ok((await cron.lauf(store, req)).keine_reaktion === 0, 'Cron: Notiz nur einmal');
   const m = require('fs').readdirSync(process.env.SO_MAIL_DIR).map((n) => JSON.parse(require('fs').readFileSync(process.env.SO_MAIL_DIR + '/' + n)));
   ok(m.filter((y) => /Es fehlt noch etwas/.test(y.betreff)).length === 2 && /Unterschrift/.test(m[0].text) && /\/m\//.test(m[0].text), 'Cron: A1.4 mit Fehlliste und Link');

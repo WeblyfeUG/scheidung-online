@@ -141,6 +141,9 @@ function toRow(b) {
     quelle: clean(meta.quelle, 120), seite: clean(meta.seite, 500),
     daten: { meta: { quelle: clean(meta.quelle, 120), seite: clean(meta.seite, 500), gesendet_am: clean(meta.gesendet_am, 40) } }
   };
+  /* Werbe-Herkunft (gclid/UTM) für spätere Offline-Conversions; nur bekannte Schlüssel */
+  const attr = pick(meta.attribution, ['gclid', 'gbraid', 'wbraid', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'landing', 'referrer', 'zeit'], 300);
+  if (Object.keys(attr).length) row.daten.meta.attribution = attr;
   if (b.type === 'checkliste_pdf') {
     Object.assign(row, { typ: 'checkliste_pdf', email: clean(b.email) });
     Object.assign(row.daten, pick(b, ['email', 'dsgvo_zugestimmt']));

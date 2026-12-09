@@ -301,3 +301,61 @@ a:focus-visible, button:focus-visible, .btn:focus-visible, input:focus-visible, 
   .mh-card { display: none; }
   .hero-namebadge { right: 2% !important; }
 }
+
+/* ================= Unterseiten: gleiches Farbkonzept wie die Startseite ================= */
+body.v3d, body.v3m { background: #F1F4F8 !important; }
+body.v3d .sec, body.v3m .sec { background: #F1F4F8 !important; border: 0 !important; }
+body.v3d .sec-alt, body.v3m .sec-alt { background: #F8F2E7 !important; border: 0 !important; }
+body.v3d .sec, body.v3d .sec-alt { padding: 88px 0 !important; }
+body.v3m .sec, body.v3m .sec-alt { padding: 56px 0 !important; }
+/* Dunkle Kapitel */
+:is(body.v3d, body.v3m) :is(#faktoren, #ablauf, #wege) { background: radial-gradient(80% 90% at 85% 10%, var(--m-navy-2), var(--m-navy) 60%, #12243F) !important; color: #fff; }
+:is(body.v3d, body.v3m) :is(#faktoren, #ablauf, #wege) > .wrap > :is(h2, .sec-head h2, p, .lead),
+:is(body.v3d, body.v3m) :is(#faktoren, #ablauf, #wege) :is(.sec-head h2, .sec-head p, .kosten-grid > div > h2, .kosten-grid > div > p, .fact-row, .fact-row *, .step, .step *, .reassure) { color: #fff !important; }
+:is(body.v3d, body.v3m) :is(#faktoren, #ablauf, #wege) h2 { color: #fff !important; }
+:is(body.v3d, body.v3m) :is(#faktoren, #ablauf, #wege) .eyebrow { color: var(--m-gold-light) !important; }
+:is(body.v3d, body.v3m) :is(#faktoren, #ablauf, #wege) :is(.fact-row, .step) { border-color: rgba(255,255,255,.16) !important; background: transparent !important; }
+:is(body.v3d, body.v3m) :is(#faktoren, #ablauf, #wege) .step-n { background: var(--m-gold) !important; color: var(--m-navy) !important; }
+:is(body.v3d, body.v3m) :is(#faktoren, #ablauf, #wege) :is(.form-card, .tw-card, .sage-card) { background: #fff !important; color: var(--m-text) !important; border: 0 !important; box-shadow: 0 24px 50px rgba(5,14,30,.35) !important; }
+:is(body.v3d, body.v3m) :is(#faktoren, #ablauf, #wege) :is(.form-card, .tw-card, .sage-card) :is(h2, h3, strong, label) { color: var(--m-navy) !important; }
+:is(body.v3d, body.v3m) :is(#faktoren, #ablauf, #wege) :is(.form-card, .tw-card, .sage-card) :is(p, li, span:not(.btn *)) { color: var(--m-soft) !important; }
+:is(body.v3d, body.v3m) :is(#faktoren, #ablauf, #wege) .btn-line { color: #fff !important; border-color: rgba(255,255,255,.6) !important; }
+:is(body.v3d, body.v3m) :is(#faktoren, #ablauf, #wege) .tw-card .btn-line { color: var(--m-navy) !important; border-color: var(--m-navy) !important; }
+/* Karten auf Farbflächen */
+:is(body.v3d, body.v3m) :is(.sec, .sec-alt) :is(.form-card, .tw-card, .map-card, .faq details, .addr-item, .card) { background: #fff; border-color: rgba(23,45,76,.08) !important; border-radius: 16px; box-shadow: 0 10px 30px rgba(23,45,76,.07); }
+/* Abschluss-CTA */
+:is(body.v3d, body.v3m) .final { background: radial-gradient(90% 90% at 50% 0%, var(--m-navy-2), var(--m-navy) 60%, #12243F) !important; }
+/* Hero der Unterseiten: Logo-Motiv und Lichtflächen wie auf der Startseite */
+:is(body.v3d, body.v3m) .hero { position: relative; overflow: hidden; }
+:is(body.v3d, body.v3m) .hero::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(115deg, transparent 0 58%, rgba(255,255,255,.035) 58% 70%, transparent 70%), linear-gradient(115deg, transparent 0 74%, rgba(255,255,255,.025) 74% 80%, transparent 80%); }
+:is(body.v3d, body.v3m) .hero::after { content: ""; position: absolute; pointer-events: none; width: 520px; aspect-ratio: 1; right: -140px; top: -160px; border-radius: 50%;
+  border: 2px solid rgba(217,172,91,.4); -webkit-mask: conic-gradient(from 0deg, #000 0 150deg, transparent 150deg 200deg, #000 200deg); mask: conic-gradient(from 0deg, #000 0 150deg, transparent 150deg 200deg, #000 200deg); }
+body.v3m .hero::after { width: 300px; right: -120px; top: -110px; }
+:is(body.v3d, body.v3m) .hero > * { position: relative; z-index: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  :is(body.v3d, body.v3m) .hero :is(h1, .eyebrow, .lead, p, .hero-cta, .ticks, .tick-row) { animation: mh-rise .9s cubic-bezier(.2,.7,.2,1) both; }
+  :is(body.v3d, body.v3m) .hero h1 { animation-delay: .08s; }
+  :is(body.v3d, body.v3m) .hero :is(.lead, p) { animation-delay: .18s; }
+  :is(body.v3d, body.v3m) .hero::after { animation: mh-spin-in 1.4s cubic-bezier(.2,.7,.2,1) both; }
+}
+/* Unterseiten: Details */
+.v3-foot img { width: auto !important; height: 30px !important; max-width: 100%; }
+:is(body.v3d, body.v3m) .hero.center .hero-cta { justify-content: center; }
+:is(body.v3d, body.v3m) .sage-card { background: #fff !important; border-left: 4px solid var(--m-gold) !important; box-shadow: 0 10px 30px rgba(23,45,76,.07); }
+:is(body.v3d, body.v3m) .sage-card :is(h2, h3, p strong) { color: var(--m-navy) !important; }
+:is(body.v3d, body.v3m) .sage-card p { color: var(--m-soft) !important; }
+/* Hannover-Hero: freigestelltes Foto mit Logo-Motiv wie auf der Startseite */
+.hp-figure { position: relative; max-width: 520px !important; aspect-ratio: 880 / 826; align-self: end; isolation: isolate; }
+body.v3d .hp-figure { margin: 0 0 0 auto !important; width: 100%; }
+body.v3m .hp-figure { margin: 28px auto 0 !important; max-width: 340px !important; }
+.hp-figure img.mh-cut { position: relative; z-index: 1; width: 100% !important; height: auto !important; aspect-ratio: auto !important; border-radius: 0 !important; box-shadow: none !important; object-fit: contain !important; }
+.hp-figure .mh-orbit { top: -8%; width: 86%; }
+body.v3d .hero:has(.hp-figure) { padding-bottom: 0 !important; }
+body.v3d .hero:has(.hp-figure) .wrap > div:first-child { padding-bottom: 72px; }
+body.v3m .hero:has(.hp-figure) { padding-bottom: 0 !important; }
+body.v3d .hp-figure { align-self: start !important; margin-top: 64px !important; position: sticky; top: 110px; }
+body.v3d .hero:has(.hp-figure) { padding-bottom: 72px !important; }
+body.v3d .hero:has(.hp-figure) .wrap > div:first-child { padding-bottom: 0; }
+body.v3d .hp-figure::after { content: ""; position: absolute; left: 6%; right: 6%; bottom: 0; height: 2px; background: linear-gradient(90deg, transparent, rgba(217,172,91,.7), transparent); z-index: 2; }
+:is(body.v3d, body.v3m) .hero:has(.hp-figure)::after { display: none; }

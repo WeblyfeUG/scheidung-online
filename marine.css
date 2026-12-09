@@ -224,3 +224,80 @@ a:focus-visible, button:focus-visible, .btn:focus-visible, input:focus-visible, 
 .app-tab.active { color: #172D4C !important; }
 .app-tab.active .app-tab-ico { background: #F6EBD7 !important; color: #172D4C !important; }
 .hero .reassure { color: rgba(255,255,255,.78) !important; }
+
+/* ================= Hero 2.0: Komposition & Dynamik ================= */
+.hero.hero--photo { padding-bottom: 0 !important; position: relative; }
+.hero.hero--photo::before { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0;
+  background:
+    radial-gradient(38% 55% at 74% 58%, rgba(217,172,91,.16), transparent 70%),
+    linear-gradient(115deg, transparent 0 58%, rgba(255,255,255,.035) 58% 70%, transparent 70%),
+    linear-gradient(115deg, transparent 0 74%, rgba(255,255,255,.025) 74% 80%, transparent 80%); }
+.hero.hero--photo > * { position: relative; z-index: 1; }
+.hero .hero-text { padding: 56px 0 104px !important; }
+.hero .hero-image { height: min(72vh, 660px) !important; }
+.hero .hero-image .mh-cut { width: 100% !important; height: 100% !important; object-fit: contain !important; object-position: 50% 100% !important; }
+.mh-orbit .mh-arrow::before { content: ""; }
+
+/* Orbit: Scheibe, offener Ring (wie im Logo), Weg-Linie, Pfeil */
+.mh-orbit { position: absolute; z-index: 0; left: 50%; top: 2%; width: min(92%, 600px); aspect-ratio: 1; transform: translateX(-50%); pointer-events: none; }
+.mh-disc { position: absolute; inset: 9%; border-radius: 50%; background: radial-gradient(circle at 45% 40%, rgba(255,255,255,.10), rgba(255,255,255,.02) 62%, transparent 72%); }
+.mh-orbit .mh-ring { position: absolute; inset: 0; left: 0; top: 0; width: auto; transform: none; border-radius: 50%; box-shadow: none !important;
+  border: 2px solid rgba(217,172,91,.55);
+  -webkit-mask: conic-gradient(from 0deg, #000 0 38deg, transparent 38deg 82deg, #000 82deg);
+          mask: conic-gradient(from 0deg, #000 0 38deg, transparent 38deg 82deg, #000 82deg); }
+.mh-path { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.mh-path path { fill: none; stroke: rgba(217,172,91,.7); stroke-width: 2; vector-effect: non-scaling-stroke; stroke-dasharray: .012 .014; stroke-linecap: round; }
+.mh-orbit .mh-arrow { position: absolute; right: auto; left: 84%; top: 22%; width: clamp(72px, 7.5vw, 118px); aspect-ratio: 2/1;
+  background: linear-gradient(90deg, #C68E3C, var(--m-gold-light)); clip-path: polygon(0 0, 100% 50%, 0 100%, 24% 50%);
+  transform: rotate(-32deg); transform-origin: 20% 50%; filter: drop-shadow(0 8px 18px rgba(0,0,0,.25)); }
+
+/* Schwebende Karte */
+.mh-card { position: absolute; z-index: 3; left: -4%; top: 38%; display: grid; gap: 4px; padding: 14px 18px 16px; border-radius: 14px;
+  background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.22); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  color: #fff; box-shadow: 0 18px 40px rgba(5,14,30,.35); min-width: 210px; }
+.mh-card-k { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--m-gold-light); font-weight: 600; }
+.mh-card strong { font-size: 15px; font-weight: 600; }
+.mh-dots { display: flex; gap: 6px; margin-top: 6px; }
+.mh-dots i { flex: 1; height: 4px; border-radius: 2px; background: rgba(255,255,255,.25); }
+.mh-dots i.on { background: var(--m-gold-light); }
+.hero-namebadge { right: 6% !important; left: auto !important; bottom: 8% !important; }
+
+/* Headline-Akzent */
+
+@media (max-width: 980px) { .mh-card { display: none; } }
+.m-hero-photo .mh-orbit { top: 4%; width: 88%; }
+.m-hero-photo .mh-orbit .mh-arrow { width: 64px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero h1 span, .m-hero h1 span { animation: mh-rise .9s cubic-bezier(.2,.7,.2,1) both; }
+  .hero h1 span:nth-child(2), .m-hero h1 span:nth-child(2) { animation-delay: .12s; }
+  .hero h1 span:nth-child(3), .m-hero h1 span:nth-child(3) { animation-delay: .24s; }
+  .hero .hero-sub, .hero .hero-cta-row, .hero .mh-ticks { animation: mh-rise .9s cubic-bezier(.2,.7,.2,1) .36s both; }
+  .mh-path path { animation: mh-draw 1.6s cubic-bezier(.4,0,.2,1) .3s both; }
+  .mh-orbit .mh-arrow { animation: mh-fly 1s cubic-bezier(.2,.8,.2,1.2) 1.4s both, mh-bob 5s ease-in-out 2.4s infinite; }
+  .mh-orbit .mh-ring { animation: mh-spin-in 1.4s cubic-bezier(.2,.7,.2,1) both; }
+  .mh-card { animation: mh-rise .9s cubic-bezier(.2,.7,.2,1) 1s both, mh-float 6s ease-in-out 2s infinite; }
+  .hero-namebadge, .m-hero-badge { animation: mh-rise .9s cubic-bezier(.2,.7,.2,1) 1.2s both; }
+  .hero .btn-primary.hero-btn-main { animation: mh-rise .9s cubic-bezier(.2,.7,.2,1) .36s both, mh-glow 3.2s ease-in-out 2.5s infinite; }
+}
+@keyframes mh-rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes mh-mark { from { background-size: 0% 100%; } to { background-size: 100% 100%; } }
+@keyframes mh-draw { from { stroke-dashoffset: 1; opacity: 0; } 20% { opacity: 1; } to { stroke-dashoffset: 0; opacity: 1; } }
+@keyframes mh-fly { from { opacity: 0; transform: translate(-60px, 40px) rotate(-32deg) scale(.7); } to { opacity: 1; transform: rotate(-32deg); } }
+@keyframes mh-bob { 0%,100% { transform: rotate(-32deg) translate(0,0); } 50% { transform: rotate(-32deg) translate(8px,0); } }
+@keyframes mh-spin-in { from { opacity: 0; transform: rotate(-60deg) scale(.92); } to { opacity: 1; transform: none; } }
+@keyframes mh-float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@keyframes mh-glow { 0%,100% { box-shadow: 0 10px 24px rgba(217,172,91,.25); } 50% { box-shadow: 0 10px 34px rgba(217,172,91,.55), 0 0 0 6px rgba(217,172,91,.12); } }
+/* Hero 2.0 – Bildmaße: Person groß, Orbit um den Kopf */
+@media (min-width: 981px) {
+  .hero .hero-image { height: auto !important; width: 114% !important; max-width: 720px; margin-left: -4%; aspect-ratio: 880 / 826 !important; display: block !important; }
+  .hero .hero-image .mh-cut { width: 100% !important; height: auto !important; display: block; }
+  .hero .mh-orbit { top: -9%; width: 84%; }
+  .mh-card { left: -12%; top: 44%; }
+  .hero-namebadge { right: 0 !important; bottom: 10% !important; }
+}
+@media (min-width: 981px) and (max-width: 1279px) {
+  .hero .hero-image { width: 100% !important; margin-left: 0; }
+  .mh-card { display: none; }
+  .hero-namebadge { right: 2% !important; }
+}

@@ -10,14 +10,14 @@
 
   /* ---- Konfiguration: hier die IDs eintragen ---- */
   var CFG = {
-    ga4: '',            /* z. B. 'G-XXXXXXXXXX' */
-    ads: '',            /* z. B. 'AW-123456789' */
-    labels: {           /* Conversion-Labels aus Google Ads (Ziele → Conversions) */
-      antrag: '',       /* Hauptziel: Online-Antrag abgeschickt */
-      kostenrahmen: '', /* Kostenübersicht angefragt */
-      nachricht: '',    /* Nachricht / Rückruf */
-      checkliste_pdf: '',
-      anruf: ''         /* Klick auf Telefonnummer */
+    ga4: 'G-ENE3X8ECZ1',     /* GA4-Property 568572269 „scheidung-online – Web“ */
+    ads: 'AW-809174302',     /* Google-Ads-Konto 336-571-5592 */
+    labels: {                /* Conversion-Labels aus Google Ads (Ziele → Conversions) */
+      antrag: '5T9PCIW3zsgdEJ6K7IED',         /* Hauptziel: Online-Antrag abgeschickt */
+      kostenrahmen: 'oMTvCI63zsgdEJ6K7IED',   /* Kostenübersicht angefragt */
+      nachricht: 'aBu0CIi3zsgdEJ6K7IED',      /* Nachricht / Rückruf */
+      checkliste_pdf: 'rg4ECIu3zsgdEJ6K7IED', /* Checkliste angefordert */
+      anruf: 'Dc2oCKHW0MgdEJ6K7IED'           /* Klick auf Telefonnummer */
     }
   };
   var CK = 'so-v3-consent';

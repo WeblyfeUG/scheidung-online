@@ -9,18 +9,23 @@
 
 :root {
   /* Papier & Tinte */
-  --e-paper: #F4F0E9;
-  --e-paper-2: #EAE4DA;      /* Stein: Wechselflächen */
-  --e-sheet: #FBF9F5;        /* Karten/Blätter */
-  --e-ink: #16202B;
-  --e-ink-deep: #0E151D;
-  --e-ink-soft: #55524C;
-  --e-ink-mute: #85807A;
-  --e-line: #D9D1C4;
-  --e-line-strong: #BFB4A3;
-  --e-brass: #9C7A45;
-  --e-brass-deep: #7A5E33;
+  --e-paper: #FAF8F4;
+  --e-paper-2: #F0ECE5;      /* Stein: Wechselflächen */
+  --e-sheet: #FFFFFF;        /* Karten/Blätter */
+  --e-ink: #0F1B2A;
+  --e-ink-deep: #0A1420;
+  --e-ink-soft: #3D3B37;
+  --e-ink-mute: #66625B;
+  --e-line: #DDD7CD;
+  --e-line-strong: #B5AB9B;
+  --e-brass: #8C6A35;
+  --e-brass-deep: #6E5328;
   --e-brass-light: #D4B985;
+  /* Kanzleiblau (dunkle Kapitel) & Siegellack (nur Handlungen) */
+  --e-navy: #12263A;
+  --e-navy-deep: #0B1A2A;
+  --e-cta: #B5451B;
+  --e-cta-deep: #943714;
   --e-serif: 'Newsreader', 'Iowan Old Style', Georgia, serif;
   --e-sans: 'Inter', Arial, sans-serif;
   --e-ease: cubic-bezier(.2, .7, .2, 1);
@@ -379,3 +384,93 @@ body.v3m h2 { font-size: 28px; }
 @media (min-width: 900px) { body.v3d .hero h1 { font-size: 52px !important; } }
 body.v3d input, body.v3d textarea, body.v3d select, body.v3m input, body.v3m textarea, body.v3m select { border-radius: 4px !important; }
 body.v3d .card, body.v3m .card, body.v3d .form-card, body.v3m .form-card, body.v3d [class*="photo"] img, body.v3m [class*="photo"] img { border-radius: 6px !important; box-shadow: none !important; }
+
+/* ============================================================
+   Kontrast & Konversion (12/2026, Refero: Crosby „ink and signal red“,
+   Aboard „paper, brown ink, burnt orange“). Ein einziger Signalton für
+   Handlungen (Siegellack), Kanzleiblau für dunkle Kapitel, helleres Papier,
+   dunklere Fließtexte. Alle Kontraste ≥ WCAG AA.
+   ============================================================ */
+body { color: var(--e-ink); }
+p, li { color: inherit; }
+.lead, .m-lead, .hero-sub, .m-hero-sub, .entry-card p, .process-step p, .suit-list li, .security-point p { color: var(--e-ink-soft) !important; }
+.eyebrow, .wz-eyebrow { font-weight: 600; }
+
+/* Handlungen: Siegellack, kräftig, gut greifbar */
+.btn-primary, .btn-gold, .topnav-cta, .nav-drawer-cta, .ks-cta, .m-sheet-cta, .wz-next,
+.final-cta .btn-gold, .final .btn-gold, .m-finalcta .btn-gold, [data-screen-label="Persönlich"] .btn-gold, .ks-result .btn-gold {
+  background: var(--e-cta) !important; color: #fff !important; border: 1px solid var(--e-cta) !important;
+  font-weight: 600 !important; letter-spacing: .005em;
+}
+.btn-primary:hover, .btn-gold:hover, .topnav-cta:hover, .nav-drawer-cta:hover, .ks-cta:hover, .m-sheet-cta:hover, .wz-next:hover,
+.final-cta .btn-gold:hover, .final .btn-gold:hover, .m-finalcta .btn-gold:hover, .ks-result .btn-gold:hover {
+  background: var(--e-cta-deep) !important; border-color: var(--e-cta-deep) !important; color: #fff !important;
+}
+.btn-primary, .btn-gold { min-height: 50px; }
+.hero-btn-main { min-height: 56px; padding-left: 28px !important; padding-right: 28px !important; font-size: 16.5px !important; }
+.btn-navy { background: var(--e-navy) !important; color: #fff !important; border: 1px solid var(--e-navy) !important; font-weight: 600 !important; }
+.btn-navy:hover { background: var(--e-navy-deep) !important; }
+.v3-top .btn-navy.v3-cta { background: var(--e-cta) !important; border-color: var(--e-cta) !important; }
+.v3-top .btn-navy.v3-cta:hover { background: var(--e-cta-deep) !important; }
+.btn-accent, .btn-secondary, .btn-line { border-width: 1.5px !important; border-color: var(--e-navy) !important; color: var(--e-navy) !important; font-weight: 600 !important; }
+.btn-accent:hover, .btn-secondary:hover, .btn-line:hover { background: var(--e-navy) !important; color: #fff !important; }
+.btn-ghost-light, .final .btn-ghost, .final-cta .btn-ghost { border-color: rgba(255,255,255,.55) !important; color: #fff !important; }
+.hero-cta-link { border-bottom-width: 1.5px; border-color: var(--e-cta); font-weight: 600; }
+.hero-cta-link:hover { color: var(--e-cta) !important; }
+
+/* Hero: Farbfläche hinter dem Foto, Vertrauenszeile mit Haken */
+.hero-image::before { inset: 22px -22px -22px 22px; border: 0; background: var(--e-navy); }
+.hero-namebadge { border-left-color: var(--e-cta) !important; }
+.hero-micro { color: var(--e-ink-soft) !important; font-weight: 500; }
+.hero-micro::before {
+  content: ""; display: inline-block; width: 14px; height: 14px; margin-right: 8px; vertical-align: -2px;
+  background: var(--e-cta);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E") center/contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+.service-bar, .m-servicebar { background: var(--e-navy-deep) !important; }
+
+/* Empfohlener Einstieg hebt sich ab: Kanzleiblau */
+.entry-card.featured { background: var(--e-navy) !important; border-color: var(--e-navy) !important; }
+.entry-card.featured h3, .entry-card.featured .entry-steps { color: #fff !important; }
+.entry-card.featured p { color: rgba(255,255,255,.78) !important; }
+.entry-card.featured .entry-step { color: var(--e-brass-light) !important; }
+.entry-card.featured .entry-badge { background: var(--e-cta) !important; }
+.entry-card.featured .es-dots i { background: rgba(255,255,255,.3) !important; }
+.entry-card.featured .es-dots i:nth-child(-n+3) { background: #fff !important; }
+.entry-card:not(.featured) { background: var(--e-sheet) !important; }
+.m-entry-card.featured { background: var(--e-navy) !important; border-color: var(--e-navy) !important; }
+.m-entry-card.featured h3, .m-entry-card.featured strong { color: #fff !important; }
+.m-entry-card.featured p, .m-entry-card.featured span:not(.m-entry-badge) { color: rgba(255,255,255,.8) !important; }
+.m-entry-card.featured .m-entry-badge { background: var(--e-cta) !important; }
+.m-entry-card.featured .m-entry-icon { color: var(--e-brass-light) !important; border-color: rgba(255,255,255,.3) !important; }
+
+/* Ablauf: gefüllte Ziffern */
+.process-section { background: var(--e-paper-2) !important; }
+.process-num, .m-timeline-num { background: var(--e-navy) !important; color: #fff !important; border-color: var(--e-navy) !important; }
+
+/* Dunkle Kapitel in Kanzleiblau statt Grauschwarz */
+[data-screen-label="Persönlich"], .m-section[data-screen-label="Persönlich"],
+.final-cta, .m-finalcta, .final, .security-visual, .ks-result { background: var(--e-navy) !important; }
+[data-screen-label="Persönlich"] blockquote, [data-screen-label="Persönlich"] p { color: rgba(255,255,255,.88) !important; }
+.final-cta .lead, .final .lead { color: rgba(255,255,255,.82) !important; }
+.site-footer, .m-footer, .v3-foot { background: var(--e-navy-deep) !important; }
+.final-cta { border-top: 4px solid var(--e-cta); }
+
+/* Karten klar vom Grund abheben */
+.suit-card, .security-point, .ks, .suit-quiz, .m-suit-card, .card, .form-card, .tw-card, .rev-card { border-color: var(--e-line) !important; }
+.suit-card, .ks, .suit-quiz, .m-suit-card, .tw-card, .rev-card { background: #fff !important; }
+.faq-toggle { border-color: var(--e-navy) !important; color: var(--e-navy) !important; }
+.faq-item.open .faq-toggle { background: var(--e-navy) !important; border-color: var(--e-navy) !important; }
+.ks-chips button.on, .sq-chips button.on, .sq-chips button[aria-pressed="true"] { background: var(--e-navy) !important; border-color: var(--e-navy) !important; color: #fff !important; }
+.wz-bar-fill { background: var(--e-cta) !important; }
+.rev-stars { color: var(--e-brass) !important; }
+.tick svg, .sp-item svg, .wz-hero-trust-item svg { color: var(--e-cta) !important; }
+
+/* Mobil: Sticky-Leiste und Kopf */
+.m-stickybar .btn, .m-stickybar a[href*="vorbereiten"] { background: var(--e-cta) !important; color: #fff !important; border-color: var(--e-cta) !important; }
+.app-tabbar a[href*="vorbereiten"], .app-tabbar .tab-cta { color: var(--e-cta) !important; }
+.hero-image { isolation: isolate; }
+.m-hero-badge { border-left-color: var(--e-cta) !important; }
+.m-hero-link { font-weight: 600 !important; }
+@media (min-width: 981px) { .hero-image::before { display: none; } .hero-image { overflow: visible !important; } .hero-photo { box-shadow: 22px 22px 0 var(--e-navy) !important; } .hero-visual { padding: 0 22px 22px 0; } }

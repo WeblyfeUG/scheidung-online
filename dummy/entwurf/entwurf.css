@@ -277,3 +277,45 @@ body.c{--font:'Plus Jakarta Sans',system-ui,sans-serif;--font-display:'Plus Jaka
   .c .hero .wrap{padding-top:0;margin-top:-56px}
 }
 @media (max-width:420px){ .logo-mark{display:none} .logo{font-size:15.5px} .top .btn{padding:0 14px;font-size:14px} .top .wrap{gap:10px;padding:0 16px} }
+
+/* ================= Entwurf D · Marine & Gold (Logofarben) ================= */
+body.d{--font:'Outfit',system-ui,sans-serif;--font-display:'Outfit',system-ui,sans-serif;--h-weight:600;--h1-light:300;--h1-bold:700;
+  --bg:#FFFFFF;--bg-alt:#F3F5F8;--text:#1B2638;--text-soft:#4F5B6E;--heading:#172D4C;--line:#E1E6ED;--line-strong:#C9D2DE;--card:#fff;
+  --accent-text:#9A6F2A;--accent-line:#CB9747;--cta:#D9AC5B;--cta-text:#172D4C;--cta-hover:#CB9747;--cta-shadow:0 12px 28px -12px rgba(203,151,71,.75);--focus:#D9AC5B;
+  --radius:16px;--radius-lg:24px;--radius-btn:12px;--radius-n:50%;--radius-in:12px;
+  --hero-bg:#172D4C;--hero-text:#fff;--hero-sub:rgba(255,255,255,.86);--tick:#E3B866;
+  --top-text:#fff;--top-solid:rgba(255,255,255,.96);--top-solid-text:#172D4C;
+  --trust-bg:#10223B;--trust-text:#fff;--trust-icon:#E3B866;--n-bg:#172D4C;--n-fg:#E3B866;
+  --feat-bg:#172D4C;--feat-text:#fff;--feat-soft:rgba(255,255,255,.82);--feat-tag:#D9AC5B;--feat-tag-text:#172D4C;
+  --person-bg:radial-gradient(110% 80% at 50% 30%,#22406A,#172D4C 70%);--cost-bg:#172D4C;--cost-text:#fff;--cost-soft:rgba(255,255,255,.8);
+  --final-bg:#172D4C;--final-text:#fff;--final-soft:rgba(255,255,255,.84);--foot-bg:#10223B;--foot-text:#fff}
+.d .logo-img img{height:38px;width:auto}
+.d .logo-img .l-dark{display:none}
+.d .top.scrolled .logo-img .l-dark{display:block}
+.d .top.scrolled .logo-img .l-light{display:none}
+.d .hero{background:radial-gradient(90% 80% at 78% 45%,#22406A 0%,#172D4C 55%,#12243F 100%)}
+.d .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:24px;align-items:end;width:100%;max-width:1400px;min-height:100svh;padding-top:80px}
+.d .hero-copy{align-self:center}
+.d .hero h1 .bold{color:#E3B866}
+.d .hero-person{position:relative;height:min(86svh,800px);display:flex;align-items:flex-end;justify-content:center}
+.d .hero-person img{position:relative;z-index:1;height:100%;width:auto;max-width:none}
+.d .hero-person .ring{position:absolute;left:50%;top:6%;width:min(88%,620px);aspect-ratio:1;transform:translateX(-50%);border-radius:50%;border:clamp(10px,1.2vw,18px) solid rgba(227,184,102,.0);box-shadow:inset 0 0 0 clamp(10px,1.2vw,18px) rgba(255,255,255,.07)}
+.d .hero-person .arrow{position:absolute;z-index:2;right:4%;top:30%;width:clamp(70px,8vw,120px);aspect-ratio:2/1;background:#CB9747;clip-path:polygon(0 0,100% 50%,0 100%,22% 50%);opacity:.95}
+.d .hero-name{position:absolute;z-index:3;left:6%;bottom:9%;background:#fff;color:#172D4C;padding:12px 18px;border-radius:12px;border-left:4px solid #CB9747;box-shadow:0 14px 30px rgba(0,0,0,.2)}
+.d .btn-ghost{color:#fff}
+.d .sec .btn-ghost,.d .person .btn-ghost{color:#172D4C}
+.d .final .btn-ghost{color:#fff}
+.d .kicker{letter-spacing:.06em;text-transform:uppercase;font-size:13px}
+@media (min-width:981px){ .d .hero h1{font-size:clamp(46px,5vw,80px)} }
+@media (max-width:980px){
+  .d .logo-img img{height:30px}
+  .d .hero .wrap{grid-template-columns:minmax(0,1fr);padding-top:68px;gap:0}
+  .d .hero-person{order:-1;height:42svh;margin-top:6px}
+  .d .hero-copy{padding:8px 0 44px}
+  .d .hero-name{left:0;bottom:12px;padding:8px 12px;font-size:13px}
+  .d .hero-name b{font-size:14px}
+  .d .hero-person .arrow{right:2%;top:26%}
+}
+.switch{max-width:calc(100vw - 24px);overflow-x:auto;scrollbar-width:none}
+.d .logo-img img{height:44px}
+@media (max-width:980px){ .d .logo-img img{height:32px} }

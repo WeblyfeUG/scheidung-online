@@ -27,11 +27,21 @@
     feld.appendChild(box);
     var beginn = form.querySelector('#t_beginn');
 
+    /* Hinweis, wenn Antwort und Datum nicht zusammenpassen (blockiert nicht) */
+    var widerspruch = document.createElement('div');
+    widerspruch.className = 'wz-legal-note tj-widerspruch';
+    widerspruch.setAttribute('role', 'status');
+    widerspruch.hidden = true;
+    widerspruch.innerHTML = ICON + '<span><strong>Bitte kurz prüfen:</strong> Ihre Antwort und der angegebene Trennungsbeginn passen nicht ganz zusammen. Eine ungefähre Angabe genügt — wir klären die Einzelheiten persönlich mit Ihnen.</span>';
+    feld.appendChild(widerspruch);
+
     function pruefen() {
       var gewaehlt = form.querySelector('input[name="t_jahr_getrennt"]:checked');
       var nein = gewaehlt && gewaehlt.value === 'Nein';
+      var ja = gewaehlt && gewaehlt.value === 'Ja';
       var m = beginn ? monateSeit(beginn.value) : null;
       box.hidden = !(nein || (m !== null && m < 12));
+      widerspruch.hidden = !(m !== null && ((nein && m >= 12) || (ja && m < 12)));
     }
     form.addEventListener('change', function (e) {
       if (e.target && (e.target.name === 't_jahr_getrennt' || e.target.id === 't_beginn')) pruefen();

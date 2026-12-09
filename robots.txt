@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Disallow: /hq
+Disallow: /mandant
+Disallow: /api/
+Disallow: /m/
+Disallow: /f/
+Disallow: /s/
+
+Sitemap: https://www.scheidung-online-direkt.de/sitemap.xml

@@ -63,3 +63,35 @@
   if (success) mo.observe(success, { attributes: true, attributeFilter: ['class', 'style'] });
   sync();
 })();
+
+/* Schnell-Check am Desktop (gleiche Logik wie mobil) */
+(function () {
+  var quiz = document.querySelector('.sq-desk');
+  if (!quiz) return;
+  var ans = {};
+  quiz.querySelectorAll('.sq-q').forEach(function (q) {
+    q.querySelectorAll('button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        q.querySelectorAll('button').forEach(function (x) { x.classList.remove('on'); x.setAttribute('aria-pressed', 'false'); });
+        b.classList.add('on'); b.setAttribute('aria-pressed', 'true');
+        ans[q.getAttribute('data-q')] = b.getAttribute('data-v');
+        if (Object.keys(ans).length === 3) {
+          var gut = ans['0'] === 'ja' && ans['1'] === 'ja' && ans['2'] === 'nein';
+          quiz.querySelector('#sq-ok').hidden = !gut;
+          quiz.querySelector('#sq-talk').hidden = gut;
+        }
+      });
+    });
+  });
+})();
+
+/* Menü-Knopf: Beschriftung folgt dem Zustand (öffnen / schließen) */
+(function () {
+  ['m-burger', 'nav-toggle'].forEach(function (id) {
+    var b = document.getElementById(id);
+    if (!b || !window.MutationObserver) return;
+    var set = function () { b.setAttribute('aria-label', b.getAttribute('aria-expanded') === 'true' ? 'Menü schließen' : 'Menü öffnen'); };
+    new MutationObserver(set).observe(b, { attributes: true, attributeFilter: ['aria-expanded'] });
+    set();
+  });
+})();

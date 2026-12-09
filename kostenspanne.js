@@ -16,7 +16,8 @@ function spanne(a,b,kids){var drei=(a+b)*3;return {low:kosten(wert(drei-kids*750
 function r50(x){return Math.round(x/50)*50;}
 function eur(x){return r50(x).toLocaleString('de-DE')+'\u00a0\u20ac';}
 function span(lo,hi){return r50(lo)===r50(hi)?'rund '+eur(lo):eur(lo)+' \u2013 '+eur(hi);}
-function num(v){return parseInt(String(v||'').replace(/[^0-9]/g,''),10)||0;}
+/* Deutsches Zahlenformat: Punkt = Tausender, Komma = Dezimal (Nachkommastellen abgeschnitten); kein Minus */
+function num(v){var t=String(v||'').trim();if(t.charAt(0)==='-')return 0;t=t.split(',')[0];return parseInt(t.replace(/[^0-9]/g,''),10)||0;}
 var TICK='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>';
 function render(root){
   var cta=root.getAttribute('data-ctahref')||'#vorbereiten';
@@ -35,25 +36,26 @@ function render(root){
   '<span class="ks-sub" id="ks-sub"></span>'+
   '<dl class="ks-break" id="ks-break" hidden><div><dt>Anwaltskosten (eine Anw\u00e4ltin)</dt><dd id="ks-anw"></dd></div><div><dt>Gerichtskosten</dt><dd id="ks-ger"></dd></div></dl>'+
   '<p class="ks-why"><strong>Warum eine Spanne?</strong> Den Verfahrenswert setzt das Familiengericht fest \u2014 vor allem nach dem Einkommen beider Ehegatten und dem Versorgungsausgleich. Die Gerichtskosten werden in der Regel zwischen den Ehegatten geteilt.</p>'+
+  '<p class="ks-cap" id="ks-cap" hidden>Bei sehr hohen Einkommen ist der Verfahrenswert gedeckelt \u2014 bitte fordern Sie eine pers\u00f6nliche Kostenübersicht an.</p>'+
   '<div class="ks-vkh" id="ks-vkh" hidden>Bei diesem Einkommen kann <a href="'+vkh+'">Verfahrenskostenhilfe</a> in Frage kommen \u2014 wir pr\u00fcfen das kostenfrei mit Ihnen.</div>'+
   '<a class="ks-cta" href="'+cta+'">'+TICK+' Unverbindlich online starten</a>'+
   '</div></div>'+
   '<p class="ks-foot">Berechnet nach den gesetzlichen Geb\u00fchrentabellen (RVG, FamGKG) f\u00fcr Scheidung und Versorgungsausgleich bei einvernehmlichem Verlauf, inkl. MwSt. Unverbindliche Orientierung, keine abschlie\u00dfende Kostenberechnung. Die Geb\u00fchren sind gesetzlich festgelegt \u2014 keine Kanzlei darf sie unterschreiten (\u00a7\u00a049b BRAO).</p>'+
   '</div>';
   var a=root.querySelector('#ks-a'),b=root.querySelector('#ks-b'),chips=root.querySelectorAll('.ks-chips button');
-  var range=root.querySelector('#ks-range'),sub=root.querySelector('#ks-sub'),brk=root.querySelector('#ks-break'),anw=root.querySelector('#ks-anw'),ger=root.querySelector('#ks-ger'),vkhEl=root.querySelector('#ks-vkh');
+  var range=root.querySelector('#ks-range'),sub=root.querySelector('#ks-sub'),brk=root.querySelector('#ks-break'),anw=root.querySelector('#ks-anw'),ger=root.querySelector('#ks-ger'),vkhEl=root.querySelector('#ks-vkh'),capEl=root.querySelector('#ks-cap');
   var kids=0;
   function fmt(inp){var n=num(inp.value);inp.value=n?n.toLocaleString('de-DE'):'';}
   function upd(){
     var A=num(a.value),B=num(b.value);
-    if(!A&&!B){range.className='ks-range muted';range.textContent='Tragen Sie die Nettoeinkommen ein \u2014 die Spanne erscheint sofort.';sub.textContent='';brk.hidden=true;vkhEl.hidden=true;return;}
+    if(!A&&!B){range.className='ks-range muted';range.textContent='Tragen Sie die Nettoeinkommen ein \u2014 die Spanne erscheint sofort.';sub.textContent='';anw.textContent='';ger.textContent='';brk.hidden=true;vkhEl.hidden=true;capEl.hidden=true;return;}
     var s=spanne(A,B,kids);
     range.className='ks-range';range.textContent=span(s.low.sum,s.high.sum);
     sub.textContent='gesamt f\u00fcr Gericht und eine Anw\u00e4ltin bei einvernehmlicher Scheidung, inkl. MwSt.';
     anw.textContent=span(s.low.anwalt,s.high.anwalt);ger.textContent=span(s.low.gericht,s.high.gericht);
-    brk.hidden=false;vkhEl.hidden=!(A+B<2000);
+    brk.hidden=false;vkhEl.hidden=!(A+B<2000);capEl.hidden=!((A+B)*3+VA_PAUSCHAL>=MAX_WERT);
   }
-  [a,b].forEach(function(inp){inp.addEventListener('input',upd);inp.addEventListener('blur',function(){fmt(inp);});});
+  [a,b].forEach(function(inp){inp.addEventListener('input',function(){if(inp.value.indexOf('-')!==-1)inp.value='';upd();});inp.addEventListener('blur',function(){fmt(inp);});});
   Array.prototype.forEach.call(chips,function(c){c.addEventListener('click',function(){Array.prototype.forEach.call(chips,function(x){x.classList.remove('on');});c.classList.add('on');kids=parseInt(c.getAttribute('data-k'),10)||0;upd();});});
 }
 function init(){Array.prototype.forEach.call(document.querySelectorAll('[data-kostenspanne]'),render);}

@@ -673,8 +673,12 @@ var __RM = window.matchMedia && window.matchMedia('(prefers-reduced-motion: redu
     var trigger = document.querySelector(triggerSel);
     var container = document.querySelector(containerSel);
     if (!trigger || !container) return;
+    var wasOpen = document.body.classList.contains(openClass);
     new MutationObserver(function () {
-      if (!document.body.classList.contains(openClass)) {
+      var isOpen = document.body.classList.contains(openClass);
+      var justClosed = wasOpen && !isOpen;
+      wasOpen = isOpen;
+      if (justClosed) {
         if (container.contains(document.activeElement) || document.activeElement === document.body) {
           trigger.focus();
         }

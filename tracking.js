@@ -1,9 +1,7 @@
 /* ============================================================
    Tracking — Google Analytics 4 + Google Ads mit Consent Mode v2.
-   Solange unten keine IDs eingetragen sind, wird KEIN Google-Skript
-   geladen; Ereignisse landen nur im lokalen dataLayer (wirkungslos).
-   Ohne Einwilligung („Akzeptieren“ im Banner) bleiben alle Google-
-   Speicher verweigert und es werden keine Cookies gesetzt.
+   Das Google-Tag wird erst nach „Akzeptieren“ geladen. Ohne
+   Einwilligung oder nach „Ablehnen“ geht keine Anfrage an Google.
    ============================================================ */
 (function () {
   'use strict';
@@ -30,19 +28,18 @@
   function consent() { try { return localStorage.getItem(CK); } catch (e) { return null; } }
   var granted = consent() === 'accepted';
 
-  /* Consent Mode v2: Standard verweigert, vor jedem anderen Aufruf */
-  gtag('consent', 'default', {
-    ad_storage: granted ? 'granted' : 'denied',
-    ad_user_data: granted ? 'granted' : 'denied',
-    ad_personalization: granted ? 'granted' : 'denied',
-    analytics_storage: granted ? 'granted' : 'denied',
-    wait_for_update: 500
-  });
-  gtag('set', 'ads_data_redaction', true);
-  gtag('set', 'url_passthrough', false);
-
-  var aktiv = !!(CFG.ga4 || CFG.ads);
-  if (aktiv) {
+  /* Google-Tag wird ERST nach Einwilligung geladen. Vorher (und nach
+     „Ablehnen“) geht keine einzige Anfrage an Google-Dienste. */
+  var geladen = false;
+  function ladeGoogle() {
+    if (geladen || !(CFG.ga4 || CFG.ads)) return;
+    geladen = true;
+    gtag('consent', 'default', {
+      ad_storage: 'granted', ad_user_data: 'granted',
+      ad_personalization: 'granted', analytics_storage: 'granted'
+    });
+    gtag('set', 'ads_data_redaction', true);
+    gtag('set', 'url_passthrough', false);
     var s = document.createElement('script');
     s.async = true;
     s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(CFG.ga4 || CFG.ads);
@@ -51,6 +48,7 @@
     if (CFG.ga4) gtag('config', CFG.ga4, { anonymize_ip: true });
     if (CFG.ads) gtag('config', CFG.ads, { allow_enhanced_conversions: true });
   }
+  if (granted) ladeGoogle();
 
   /* ---- Herkunft (gclid/UTM) erfassen: im Speicher, persistent nur mit Einwilligung ---- */
   var attr = null;
@@ -72,11 +70,17 @@
 
   function onConsent(wert) {
     granted = wert === 'accepted';
-    var g = granted ? 'granted' : 'denied';
-    gtag('consent', 'update', { ad_storage: g, ad_user_data: g, ad_personalization: g, analytics_storage: g });
-    if (granted && attr) { try { sessionStorage.setItem(ATTR_KEY, JSON.stringify(attr)); } catch (e) {} }
-    if (!granted) { try { sessionStorage.removeItem(ATTR_KEY); } catch (e) {} }
-    track('consent_choice', { wahl: wert });
+    if (granted) {
+      if (attr) { try { sessionStorage.setItem(ATTR_KEY, JSON.stringify(attr)); } catch (e) {} }
+      if (geladen) gtag('consent', 'update', { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted', analytics_storage: 'granted' });
+      else ladeGoogle();
+      track('consent_choice', { wahl: wert });
+    } else {
+      try { sessionStorage.removeItem(ATTR_KEY); } catch (e) {}
+      /* Bereits geladenes Tag (Widerruf auf derselben Seite): auf verweigert stellen,
+         ab jetzt keine Ereignisse mehr; ab dem nächsten Seitenaufruf lädt es gar nicht. */
+      if (geladen) gtag('consent', 'update', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied' });
+    }
   }
   document.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('[data-consent]');
@@ -89,11 +93,13 @@
     return s ? s.getAttribute('data-screen-label') : '';
   }
   function track(name, params) {
+    if (!granted || !geladen) return;
     params = params || {};
     params.seite = location.pathname;
     gtag('event', name, params);
   }
   function conversion(art, extra) {
+    if (!granted || !geladen) return;
     var label = CFG.labels[art];
     if (CFG.ads && label) gtag('event', 'conversion', Object.assign({ send_to: CFG.ads + '/' + label }, extra || {}));
   }
@@ -167,6 +173,8 @@
           if (!res.ok) return;
           var typ = body.type || 'antrag';
           var email = body.email || body.c_email || (body.kontakt && body.kontakt.email) || '';
+          /* Testmodus: Anfragen von der Test-Adresse lösen keine Conversion aus */
+          if (String(email).trim().toLowerCase() === 'info@weblyfe.de') return;
           var tel = body.c_telefon || (body.kontakt && body.kontakt.telefon) || '';
           if (granted && CFG.ads && email) {
             var ud = { email: email.trim().toLowerCase() };

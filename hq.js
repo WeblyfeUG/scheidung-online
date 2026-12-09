@@ -27,7 +27,7 @@
   var QUELLE_DOK = { mandant: 'Mandant', kanzlei: 'Kanzlei', system: 'System' };
   var MAIL_STATUS = { gesendet: 'Gesendet', fehler: 'Fehler', geplant: 'Entwurf' };
   var EREIGNIS = {
-    eingang: 'Anfrage eingegangen', status: 'Status geändert', notiz: 'Notizen gespeichert', wiedervorlage: 'Wiedervorlage', mail_gesendet: 'E-Mail gesendet', mail_fehler: 'E-Mail fehlgeschlagen', mail_geplant: 'E-Mail-Entwurf angelegt',
+    eingang: 'Anfrage eingegangen', status: 'Status geändert', notiz: 'Notizen gespeichert', wiedervorlage: 'Wiedervorlage', mail_gesendet: 'E-Mail gesendet', mail_fehler: 'Mail nicht gesendet', mail_geplant: 'E-Mail-Entwurf angelegt',
     ki: 'KI-Einordnung', spam: 'Als Spam markiert', kein_spam: 'Spam-Markierung aufgehoben', akte: 'Akte geändert', dokument: 'Word-Dokument erzeugt', dokument_hochgeladen: 'Dokument hochgeladen', dokument_geloescht: 'Dokument gelöscht',
     angaben_geaendert: 'Angaben geändert (Kanzlei)', kosten: 'Kosten angepasst', kosten_gesendet: 'Kostenübersicht gesendet', termin: 'Termin eingetragen', termin_geloescht: 'Termin gelöscht',
     link_neu: 'Neuer Link angefordert', keine_reaktion: 'Keine Reaktion nach Erinnerungen', checkliste_gesendet: 'Checkliste gesendet', fragebogen_vollstaendig: 'Fragebogen vollständig', antrag: 'Antragsfelder geändert'
@@ -100,6 +100,9 @@
   function quelleLabel(typ) { var q = QUELLEN.filter(function (x) { return x[0] === typ; })[0]; return q ? q[1] : typ; }
   function statusChip(s) { return h('span', { class: 'chip st-' + s, text: LABEL[s] || s }); }
   function quelleChip(typ) { return h('span', { class: 'chip chip-quelle', text: quelleLabel(typ) }); }
+  /* Testanfragen (E-Mail info@weblyfe.de) sichtbar markieren */
+  function istTest(a) { return String(a && a.email || '').trim().toLowerCase() === 'info@weblyfe.de' || !!(a && a.daten && a.daten.meta && a.daten.meta.test); }
+  function testChip(a) { return istTest(a) ? h('span', { class: 'chip chip-test', text: 'Test' }) : null; }
   function kiChip(ampel, titel) { return ampel ? h('span', { class: 'ki ki-' + ampel, title: titel || null }, [h('i'), KI[ampel]]) : h('span', { class: 'ki ki-leer', text: '—' }); }
   function fehlerText(r) { return (r && FEHLER[r.error]) || (r && r.error ? 'Fehler: ' + r.error : 'Unbekannter Fehler.'); }
 
@@ -399,7 +402,7 @@
         return h('button', { type: 'button', class: 'liste-zeile', role: 'listitem', 'data-id': a.id, onclick: function () { navigiere('#/a/' + a.id); } }, [
           h('span', { class: 'zelle-name' }, [h('span', { class: 'name', text: name(a) }), h('span', { class: 'sub', text: (a.az_kanzlei ? a.az_kanzlei + ' · ' : a.nummer + ' · ') + (a.email || '') })]),
           h('span', { class: 'eingang', title: datum(a.created_at, true), text: relativ(a.created_at) }),
-          h('span', { class: 'spalte-quelle' }, quelleChip(a.typ)),
+          h('span', { class: 'spalte-quelle' }, [quelleChip(a.typ), testChip(a)]),
           h('span', null, kiChip(a.ki_ampel, a.ki_zusammenfassung)),
           h('span', null, statusChip(a.status)),
           h('span', { class: 'aktion' + (a.status === 'neu' ? ' fett' : ''), text: a.naechste_aktion }),
@@ -502,7 +505,7 @@
     main.appendChild(h('section', { 'aria-label': 'Anfrage ' + a.nummer }, [
       h('button', { type: 'button', class: 'zurueck', text: '← Posteingang', onclick: function () { navigiere('#/posteingang'); } }),
       h('header', { class: 'detail-kopf' }, [
-        h('div', null, [h('div', { class: 'nummer', text: a.nummer }), h('h2', { text: name(a) }), h('div', { class: 'meta' }, [quelleChip(a.typ), statusChip(a.status), a.spam ? h('span', { class: 'chip st-widerrufen', text: 'Spam' }) : null, h('span', { text: 'Eingang ' + datum(a.created_at, true) }),
+        h('div', null, [h('div', { class: 'nummer', text: a.nummer }), h('h2', { text: name(a) }), h('div', { class: 'meta' }, [quelleChip(a.typ), testChip(a), statusChip(a.status), a.spam ? h('span', { class: 'chip st-widerrufen', text: 'Spam' }) : null, h('span', { text: 'Eingang ' + datum(a.created_at, true) }),
           a.email ? h('span', null, ['· ', h('a', { href: 'mailto:' + a.email, text: a.email })]) : null, a.telefon ? h('span', null, ['· ', h('a', { href: 'tel:' + a.telefon.replace(/[^\d+]/g, ''), text: a.telefon })]) : null])]),
         aktionen
       ]),

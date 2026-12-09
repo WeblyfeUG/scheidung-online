@@ -11,29 +11,45 @@
   var KEYBOARD = ['qwer', 'wert', 'ertz', 'rtzu', 'tzui', 'zuio', 'uiop', 'asdf', 'sdfg', 'dfgh', 'fghj', 'ghjk', 'hjkl', 'yxcv', 'zxcv', 'xcvb', 'cvbn', 'vbnm'];
   var JUNK = ['test', 'asd', 'abc', 'xxx', 'bla', 'blabla', 'dummy', 'fake', 'spam', 'keine', 'nichts', 'egal'];
 
-  /* true = sieht nach Tastatur-Geklimper aus */
+  var TEST_EMAIL = 'info@weblyfe.de';
+  var L = 'a-zäöüßàáâéèêíìîóòôúùûæøåçñ';
+
+  /* true = sieht nach Tastatur-Geklimper aus.
+     Bewusst KEINE Regeln mehr für „drei gleiche Buchstaben“ über Wortgrenzen
+     (Ann Neumann, Schlossstraße, Schifffahrt) oder „6 Konsonanten in Folge“
+     (Marktstraße, Herbststraße, Goldschmidt) — beides trifft echte Namen. */
   function gibberish(v) {
     var s = String(v || '').toLowerCase();
-    var letters = s.replace(/[^a-zäöüßàáâéèêíìîóòôúùûæøåçñ]/g, '');
+    var letters = s.replace(new RegExp('[^' + L + ']', 'g'), '');
     if (!letters) return true;
     if (JUNK.indexOf(s.trim()) !== -1) return true;
-    if (/(.)\1\1/.test(letters)) return true;
     for (var i = 0; i < KEYBOARD.length; i++) if (letters.indexOf(KEYBOARD[i]) !== -1) return true;
     var words = s.split(/[\s.,'’\/()-]+/);
     for (var j = 0; j < words.length; j++) {
-      var w = words[j].replace(/[^a-zäöüßàáâéèêíìîóòôúùûæøåçñ]/g, '');
-      if (w.length >= 4 && !VOWELS.test(w)) return true;
-      if (/[^aeiouyäöüàáâéèêíìîóòôúùûæøå]{6,}/.test(w)) return true;
+      var w = words[j].replace(new RegExp('[^' + L + ']', 'g'), '');
+      if (w.length >= 3 && /^(.)\1+$/.test(w)) return true;   /* „xxx“, „aaaa“ */
+      if (w.length >= 4 && !VOWELS.test(w)) return true;     /* „bcdfg“ */
     }
     return false;
   }
 
+  /* Testmodus: E-Mail genau info@weblyfe.de → Vorname „TEST“ sowie Ziffern
+     und Doppelpunkt im Namen erlaubt (z. B. „E2E Antrag 14:32“). */
+  function isTest(email) {
+    return String(email || '').trim().toLowerCase() === TEST_EMAIL;
+  }
+  function testName(v) {
+    return v.length >= 2 && v.length <= 80 && /^[\p{L}\p{N}][\p{L}\p{N}'’ .:-]*$/u.test(v);
+  }
+
+  var NAME_CHARS = /^[\p{L}][\p{L}'’ .-]*$/u;
+  var ORT_CHARS = /^[\p{L}][\p{L}'’ .()\/-]*$/u;
   var RULES = {
     name: function (v) {
-      return v.length >= 2 && v.length <= 80 && /^[\p{L}][\p{L}'’ .-]*$/u.test(v) && !gibberish(v);
+      return v.length >= 2 && v.length <= 80 && NAME_CHARS.test(v) && !gibberish(v);
     },
     ort: function (v) {
-      return v.length >= 2 && v.length <= 60 && /^[\p{L}][\p{L}'’ .()\/-]*$/u.test(v) && !gibberish(v);
+      return v.length >= 2 && v.length <= 60 && ORT_CHARS.test(v) && !gibberish(v);
     },
     plz: function (v) {
       return /^\d{5}$/.test(v) && v !== '00000';
@@ -52,18 +68,32 @@
   };
 
   var MSG = {
-    name: 'Bitte prüfen Sie Ihre Eingabe — bitte nur Buchstaben, Leerzeichen und Bindestriche.',
+    name: 'Bitte prüfen Sie den Namen — er wirkt unvollständig oder zufällig.',
+    name_chars: 'Bitte nur Buchstaben, Leerzeichen, Apostroph und Bindestriche verwenden.',
     ort: 'Bitte geben Sie einen gültigen Ort an.',
     plz: 'Bitte geben Sie eine fünfstellige Postleitzahl an.',
     phone: 'Bitte geben Sie eine gültige Telefonnummer an (Ziffern, + und Leerzeichen).',
     email: 'Bitte geben Sie eine gültige E-Mail-Adresse an.',
-    address: 'Bitte prüfen Sie die Anschrift (Straße, PLZ, Ort).'
+    address: 'Bitte prüfen Sie die Anschrift (Straße, Hausnummer, PLZ, Ort).'
   };
 
-  /* '' = in Ordnung, sonst Fehlermeldung */
-  function check(type, value) {
+  /* Im Browser: Testmodus, wenn im selben Formular/auf der Seite die Test-Adresse steht */
+  function testImBrowser() {
+    if (typeof document === 'undefined') return false;
+    var f = document.querySelectorAll('input[type="email"]');
+    for (var i = 0; i < f.length; i++) if (isTest(f[i].value)) return true;
+    return false;
+  }
+
+  /* '' = in Ordnung, sonst Fehlermeldung. opts.test erzwingt/verbietet den Testmodus. */
+  function check(type, value, opts) {
     var v = String(value || '').trim();
     if (!v || !RULES[type]) return '';
+    var test = opts && typeof opts.test === 'boolean' ? opts.test : testImBrowser();
+    if (type === 'name') {
+      if (test && testName(v)) return '';
+      if (!NAME_CHARS.test(v)) return MSG.name_chars;
+    }
     return RULES[type](v) ? '' : MSG[type];
   }
 
@@ -82,7 +112,7 @@
     return { hp: hp ? hp.value : '', fill_ms: Date.now() - T0 };
   }
 
-  var api = { check: check, gibberish: gibberish, protect: protect, meta: meta };
+  var api = { check: check, gibberish: gibberish, protect: protect, meta: meta, isTest: isTest };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; /* api/lead.js */
   else window.SOGuard = api;
 })();

@@ -84,8 +84,8 @@ function ergaenzung(b) {
 }
 
 // Plausibilität (gleiche Regeln wie im Browser, form-guard.js)
-function ok(type, v) {
-  return typeof v === 'string' && v.trim().length > 0 && guard.check(type, v) === '';
+function ok(type, v, test) {
+  return typeof v === 'string' && v.trim().length > 0 && guard.check(type, v, { test: !!test }) === '';
 }
 
 // Fangfeld gefüllt oder in unter 1,5 s ausgefüllt
@@ -103,13 +103,14 @@ function validate(b) {
     // Kontakt-Baustein: Name + E-Mail + Nachricht, Antwort per E-Mail (kein Rückruf-Versprechen)
     if (b.dsgvo_zugestimmt !== true) return 'consent_required';
     if (!nonBlank(b.name, 160) || !isEmail(b.email) || !nonBlank(b.nachricht, 2000)) return 'missing_fields';
-    if (!ok('name', b.name)) return 'invalid_fields';
+    if (!ok('name', b.name, guard.isTest(b.email))) return 'invalid_fields';
   } else if (b.type === 'kostenrahmen') {
     // Stand 12.10.2026: E-Mail Pflicht (schriftliche Kostenübersicht binnen zwei Werktagen), Telefon optional
     if (b.cost_dsgvo !== true) return 'consent_required';
     if (!nonBlank(b.c_vorname, 120) || !nonBlank(b.c_nachname, 120) || !isEmail(b.c_email)) return 'missing_fields';
     if (b.c_telefon && !str(b.c_telefon, 60)) return 'invalid_phone';
-    if (!ok('name', b.c_vorname) || !ok('name', b.c_nachname) || (b.c_telefon && !ok('phone', b.c_telefon))) return 'invalid_fields';
+    const t = guard.isTest(b.c_email);
+    if (!ok('name', b.c_vorname, t) || !ok('name', b.c_nachname, t) || (b.c_telefon && !ok('phone', b.c_telefon))) return 'invalid_fields';
     if (b.c_nachricht && !str(b.c_nachricht, 2000)) return 'message_too_long';
   } else {
     // Antrags-Wizard: eigenes Consent-Feld + Kontaktdaten + Plausibilität der Pflichtfelder
@@ -120,9 +121,10 @@ function validate(b) {
     const st = b.situation || {};
     const ep = b.ehepartner || {};
     const ki = b.kinder || {};
-    if (!ok('name', k.vorname) || !ok('name', k.nachname) || !ok('phone', k.telefon) ||
+    const t = guard.isTest(k.email);
+    if (!ok('name', k.vorname, t) || !ok('name', k.nachname, t) || !ok('phone', k.telefon) ||
         !ok('plz', st.ehewohnung_plz) || !ok('ort', st.ehewohnung_ort) ||
-        !ok('name', ep.name) || !ok('address', ep.anschrift) ||
+        !ok('name', ep.name, t) || !ok('address', ep.anschrift) ||
         (ki.vorhanden === 'Ja' && !nonBlank(ki.wohnort, 120))) {
       return 'invalid_fields';
     }
@@ -178,6 +180,7 @@ function toRow(b) {
       ergaenzung: ergaenzung(b)
     }, pick(b, ['nachricht', 'dsgvo_zugestimmt']));
   }
+  if (guard.isTest(row.email)) row.daten.meta.test = true;
   return row;
 }
 

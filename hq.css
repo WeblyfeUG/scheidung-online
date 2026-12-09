@@ -125,6 +125,7 @@ label > input, label > select, label > textarea { margin-top: 4px; font-weight: 
 /* ---------- Chips ---------- */
 .chip { display: inline-flex; align-items: center; font-size: 11.5px; font-weight: 700; letter-spacing: .03em; padding: 2px 8px; border-radius: 999px; white-space: nowrap; border: 1px solid transparent; }
 .chip-quelle { background: transparent; border-color: var(--rahmen-stark); color: var(--gedaempft); }
+.chip-test { background: #FFF3D6; border-color: #CB9747; color: #7A5414; font-weight: 600; }
 .st-neu { background: var(--neu-bg); color: var(--neu-ink); }
 .st-in_pruefung, .st-mandat_angeboten, .st-antrag_vorbereitung, .st-eingereicht, .st-termin { background: var(--blau-hell); color: var(--navy); }
 .st-unterschrieben, .st-fragebogen_vollstaendig { background: var(--gruen-hell); color: var(--gruen-dunkel); }

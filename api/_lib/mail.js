@@ -73,6 +73,16 @@ function text(bloecke, e, tabelle) {
     e.kanzlei.name + ' · ' + e.kanzlei.anschrift + ' · ' + e.kanzlei.telefon + '\n' + einstLib.oeffnungszeitenText(e);
 }
 
+function istProduktion() { return process.env.VERCEL_ENV === 'production'; }
+
+/* Liefert { ok, wert } oder { ok:false, fehler } — MAIL_FROM vor HQ-Einstellung */
+function absenderAdresse(ausEinstellung) {
+  const wert = String(process.env.MAIL_FROM || ausEinstellung || '').trim();
+  if (!wert || !/@/.test(wert)) return { ok: false, fehler: 'absender_fehlt (MAIL_FROM)' };
+  if (/@resend\.dev\b/i.test(wert) && istProduktion()) return { ok: false, fehler: 'absender_testadresse (MAIL_FROM = resend.dev, Domain nicht verifiziert)' };
+  return { ok: true, wert };
+}
+
 /* Versand über den Anbieter. Liefert { ok, provider_id, fehler } */
 async function zustellen({ an, betreff, html: h, text: t, anhaenge, absender, replyTo }) {
   const provider = (process.env.MAIL_PROVIDER || '').toLowerCase();
@@ -88,6 +98,12 @@ async function zustellen({ an, betreff, html: h, text: t, anhaenge, absender, re
     return { ok: true, provider_id: 'log' };
   }
   if (provider !== 'resend' || !process.env.MAIL_API_KEY) return { ok: false, fehler: 'mail_not_configured' };
+  /* Absender/Antwortadresse: Umgebungsvariablen haben Vorrang vor den HQ-Einstellungen.
+     Kein stiller Rückfall auf die Resend-Testadresse (stellt nur an das eigene Konto zu). */
+  const from = absenderAdresse(absender);
+  if (!from.ok) return { ok: false, fehler: from.fehler };
+  absender = from.wert;
+  replyTo = (process.env.MAIL_REPLY_TO || '').trim() || replyTo;
   try {
     const res = await fetch('https://api.resend.com/emails', {
       method: 'POST',

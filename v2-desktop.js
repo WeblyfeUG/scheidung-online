@@ -114,7 +114,7 @@ var __RM = window.matchMedia && window.matchMedia('(prefers-reduced-motion: redu
     const dots = Array.from(dotsWrap.children);
 
     function updateProgress() {
-      const pct = Math.round((current / TOTAL) * 100);
+      const pct = current >= TOTAL ? 95 : Math.round((current / TOTAL) * 100); /* 100 % erst nach dem Absenden */
       bar.style.width = pct + '%';
       pctEl.textContent = pct;
       curStepEl.textContent = current;
@@ -157,6 +157,8 @@ var __RM = window.matchMedia && window.matchMedia('(prefers-reduced-motion: redu
       if (err) err.classList.toggle('show', on);
     }
 
+    /* das im Dokument zuerst stehende von zwei Elementen (für den Fokus auf das erste Fehlerfeld) */
+    function vorher(a, b) { if (!a) return b; if (!b) return a; return (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_PRECEDING) ? b : a; }
     function validateStep(n) {
       const stepEl = steps.find(s => Number(s.dataset.step) === n);
       let firstBad = null;
@@ -177,7 +179,7 @@ var __RM = window.matchMedia && window.matchMedia('(prefers-reduced-motion: redu
         if (err) err.textContent = msg || err.dataset.empty;
         if (msg) bad = true;
         setErr(inp, bad);
-        if (bad && !firstBad) firstBad = inp;
+        if (bad) firstBad = vorher(firstBad, inp);
       });
 
       /* radio groups */
@@ -192,7 +194,7 @@ var __RM = window.matchMedia && window.matchMedia('(prefers-reduced-motion: redu
         const wrap = group[0].closest('.wz-field');
         const err = wrap && wrap.querySelector('.wz-err');
         if (err) err.classList.toggle('show', !checked);
-        if (!checked && !firstBad) firstBad = group[0];
+        if (!checked) firstBad = vorher(firstBad, group[0]);
       });
 
       /* Kinder-Anzahl (Schritt 4, wenn "Ja") */
@@ -200,12 +202,12 @@ var __RM = window.matchMedia && window.matchMedia('(prefers-reduced-motion: redu
         const inp = document.getElementById('k_anzahl');
         const bad = !inp.value.trim() || Number(inp.value) < 1;
         setErr(inp, bad);
-        if (bad && !firstBad) firstBad = inp;
+        if (bad) firstBad = vorher(firstBad, inp);
         /* Bei wem leben die Kinder? (bestimmt die Zuständigkeit) */
         const wo = document.querySelector('input[name=k_wohnort]:checked');
         const woErr = document.getElementById('k_wohnort-err');
         if (woErr) woErr.classList.toggle('show', !wo);
-        if (!wo && !firstBad) firstBad = document.querySelector('input[name=k_wohnort]');
+        if (!wo) firstBad = vorher(firstBad, document.querySelector('input[name=k_wohnort]'));
       }
 
       /* DSGVO-Einwilligung (Schritt 6) */
@@ -216,7 +218,7 @@ var __RM = window.matchMedia && window.matchMedia('(prefers-reduced-motion: redu
         const bad = !cb.checked;
         consent.classList.toggle('invalid', bad);
         if (err) err.classList.toggle('show', bad);
-        if (bad && !firstBad) firstBad = cb;
+        if (bad) firstBad = vorher(firstBad, cb);
       }
 
       if (firstBad) {
@@ -298,7 +300,7 @@ var __RM = window.matchMedia && window.matchMedia('(prefers-reduced-motion: redu
     function restore() {
       let saved;
       try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY)); } catch (e) {}
-      if (!saved) return;
+      if (!saved) return 0;
       const s = saved.scalar || {};
       Object.keys(s).forEach(name => {
         const radios = form.querySelectorAll('input[type=radio][name="' + name + '"]');
@@ -312,6 +314,14 @@ var __RM = window.matchMedia && window.matchMedia('(prefers-reduced-motion: redu
       if (s.k_vorhanden === 'Ja') childrenBlock.classList.add('show');
       updateKids();
       if (msgEl && msgCount) msgCount.textContent = (msgEl.value || '').length + ' / 500';
+      const hatDaten = Object.keys(s).some(k => s[k]);
+      const st = Math.min(TOTAL, Math.max(1, parseInt(saved.step, 10) || 1));
+      return hatDaten ? st : 0;
+    }
+    function zeigeWiederhergestellt() {
+      if (!feedback || !feedbackTxt) return;
+      feedbackTxt.textContent = 'Ihre bisherigen Angaben wurden wiederhergestellt.';
+      feedback.classList.remove('show'); void feedback.offsetWidth; feedback.classList.add('show');
     }
 
     /* ============================================================
@@ -445,9 +455,10 @@ var __RM = window.matchMedia && window.matchMedia('(prefers-reduced-motion: redu
 
     /* ---- init ---- */
     if (window.SOGuard) SOGuard.protect(form);
-    restore();
+    const wiederStep = restore();
     updateProgress();
-    showStep(1);
+    showStep(wiederStep || 1);
+    if (wiederStep) zeigeWiederhergestellt();
   })();
   
 
@@ -477,7 +488,7 @@ var __RM = window.matchMedia && window.matchMedia('(prefers-reduced-motion: redu
       var bad = (inp.required && !inp.value.trim()) || !!msg;
       if (err) err.textContent = msg || err.dataset.empty;
       setErr(inp, bad);
-      if (bad && !firstBad) firstBad = inp;
+      if (bad) firstBad = vorher(firstBad, inp);
     });
     var cb = document.getElementById('cost-dsgvo');
     var consent = document.getElementById('cost-consent');

@@ -458,3 +458,53 @@ body.v3d .hp-figure::after { content: ""; position: absolute; left: 6%; right: 6
 .wz-side [class*="help"] [class*="icon"], .wz-side [class*="contact"] [class*="icon"] { background: #F6EBD7 !important; color: var(--m-navy) !important; }
 .wz-side a[href^="tel"] { color: var(--m-navy) !important; }
 .wz-success-check { background: #F6EBD7 !important; color: #B07D2E !important; }
+
+/* ================= E2E-Fixes 09.12. ================= */
+.ks-break[hidden], .ks-cap[hidden], .ks-vkh[hidden] { display: none !important; }
+.ks-cap { margin: 12px 0 0; font-size: 13.5px; line-height: 1.5; color: rgba(255,255,255,.85); border-left: 2px solid #D9AC5B; padding-left: 10px; }
+.nf { padding-top: 64px; padding-bottom: 80px; }
+.nf h1 { font-size: clamp(30px, 4vw, 44px); margin: 10px 0 14px; }
+.nf-lead { font-size: 17px; max-width: 560px; }
+.nf-links { display: flex; flex-wrap: wrap; gap: 12px; margin: 26px 0 30px; }
+.nf-more { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.nf-more a { font-weight: 600; }
+
+/* Hero zwischen Mobil- und Desktop-Layout: Überschrift + Button zuerst, Foto kleiner */
+@media (min-width: 621px) and (max-width: 980px) {
+  .hero .hero-grid .hero-visual { order: 2; }
+  .hero .hero-grid .hero-text { order: 1; }
+  .hero .hero-grid { gap: 8px; }
+  .hero.hero--photo .hero-text { padding-top: 36px; }
+  .hero .hero-image { max-width: 380px; margin-left: auto; margin-right: auto; }
+  .hero .mh-orbit { width: 300px; }
+}
+/* Mobil: Foto niedriger, damit der Haupt-Button über der Tab-Leiste ganz sichtbar ist */
+@media (max-width: 620px) {
+  .m-hero-photo { max-height: 290px; overflow: hidden; }
+  .m-hero-photo .mh-cut { height: 290px; width: auto; max-width: none; margin: 0 auto; display: block; object-fit: contain; object-position: center top; }
+}
+
+/* Schnell-Check am Desktop */
+.sq-desk { max-width: 760px; margin: 34px auto 40px; background: #fff; border: 1px solid #DCE3EC; border-radius: 16px; padding: 24px 28px; box-shadow: 0 14px 40px rgba(23,45,76,.08); }
+.sq-desk .sq-label { display: inline-block; font-size: 11.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #8A6424; }
+.sq-desk .sq-q { display: grid; grid-template-columns: 1fr 260px; gap: 18px; align-items: center; padding: 14px 0; border-bottom: 1px solid #E8EDF3; }
+.sq-desk .sq-q > span { font-size: 15.5px; font-weight: 600; color: #172D4C; line-height: 1.45; }
+.sq-desk .sq-chips { display: flex; gap: 8px; }
+.sq-desk .sq-chips button { flex: 1; min-height: 44px; border: 1.5px solid #CFD8E3; background: #fff; border-radius: 10px; font: 600 14.5px 'Outfit', 'Inter', sans-serif; color: #172D4C; cursor: pointer; }
+.sq-desk .sq-chips button:hover { border-color: #172D4C; }
+.sq-desk .sq-result-inner { margin-top: 18px; border-radius: 12px; padding: 16px 18px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.sq-desk .sq-result-inner[hidden] { display: none; }
+.sq-desk .sq-result-inner.ok { background: #F8F2E7; color: #172D4C; border: 1px solid #E8D6B4; }
+.sq-desk .sq-result-inner.talk { background: #F1F4F8; color: #172D4C; border: 1px solid #DCE3EC; }
+@media (max-width: 760px) { .sq-desk .sq-q { grid-template-columns: 1fr; gap: 10px; } }
+
+/* Footer: Tippflächen mobil mind. 44 px, E-Mail bricht nicht mitten im Wort */
+a[href^="mailto:info@scheidung-online-direkt.de"] { white-space: nowrap; }
+@media (max-width: 980px) {
+  .m-footer-contact-item a, .m-footer-links a, .m-footer-links .linkish, .m-footer a[href^="tel:"], .m-footer a[href^="mailto:"] { display: inline-flex; align-items: center; min-height: 44px; }
+  .v3-foot-links a, .v3-foot-links .linkish { display: inline-flex; align-items: center; min-height: 44px; }
+}
+
+/* Unterseiten-Kopf: Logo so groß wie auf der Startseite */
+body.v3d .v3-logo img { height: 42px; }
+body.v3d .v3-top-in { min-height: 84px; }

@@ -47,6 +47,36 @@
       "source": "/scheidung-ohne-anwalt-mobil.html",
       "destination": "/mobil#faq",
       "permanent": true
+    },
+    {
+      "source": "/scheidungsassistent",
+      "destination": "/#antrag",
+      "permanent": false
+    },
+    {
+      "source": "/kostenrechner",
+      "destination": "/scheidungskosten",
+      "permanent": false
+    },
+    {
+      "source": "/ablauf",
+      "destination": "/#ablauf",
+      "permanent": false
+    },
+    {
+      "source": "/faq",
+      "destination": "/#faq",
+      "permanent": false
+    },
+    {
+      "source": "/hannover",
+      "destination": "/anwaeltin-hannover",
+      "permanent": false
+    },
+    {
+      "source": "/(braunschweig|duesseldorf|frankfurt|goettingen|hamburg|muenchen|oldenburg|stuttgart)",
+      "destination": "/",
+      "permanent": false
     }
   ],
   "rewrites": [

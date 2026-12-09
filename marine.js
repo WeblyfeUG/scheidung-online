@@ -20,3 +20,46 @@
     });
   }
 })();
+
+/* Online-Antrag (Desktop): mitlaufende Schritt-Leiste links */
+(function () {
+  var grid = document.querySelector('#antrag .wz-grid');
+  if (!grid) return;
+  var steps = [].slice.call(grid.querySelectorAll('.wz-step[data-step]'));
+  if (!steps.length) return;
+  var rail = document.createElement('nav');
+  rail.className = 'mz-rail';
+  rail.setAttribute('aria-label', 'Fortschritt im Online-Antrag');
+  var html = '<p class="mz-rail-k">Ihr Online-Antrag</p><ol class="mz-steps">';
+  steps.forEach(function (s, i) {
+    var t = (s.querySelector('.wz-step-num') || {}).textContent || ('Schritt ' + (i + 1));
+    t = t.replace(/^Schritt\s*\d+\s*·\s*/, '');
+    html += '<li data-n="' + s.getAttribute('data-step') + '"><span class="mz-n">' + (i + 1) + '</span><span class="mz-t">' + t + '</span></li>';
+  });
+  html += '</ol><p class="mz-rail-time"><span id="mz-time"></span></p>' +
+    '<div class="mz-rail-note"><strong>Unverbindlich.</strong> Ihre Angaben werden erst nach Ihrer Bestätigung übermittelt und persönlich geprüft.</div>';
+  rail.innerHTML = html;
+  grid.insertBefore(rail, grid.firstChild);
+  var items = rail.querySelectorAll('li');
+  var pct = document.querySelector('#antrag .wz-pct');
+  var success = document.getElementById('success');
+  function sync() {
+    var active = grid.querySelector('.wz-step.active');
+    var n = active ? parseInt(active.getAttribute('data-step'), 10) : 0;
+    var done = success && (success.classList.contains('show') || success.classList.contains('active') || getComputedStyle(success).display !== 'none');
+    items.forEach(function (li) {
+      var k = parseInt(li.getAttribute('data-n'), 10);
+      var c = done || k < n ? 'done' : k === n ? 'on' : '';
+      if (li.className !== c) li.className = c;
+      if (k === n && !done) { if (!li.hasAttribute('aria-current')) li.setAttribute('aria-current', 'step'); } else if (li.hasAttribute('aria-current')) li.removeAttribute('aria-current');
+    });
+    var t = document.getElementById('mz-time');
+    var txt = done ? 'Geschafft — vielen Dank!' : (pct ? pct.textContent.trim() : '');
+    if (t && t.textContent !== txt) t.textContent = txt;
+  }
+  var mo = new MutationObserver(sync);
+  steps.forEach(function (s) { mo.observe(s, { attributes: true, attributeFilter: ['class'] }); });
+  if (pct) mo.observe(pct, { childList: true, characterData: true, subtree: true });
+  if (success) mo.observe(success, { attributes: true, attributeFilter: ['class', 'style'] });
+  sync();
+})();

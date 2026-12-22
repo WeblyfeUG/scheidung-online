@@ -21,7 +21,7 @@ function num(v){var t=String(v||'').trim();if(t.charAt(0)==='-')return 0;t=t.spl
 var TICK='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>';
 function render(root){
   var cta=root.getAttribute('data-ctahref')||'#vorbereiten';
-  var vkh=root.getAttribute('data-vkhhref')||'scheidungskosten.html#vkh';
+  var vkh=root.getAttribute('data-vkhhref')||'/scheidungskosten#vkh';
   root.innerHTML='<div class="ks" data-screen-label="Kostenspanne">'+
   '<span class="ks-tag">Kostenspanne \u00b7 in 30 Sekunden</span>'+
   '<h2>Was kostet Ihre Scheidung voraussichtlich?</h2>'+

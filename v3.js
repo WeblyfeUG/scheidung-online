@@ -10,7 +10,7 @@ function buildConsent(){
   d=document.createElement('div');
   d.className='consent-sheet';d.id='consent-sheet';
   d.setAttribute('role','dialog');d.setAttribute('aria-label','Einwilligung in Messdienste');
-  d.innerHTML='<p>Wir verwenden Messdienste, um zu verstehen, wie unsere Seite genutzt wird. <a href="datenschutz.html">Details in der Datenschutzerkl\u00e4rung</a>.</p>'+
+  d.innerHTML='<p>Wir verwenden Messdienste, um zu verstehen, wie unsere Seite genutzt wird. <a href="/datenschutz">Details in der Datenschutzerkl\u00e4rung</a>.</p>'+
     '<div class="consent-btns"><button type="button" class="btn btn-line" data-consent="declined">Ablehnen</button><button type="button" class="btn btn-navy" data-consent="accepted">Akzeptieren</button></div>';
   document.body.appendChild(d);
   qsa('[data-consent]',d).forEach(function(b){b.addEventListener('click',function(){
@@ -59,7 +59,7 @@ function cbFormHtml(i){
     '<div class="fld"><label for="cb-name-'+i+'">Ihr Name</label><input id="cb-name-'+i+'" name="name" type="text" autocomplete="name" data-req data-check="name"><span class="err">Bitte geben Sie Ihren Namen an.</span></div>'+
   '<div class="fld"><label for="cb-mail-'+i+'">E-Mail-Adresse</label><input id="cb-mail-'+i+'" name="email" type="email" inputmode="email" autocomplete="email" data-req data-check="email"><span class="err">Bitte geben Sie Ihre E-Mail-Adresse an.</span></div>'+
   '<div class="fld"><label for="cb-msg-'+i+'">Ihre Nachricht</label><textarea id="cb-msg-'+i+'" name="nachricht" maxlength="1000" rows="4" placeholder="Schildern Sie kurz Ihr Anliegen \u2014 z. B. Trennung seit wann, Kinder, einvernehmlich?" data-req></textarea><span class="err">Bitte schreiben Sie uns kurz Ihr Anliegen.</span></div>'+
-  '<div class="fld"><label class="consent"><input type="checkbox" data-req-check><span class="cbox"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span>Ich habe die <a href="datenschutz.html">Datenschutzerkl\u00e4rung</a> gelesen und willige ein, dass meine Angaben zur Bearbeitung meiner Anfrage gespeichert und verarbeitet werden.</span></label><span class="err">Bitte stimmen Sie der Datenschutzerkl\u00e4rung zu.</span></div>'+
+  '<div class="fld"><label class="consent"><input type="checkbox" data-req-check><span class="cbox"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span>Ich habe die <a href="/datenschutz">Datenschutzerkl\u00e4rung</a> gelesen und willige ein, dass meine Angaben zur Bearbeitung meiner Anfrage gespeichert und verarbeitet werden.</span></label><span class="err">Bitte stimmen Sie der Datenschutzerkl\u00e4rung zu.</span></div>'+
   '<button type="submit" class="btn '+(cbState()==='closed'?'btn-gold':'btn-line')+' btn-block">Nachricht senden</button>'+
   '</form>'+
   '<div class="form-success"><div class="fs-check"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div><h3>Vielen Dank.</h3><p>Wir antworten Ihnen per E-Mail \u2014 in der Regel innerhalb von 48 Stunden.</p></div>';

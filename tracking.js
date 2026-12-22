@@ -28,6 +28,18 @@
   function consent() { try { return localStorage.getItem(CK); } catch (e) { return null; } }
   var granted = consent() === 'accepted';
 
+  /* Externer Referrer, den adaptive.js bei der Mobil-Weiterleitung mitgibt.
+     Danach aus der Adresszeile entfernen; gclid/UTM bleiben stehen. */
+  var herkunft = document.referrer || '', umgeleitet = false;
+  try {
+    var u = new URL(location.href), mit = u.searchParams.get('so_ref');
+    if (mit !== null) {
+      if (/^https?:\/\/[^\s\/]+\/$/.test(mit)) { herkunft = mit; umgeleitet = true; }
+      var rest = u.search.slice(1).split('&').filter(function (t) { return t.indexOf('so_ref=') !== 0; }).join('&');
+      history.replaceState(history.state, '', u.pathname + (rest ? '?' + rest : '') + u.hash);
+    }
+  } catch (e) {}
+
   /* Google-Tag wird ERST nach Einwilligung geladen. Vorher (und nach
      „Ablehnen“) geht keine einzige Anfrage an Google-Dienste. */
   var geladen = false;
@@ -45,6 +57,7 @@
     s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(CFG.ga4 || CFG.ads);
     document.head.appendChild(s);
     gtag('js', new Date());
+    if (umgeleitet) gtag('set', 'page_referrer', herkunft);
     if (CFG.ga4) gtag('config', CFG.ga4, { anonymize_ip: true });
     if (CFG.ads) gtag('config', CFG.ads, { allow_enhanced_conversions: true });
   }
@@ -59,7 +72,7 @@
     });
     if (Object.keys(a).length) {
       a.landing = (location.pathname + location.search).slice(0, 300);
-      a.referrer = (document.referrer || '').slice(0, 300);
+      a.referrer = herkunft.slice(0, 300);
       a.zeit = new Date().toISOString();
       attr = a;
       if (granted) { try { sessionStorage.setItem(ATTR_KEY, JSON.stringify(a)); } catch (e) {} }

@@ -49,29 +49,34 @@
       "permanent": true
     },
     {
+      "source": "/kontakt",
+      "destination": "/#kontakt",
+      "permanent": true
+    },
+    {
       "source": "/scheidungsassistent",
       "destination": "/#antrag",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/kostenrechner",
       "destination": "/scheidungskosten",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/ablauf",
       "destination": "/#ablauf",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/faq",
       "destination": "/#faq",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/hannover",
       "destination": "/anwaeltin-hannover",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/(braunschweig|duesseldorf|frankfurt|goettingen|hamburg|muenchen|oldenburg|stuttgart)",

@@ -81,7 +81,7 @@
     {
       "source": "/(braunschweig|duesseldorf|frankfurt|goettingen|hamburg|muenchen|oldenburg|stuttgart)",
       "destination": "/",
-      "permanent": false
+      "permanent": true
     }
   ],
   "rewrites": [

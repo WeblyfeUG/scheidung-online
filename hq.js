@@ -100,8 +100,8 @@
   function quelleLabel(typ) { var q = QUELLEN.filter(function (x) { return x[0] === typ; })[0]; return q ? q[1] : typ; }
   function statusChip(s) { return h('span', { class: 'chip st-' + s, text: LABEL[s] || s }); }
   function quelleChip(typ) { return h('span', { class: 'chip chip-quelle', text: quelleLabel(typ) }); }
-  /* Testanfragen (E-Mail info@weblyfe.de) sichtbar markieren */
-  function istTest(a) { return String(a && a.email || '').trim().toLowerCase() === 'info@weblyfe.de' || !!(a && a.daten && a.daten.meta && a.daten.meta.test); }
+  /* Testanfragen (E-Mail test@scheidung-online-direkt.de) sichtbar markieren */
+  function istTest(a) { return String(a && a.email || '').trim().toLowerCase() === 'test@scheidung-online-direkt.de' || !!(a && a.daten && a.daten.meta && a.daten.meta.test); }
   function testChip(a) { return istTest(a) ? h('span', { class: 'chip chip-test', text: 'Test' }) : null; }
   function kiChip(ampel, titel) { return ampel ? h('span', { class: 'ki ki-' + ampel, title: titel || null }, [h('i'), KI[ampel]]) : h('span', { class: 'ki ki-leer', text: '—' }); }
   function fehlerText(r) { return (r && FEHLER[r.error]) || (r && r.error ? 'Fehler: ' + r.error : 'Unbekannter Fehler.'); }

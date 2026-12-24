@@ -54,7 +54,8 @@ function eingabe(a, pseudonym) {
     formular: a.typ,
     eingang: a.created_at,
     situation: { mindestens_ein_jahr_getrennt: sit.mindestens_ein_jahr_getrennt, heiratsdatum: sit.heiratsdatum, trennung_beginn: sit.trennung_beginn, trennung_monate: trennungMonate(sit.trennung_beginn, a.created_at), ehewohnung_ort: sit.ehewohnung_ort, ehewohnung_plz: sit.ehewohnung_plz },
-    ehepartner_ort: d.ehepartner && d.ehepartner.anschrift ? String(d.ehepartner.anschrift).replace(/^.*?(\d{5}\s+.+)$/, '$1') : '',
+    /* Nur die Postleitzahl: Straße und Hausnummer dürfen in keiner Schreibweise mitgehen */
+    ehepartner_plz: (/(?:^|\D)(\d{5})(?!\d)/.exec(String((d.ehepartner && d.ehepartner.anschrift) || '')) || [])[1] || '',
     kinder: { vorhanden: ki.vorhanden, anzahl: ki.anzahl, wohnort: ki.wohnort },
     einvernehmlich: d.scheidung && d.scheidung.einvernehmlich,
     ehevertrag: erg.ehevertrag, staatsangehoerigkeit: erg.staatsangehoerigkeit,

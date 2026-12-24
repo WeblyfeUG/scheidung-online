@@ -19,7 +19,7 @@
 
   /* ---- Konfiguration: hier die IDs eintragen ---- */
   var CFG = {
-    gtm: '', /* Google-Tag-Manager-Container, z. B. 'GTM-ABC1234' */
+    gtm: 'GTM-NBW8K5NJ', /* Google-Tag-Manager-Container, z. B. 'GTM-ABC1234' */
     ga4: 'G-ENE3X8ECZ1',     /* GA4-Property 568572269 „scheidung-online – Web“ */
     ads: 'AW-809174302',     /* Google-Ads-Konto 336-571-5592 */
     labels: {                /* Conversion-Labels aus Google Ads (Ziele → Conversions) */

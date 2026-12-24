@@ -318,7 +318,7 @@
           var typ = body.type || 'antrag';
           var email = body.email || body.c_email || (body.kontakt && body.kontakt.email) || '';
           /* Testmodus: Anfragen von der Test-Adresse lösen keine Conversion aus */
-          if (String(email).trim().toLowerCase() === 'info@weblyfe.de') return;
+          if (String(email).trim().toLowerCase() === 'test@scheidung-online-direkt.de') return;
           gesendet[typ] = true;
           track('generate_lead', { formular: typ, lead_id: leadId });
           conversion(typ, { transaction_id: leadId });

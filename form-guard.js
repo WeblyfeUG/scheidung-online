@@ -11,7 +11,7 @@
   var KEYBOARD = ['qwer', 'wert', 'ertz', 'rtzu', 'tzui', 'zuio', 'uiop', 'asdf', 'sdfg', 'dfgh', 'fghj', 'ghjk', 'hjkl', 'yxcv', 'zxcv', 'xcvb', 'cvbn', 'vbnm'];
   var JUNK = ['test', 'asd', 'abc', 'xxx', 'bla', 'blabla', 'dummy', 'fake', 'spam', 'keine', 'nichts', 'egal'];
 
-  var TEST_EMAIL = 'info@weblyfe.de';
+  var TEST_EMAIL = 'test@scheidung-online-direkt.de';
   var L = 'a-zäöüßàáâéèêíìîóòôúùûæøåçñ';
 
   /* true = sieht nach Tastatur-Geklimper aus.
@@ -33,7 +33,7 @@
     return false;
   }
 
-  /* Testmodus: E-Mail genau info@weblyfe.de → Vorname „TEST“ sowie Ziffern
+  /* Testmodus: E-Mail genau test@scheidung-online-direkt.de → Vorname „TEST“ sowie Ziffern
      und Doppelpunkt im Namen erlaubt (z. B. „E2E Antrag 14:32“). */
   function isTest(email) {
     return String(email || '').trim().toLowerCase() === TEST_EMAIL;

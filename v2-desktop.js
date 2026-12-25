@@ -131,7 +131,8 @@ var __RM = window.matchMedia && window.matchMedia('(prefers-reduced-motion: redu
       updateProgress();
       btnBack.disabled = (n === 1);
       btnNext.querySelector('.label').textContent = (n === TOTAL) ? 'Scheidung jetzt starten' : 'Weiter';
-      const top = progressWrap.getBoundingClientRect().top + window.pageYOffset - 90;
+      /* Karte statt Fortschrittsleiste messen: die Leiste klebt beim Scrollen oben (sticky) */
+      const top = progressWrap.parentElement.getBoundingClientRect().top + window.pageYOffset - 100;
       if (window.pageYOffset > top + 40 || dir === 'back') {
         window.scrollTo({ top: Math.max(0, top), behavior: __RM ? 'auto' : 'smooth' });
       }
@@ -223,7 +224,7 @@ var __RM = window.matchMedia && window.matchMedia('(prefers-reduced-motion: redu
 
       if (firstBad) {
         const target = firstBad.closest('.wz-field') || firstBad;
-        const top = target.getBoundingClientRect().top + window.pageYOffset - 140;
+        const top = target.getBoundingClientRect().top + window.pageYOffset - 215;
         window.scrollTo({ top: Math.max(0, top), behavior: __RM ? 'auto' : 'smooth' });
         if (firstBad.focus) setTimeout(() => firstBad.focus({ preventScroll: true }), 300);
       }
@@ -436,7 +437,7 @@ var __RM = window.matchMedia && window.matchMedia('(prefers-reduced-motion: redu
         btnBack.disabled = false;
         submit.__busy = false;
         submitError.classList.add('show');
-        const top = submitError.getBoundingClientRect().top + window.pageYOffset - 140;
+        const top = submitError.getBoundingClientRect().top + window.pageYOffset - 215;
         window.scrollTo({ top: Math.max(0, top), behavior: __RM ? 'auto' : 'smooth' });
       }
     }

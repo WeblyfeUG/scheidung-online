@@ -92,7 +92,7 @@ Link-Fehler: `404 link_invalid`, `410 link_expired`, `410 link_revoked`. Der Man
 | `HQ_SECRET` | ≥ 16 Zeichen Zufall (Sitzung, IP-Hash im Mandat) |
 | `MAIL_PROVIDER`, `MAIL_API_KEY` | `resend` + API-Key. `log` = nur protokollieren (Test). Ohne Angabe: Versuch wird als `mail_not_configured` protokolliert. |
 | `MAIL_FROM`, `MAIL_INTERN` | Absender (Domain bei Resend verifizieren: SPF/DKIM/DMARC) · Empfänger interner Hinweise (beides auch in B6 änderbar) |
-| `LINK_BASE_URL` | z. B. `https://www.scheidung-online.de` (Basis der persönlichen Links) |
+| `LINK_BASE_URL` | z. B. `https://www.scheidung-online-direkt.de` (Basis der persönlichen Links) |
 | `ANTHROPIC_API_KEY`, `KI_MODELL` | KI-Einordnung (Standardmodell `claude-opus-5-5`) |
 | `CRON_SECRET` | ≥ 16 Zeichen; Vercel sendet ihn als `Authorization: Bearer …` an den Cron |
 | `SO_STORE_FILE`, `SO_MAIL_DIR`, `SO_DEMO` | nur lokal/Vorschau |

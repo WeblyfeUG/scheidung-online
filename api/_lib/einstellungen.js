@@ -5,7 +5,7 @@
 const STANDARD = {
   oeffnungszeiten: { mo_do: '8–17 Uhr', fr: '8–14 Uhr' },
   antwortzeiten: { anfrage: '48 Stunden', kosten: '2 Werktage' },
-  mail: { absender: process.env.MAIL_FROM || 'Kanzlei Janine D. Wagner <kanzlei@scheidung-online.de>', empfaenger_intern: process.env.MAIL_INTERN || '', termin_link: '' },
+  mail: { absender: process.env.MAIL_FROM || 'Kanzlei Janine D. Wagner <kontakt@scheidung-online-direkt.de>', empfaenger_intern: process.env.MAIL_INTERN || '', termin_link: '' },
   ki: { aktiv: true, pseudonymisiert: true },
   // Abstimmung 02.12.2026: erste Erinnerung nach etwa einer Woche, zweite nach zwei Wochen
   erinnerungen: { erste_tage: 7, zweite_tage: 14 },
@@ -15,7 +15,7 @@ const STANDARD = {
     name: 'Rechtsanwältin Janine D. Wagner',
     anschrift: 'Schiffgraben 17 · 30159 Hannover',
     telefon: '0511 54 36 83 83',
-    email: 'kanzlei@scheidung-online.de',
+    email: 'kontakt@jdwagner.de',
     ort: 'Hannover'
   }
 };

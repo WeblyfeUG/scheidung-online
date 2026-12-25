@@ -21,7 +21,7 @@ function basisUrl(req) {
   if (process.env.LINK_BASE_URL) return process.env.LINK_BASE_URL.replace(/\/+$/, '');
   const host = req && req.headers && (req.headers['x-forwarded-host'] || req.headers.host);
   if (host) return ((req.headers['x-forwarded-proto'] || (process.env.VERCEL ? 'https' : 'http')) + '://' + host).replace(/\/+$/, '');
-  return 'https://scheidung-online.vercel.app';
+  return 'https://www.scheidung-online-direkt.de';
 }
 
 /* Platzhalterwerte aus Anfrage (+ Fragebogen) und Einstellungen */

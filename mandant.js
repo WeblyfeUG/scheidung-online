@@ -71,7 +71,7 @@
     zeige(h('section', { class: 'leerseite' }, [h('h1', { text: texte[0] }), h('p', { text: texte[1] }), info, knopf, kontaktKurz()]));
   }
   function kontaktKurz() {
-    return h('p', { class: 'klein-grau' }, ['Fragen? Telefon ', h('a', { href: 'tel:+4951154368383', text: '0511 54 36 83 83' }), ' · ', h('a', { href: 'mailto:kanzlei@scheidung-online.de', text: 'kanzlei@scheidung-online.de' })]);
+    return h('p', { class: 'klein-grau' }, ['Fragen? Telefon ', h('a', { href: 'tel:+4951154368383', text: '0511 54 36 83 83' }), ' · ', h('a', { href: 'mailto:kontakt@jdwagner.de', text: 'kontakt@jdwagner.de' })]);
   }
   function behandle(j, retry) {
     if (j.status === 0) { netzFehler(retry); return true; }

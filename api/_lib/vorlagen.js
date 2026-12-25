@@ -16,7 +16,7 @@ const PLATZHALTER = ['as_anrede', 'as_name', 'as_vorname', 'as_nachname', 'ag_na
 const STANDARD = [
   { id: 'A1.1', name: 'Eingangsbestätigung', automatisch: true, anhang: 'checkliste',
     betreff: 'Ihre Anfrage ist bei uns eingegangen',
-    text: 'Guten Tag {{as_anrede}},\n\nvielen Dank für Ihre Anfrage über scheidung-online.de. Wir prüfen Ihre Angaben persönlich und melden uns in der Regel innerhalb von {{antwortzeit}} bei Ihnen.\n\nDamit Sie schon jetzt wissen, welche Unterlagen für eine Scheidung üblicherweise gebraucht werden, finden Sie unsere Checkliste im Anhang. Sie müssen jetzt noch nichts tun.' },
+    text: 'Guten Tag {{as_anrede}},\n\nvielen Dank für Ihre Anfrage über scheidung-online-direkt.de. Wir prüfen Ihre Angaben persönlich und melden uns in der Regel innerhalb von {{antwortzeit}} bei Ihnen.\n\nDamit Sie schon jetzt wissen, welche Unterlagen für eine Scheidung üblicherweise gebraucht werden, finden Sie unsere Checkliste im Anhang. Sie müssen jetzt noch nichts tun.' },
   { id: 'A1.2', name: 'Mandat anbieten', automatisch: true,
     betreff: 'Ihr Mandat und Fragebogen – persönlicher Link',
     text: 'Guten Tag {{as_anrede}},\n\n{{persoenlicher_text}}\n\nÜber den folgenden Link können Sie das Mandat unterschreiben und anschließend den Fragebogen ausfüllen. Vieles ist bereits aus Ihrer Anfrage vorausgefüllt, Sie brauchen dafür etwa 15 Minuten.\n\n[button: Mandat & Fragebogen öffnen | {{link_mandat}}]\n\n[hinweis: Dieser Link ist persönlich für Sie bestimmt und 14 Tage gültig. Bitte geben Sie ihn nicht weiter.]' },
@@ -66,7 +66,7 @@ const STANDARD = [
   { id: 'DOK.widerruf', name: 'Widerrufsbelehrung und Muster-Widerrufsformular', dokument: true, betreff: '', text: '' },
   { id: 'DOK.gebuehren', name: 'Hinweis zur Abrechnung nach Gegenstandswert (§ 49b Abs. 5 BRAO)', dokument: true, betreff: '', text: '' },
   { id: 'DOK.datenschutz', name: 'Datenschutzhinweise', dokument: true, betreff: '',
-    text: 'Wir verarbeiten Ihre Daten ausschließlich zur Bearbeitung Ihres Mandats. Die vollständigen Datenschutzhinweise finden Sie unter scheidung-online.de/datenschutz.' }
+    text: 'Wir verarbeiten Ihre Daten ausschließlich zur Bearbeitung Ihres Mandats. Die vollständigen Datenschutzhinweise finden Sie unter scheidung-online-direkt.de/datenschutz.' }
 ];
 const MANDAT_DOKUMENTE = ['DOK.auftrag', 'DOK.widerruf', 'DOK.gebuehren', 'DOK.datenschutz'];
 /* Ersatztext im Testmodus (einstellungen.test.mandat_ohne_texte) für noch fehlende Mandatstexte */

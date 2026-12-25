@@ -180,10 +180,10 @@
       if (a.id === 'btn-next') { var vor = aktuellerSchritt(); setTimeout(function () { fehlerImAntrag(vor); }, 80); }
     } else if (/vorbereiten|#antrag|hero-start/.test(href) || a.id === 'hero-start') {
       track('cta_click', { ziel: 'online_antrag', bereich: wo, link_text: text });
-    } else if (/rechner|kosten/i.test(href)) {
-      track('cta_click', { ziel: 'kosten', bereich: wo, link_text: text });
     } else if (/kontakt|rueckruf/.test(href)) {
       track('cta_click', { ziel: 'kontakt', bereich: wo, link_text: text });
+    } else if (/rechner|kosten/i.test(href)) {
+      track('cta_click', { ziel: 'kosten', bereich: wo, link_text: text });
     } else if (a.classList.contains('faq-q')) {
       track('faq_open', { frage: text });
     } else if (a.classList.contains('cl-check')) {

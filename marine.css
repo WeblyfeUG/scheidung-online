@@ -538,3 +538,7 @@ body[data-page="kosten"] #kontakt { scroll-margin-top: 84px; }
 :is(body.v3d, body.v3m) .consent input:checked ~ .cbox svg { visibility: visible; stroke: #fff !important; }
 .ks-next .nb { white-space: nowrap; }
 :is(body.v3d, body.v3m) .consent input:not(:checked) ~ .cbox { border-color: #7C8A9C; }
+/* Hinweise im Online-Antrag: „hidden“ gilt auch bei display:flex */
+.wz-legal-note[hidden] { display: none !important; }
+/* Danke-Text nach dem Absenden war weiß auf weiß */
+:is(body.v3d, body.v3m) .hero .form-success p { color: var(--m-soft) !important; }

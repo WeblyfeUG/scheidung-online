@@ -611,7 +611,11 @@
     if (art === 'mandat_anbieten' && S.detail && !S.detail.mandat_freigabe.frei) { toast(FEHLER.mandat_texte_fehlen, 'fehler'); return; }
     var cfg = AKTION_CFG[art];
     var text = S.entwurf[a.id] != null ? S.entwurf[a.id] : '';
-    if (art === 'kosten' && S.vorlageWahl[a.id] !== 'kosten' && S.akte) text = ENTWURF.kosten;
+    /* Unveränderter Standardtext einer anderen Vorlage: Text der gewählten Aktion nehmen.
+       Sonst ginge z. B. eine Absage mit „ich übernehme Ihr Verfahren gern“ hinaus. */
+    var passend = { mandat_anbieten: 'mandat', erstgespraech: 'erstgespraech', kosten: 'kosten', absage: 'absage' }[art];
+    var standard = Object.keys(ENTWURF).some(function (k) { return ENTWURF[k] === text; });
+    if (passend && standard && !(text === '' && S.vorlageWahl[a.id] === 'frei')) text = ENTWURF[passend];
     if (art === 'abgeschlossen') text = '';
     var box = h('div', null, h('p', { class: 'muted', text: 'Vorschau wird geladen …' }));
     modalOeffnen({ titel: cfg.titel, sub: cfg.sub, inhalt: [box], okText: cfg.ok, gefahr: cfg.gefahr, gesperrt: true, onOk: function () {

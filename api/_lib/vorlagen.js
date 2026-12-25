@@ -22,7 +22,7 @@ const STANDARD = [
     text: 'Guten Tag {{as_anrede}},\n\n{{persoenlicher_text}}\n\nÜber den folgenden Link können Sie das Mandat unterschreiben und anschließend den Fragebogen ausfüllen. Vieles ist bereits aus Ihrer Anfrage vorausgefüllt, Sie brauchen dafür etwa 15 Minuten.\n\n[button: Mandat & Fragebogen öffnen | {{link_mandat}}]\n\n[hinweis: Dieser Link ist persönlich für Sie bestimmt und 14 Tage gültig. Bitte geben Sie ihn nicht weiter.]' },
   { id: 'A1.3', name: 'Erstgespräch vorschlagen', automatisch: true,
     betreff: 'Lassen Sie uns kurz sprechen',
-    text: 'Guten Tag {{as_anrede}},\n\n{{persoenlicher_text}}\n\nWählen Sie einfach einen Termin für ein Telefonat von etwa 20 Minuten. Alternativ rufen wir Sie gern zurück: Antworten Sie dazu kurz auf diese E-Mail mit Ihrer Telefonnummer und einer passenden Zeit. Sie erreichen uns auch telefonisch unter {{kanzlei_telefon}} ({{oeffnungszeiten}}).\n\n[button: Termin wählen | {{link_termin}}]' },
+    text: 'Guten Tag {{as_anrede}},\n\n{{persoenlicher_text}}\n\nGern rufen wir Sie für ein Telefonat von etwa 20 Minuten an. Antworten Sie dazu kurz auf diese E-Mail mit Ihrer Telefonnummer und einer passenden Zeit. Sie erreichen uns auch telefonisch unter {{kanzlei_telefon}} ({{oeffnungszeiten}}).' },
   { id: 'A1.4', name: 'Erinnerung', automatisch: true,
     betreff: 'Es fehlt noch etwas für Ihren Scheidungsantrag',
     text: 'Guten Tag {{as_anrede}},\n\nvor einigen Tagen haben wir Ihnen den Link zu Mandat und Fragebogen gesendet. Damit wir Ihren Antrag vorbereiten können, fehlt noch:\n\n{{fehlend}}\n\nSie können jederzeit genau dort weitermachen, wo Sie aufgehört haben.\n\n[button: Weitermachen | {{link_mandat}}]' },

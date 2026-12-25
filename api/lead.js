@@ -203,6 +203,22 @@ async function eingangsmail(store, saved, req) {
 }
 
 /* KI-Einordnung (darf dauern, Fehler nur im Log) */
+/* Kurze Meldung an die Kanzlei bei jeder neuen Anfrage. Bewusst ohne persönliche Angaben:
+   nur Art, Nummer und Link ins HQ. Die Checkliste läuft automatisch durch und wird nicht gemeldet. */
+const MELDUNG = {
+  antrag: ['Online-Antrag', ''],
+  kostenrahmen: ['Kostenübersicht', 'Auf der Website ist eine Antwort in der Regel innerhalb von zwei Werktagen angekündigt.'],
+  nachricht: ['Nachricht', 'Auf der Website ist eine Antwort meist innerhalb von 48 Stunden angekündigt.']
+};
+async function meldung(store, saved, req) {
+  const m = MELDUNG[saved.typ];
+  if (!m) return;
+  try {
+    const test = saved.daten && saved.daten.meta && saved.daten.meta.test ? 'TEST · ' : '';
+    await mailLib.intern(store, test + 'Neue Anfrage: ' + m[0] + ' · ' + saved.nummer,
+      ['Über die Website ist eine neue Anfrage eingegangen: ' + m[0] + ' (' + saved.nummer + ').', m[1], 'Name und Kontaktdaten stehen aus Datenschutzgründen nur im HQ.'].filter(Boolean), req);
+  } catch (e) { console.error('[lead] Meldung an die Kanzlei fehlgeschlagen:', e.message); }
+}
 async function einordnung(store, saved) {
   if (saved.typ !== 'checkliste_pdf') {
     try { const k = await kiLib.einordnen(store, saved); if (k.fehler && k.fehler !== 'ki_not_configured' && k.fehler !== 'ki_inaktiv') console.error('[lead] KI:', k.fehler); }
@@ -271,8 +287,9 @@ module.exports = async (req, res) => {
     await store.addEreignis({ anfrage_id: saved.id, benutzer: 'website', art: 'eingang', details: { typ: saved.typ, quelle: saved.quelle } });
     const wu = waitUntil();
     // Ohne waitUntil könnte die Instanz nach der Antwort einfrieren → Eingangsbestätigung vorher senden
-    if (wu) wu(eingangsmail(store, saved, req).then(() => einordnung(store, saved)));
-    else await eingangsmail(store, saved, req);
+    const mails = Promise.all([meldung(store, saved, req), eingangsmail(store, saved, req)]);
+    if (wu) wu(mails.then(() => einordnung(store, saved)));
+    else await mails;
     res.status(200).json({ ok: true, nummer: saved.nummer });
     if (!wu) await einordnung(store, saved);
   } catch (e) {

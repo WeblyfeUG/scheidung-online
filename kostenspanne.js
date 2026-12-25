@@ -22,6 +22,7 @@ var TICK='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="cu
 function render(root){
   var cta=root.getAttribute('data-ctahref')||'#vorbereiten';
   var vkh=root.getAttribute('data-vkhhref')||'/scheidungskosten#vkh';
+  var ueb=root.getAttribute('data-uebersicht')||'/scheidungskosten#kontakt';
   root.innerHTML='<div class="ks" data-screen-label="Kostenspanne">'+
   '<span class="ks-tag">Kostenspanne \u00b7 in 30 Sekunden</span>'+
   '<h2>Was kostet Ihre Scheidung voraussichtlich?</h2>'+
@@ -38,22 +39,37 @@ function render(root){
   '<p class="ks-why"><strong>Warum eine Spanne?</strong> Den Verfahrenswert setzt das Familiengericht fest \u2014 vor allem nach dem Einkommen beider Ehegatten und dem Versorgungsausgleich. Die Gerichtskosten werden in der Regel zwischen den Ehegatten geteilt.</p>'+
   '<p class="ks-cap" id="ks-cap" hidden>Bei sehr hohen Einkommen ist der Verfahrenswert gedeckelt \u2014 bitte fordern Sie eine pers\u00f6nliche Kostenübersicht an.</p>'+
   '<div class="ks-vkh" id="ks-vkh" hidden>Bei diesem Einkommen kann <a href="'+vkh+'">Verfahrenskostenhilfe</a> in Frage kommen \u2014 wir pr\u00fcfen das kostenfrei mit Ihnen.</div>'+
-  '<a class="ks-cta" href="'+cta+'">'+TICK+' Unverbindlich online starten</a>'+
+  '<a class="ks-cta ks-start" href="'+cta+'">'+TICK+' Unverbindlich online starten</a>'+
+  /* Nach dem Ergebnis: zuerst die leichten Schritte, der Antrag als dritter Weg */
+  '<div class="ks-next"><p class="ks-next-t">Wie m\u00f6chten Sie weitermachen?</p>'+
+  '<a class="ks-cta" href="'+ueb+'">Pers\u00f6nliche \u00dcbersicht <span class="nb">per E-Mail</span></a>'+
+  '<p class="ks-next-n">Schriftlich, in der Regel innerhalb von zwei Werktagen</p>'+
+  '<a class="ks-tel" href="tel:+4951154368383">Kurz anrufen: 0511\u00a054\u00a036\u00a083\u00a083</a>'+
+  '<p class="ks-next-n">Mo\u2013Do 8\u201317 Uhr, Fr 8\u201314 Uhr</p>'+
+  '<a class="ks-link" href="'+cta+'">Oder gleich online starten</a></div>'+
   '</div></div>'+
   '<p class="ks-foot">Berechnet nach den gesetzlichen Geb\u00fchrentabellen (RVG, FamGKG) f\u00fcr Scheidung und Versorgungsausgleich bei einvernehmlichem Verlauf, inkl. MwSt. Unverbindliche Orientierung, keine abschlie\u00dfende Kostenberechnung. Die Geb\u00fchren sind gesetzlich festgelegt \u2014 keine Kanzlei darf sie unterschreiten (\u00a7\u00a049b BRAO).</p>'+
   '</div>';
   var a=root.querySelector('#ks-a'),b=root.querySelector('#ks-b'),chips=root.querySelectorAll('.ks-chips button');
   var range=root.querySelector('#ks-range'),sub=root.querySelector('#ks-sub'),brk=root.querySelector('#ks-break'),anw=root.querySelector('#ks-anw'),ger=root.querySelector('#ks-ger'),vkhEl=root.querySelector('#ks-vkh'),capEl=root.querySelector('#ks-cap');
   var kids=0;
+  /* Fester Knopf unten (Handy): nach dem Rechnen führt er zur Übersicht statt zurück zum Rechner */
+  var fest=document.querySelector('.sticky-cta a[href="#kostenrechner"]'),festT=fest&&fest.textContent;
+  function fertig(ja){
+    root.classList.toggle('ks-fertig',ja);
+    if(fest){fest.textContent=ja?'Pers\u00f6nliche Übersicht anfordern':festT;fest.setAttribute('href',ja?ueb:'#kostenrechner');}
+  }
+  var ziel=ueb.charAt(0)==='#'&&document.querySelector(ueb);
+  if(fest&&ziel&&'IntersectionObserver' in window)new IntersectionObserver(function(es){es.forEach(function(e){fest.parentNode.classList.toggle('weg',e.isIntersecting);});},{rootMargin:'-20% 0px -20% 0px'}).observe(ziel);
   function fmt(inp){var n=num(inp.value);inp.value=n?n.toLocaleString('de-DE'):'';}
   function upd(){
     var A=num(a.value),B=num(b.value);
-    if(!A&&!B){range.className='ks-range muted';range.textContent='Tragen Sie die Nettoeinkommen ein \u2014 die Spanne erscheint sofort.';sub.textContent='';anw.textContent='';ger.textContent='';brk.hidden=true;vkhEl.hidden=true;capEl.hidden=true;return;}
+    if(!A&&!B){range.className='ks-range muted';range.textContent='Tragen Sie die Nettoeinkommen ein \u2014 die Spanne erscheint sofort.';sub.textContent='';anw.textContent='';ger.textContent='';brk.hidden=true;vkhEl.hidden=true;capEl.hidden=true;fertig(false);return;}
     var s=spanne(A,B,kids);
     range.className='ks-range';range.textContent=span(s.low.sum,s.high.sum);
     sub.textContent='gesamt f\u00fcr Gericht und eine Anw\u00e4ltin bei einvernehmlicher Scheidung, inkl. MwSt.';
     anw.textContent=span(s.low.anwalt,s.high.anwalt);ger.textContent=span(s.low.gericht,s.high.gericht);
-    brk.hidden=false;vkhEl.hidden=!(A+B<2000);capEl.hidden=!((A+B)*3+VA_PAUSCHAL>=MAX_WERT);
+    brk.hidden=false;vkhEl.hidden=!(A+B<2000);capEl.hidden=!((A+B)*3+VA_PAUSCHAL>=MAX_WERT);fertig(true);
   }
   [a,b].forEach(function(inp){inp.addEventListener('input',function(){if(inp.value.indexOf('-')!==-1)inp.value='';upd();});inp.addEventListener('blur',function(){fmt(inp);});});
   Array.prototype.forEach.call(chips,function(c){c.addEventListener('click',function(){Array.prototype.forEach.call(chips,function(x){x.classList.remove('on');});c.classList.add('on');kids=parseInt(c.getAttribute('data-k'),10)||0;upd();});});

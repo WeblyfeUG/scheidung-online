@@ -508,3 +508,33 @@ a[href^="mailto:info@scheidung-online-direkt.de"] { white-space: nowrap; }
 /* Unterseiten-Kopf: Logo so groß wie auf der Startseite */
 body.v3d .v3-logo img { height: 42px; }
 body.v3d .v3-top-in { min-height: 84px; }
+
+/* ---- Kostenrechner: Schritte nach dem Ergebnis ---- */
+.ks-next { display: none; margin-top: 18px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.18); }
+.ks-fertig .ks-next { display: block; }
+.ks-fertig .ks-start { display: none !important; }
+.ks-next-t { margin: 0 0 12px; font-size: 16px; font-weight: 600; color: #fff !important; }
+.ks-next .ks-cta { display: block; margin-top: 0; text-align: center; line-height: 1.35; }
+.ks-next-n { margin: 7px 0 14px; font-size: 13.5px; line-height: 1.45; text-align: center; color: rgba(255,255,255,.82) !important; }
+.ks-tel { display: flex; align-items: center; justify-content: center; min-height: 50px; padding: 12px 18px; border: 1.5px solid rgba(255,255,255,.6); border-radius: 12px; color: #fff !important; font-weight: 600; font-size: 15.5px; text-align: center; text-decoration: none; }
+.ks-tel:hover { background: rgba(255,255,255,.1); }
+.ks-link { display: block; padding: 10px 0 2px; text-align: center; color: #fff !important; font-size: 15px; text-decoration: underline; text-underline-offset: 4px; }
+.sticky-cta { transition: transform .2s ease; }
+.sticky-cta.weg { transform: translateY(110%); }
+@media (prefers-reduced-motion: reduce) { .sticky-cta { transition: none; } }
+/* Kostenseite am Handy: Rechner früher sichtbar */
+body.v3m[data-page="kosten"] .hero { padding: 22px 0 24px !important; }
+body.v3m[data-page="kosten"] .hero h1 { font-size: 32px !important; line-height: 1.12 !important; margin: 10px 0 10px !important; }
+body.v3m[data-page="kosten"] .hero .lead { margin-top: 0; font-size: 16px; }
+body.v3m[data-page="kosten"] #kostenrechner { padding-top: 20px !important; scroll-margin-top: 58px; }
+body.v3m[data-page="kosten"] .ks-tag, body.v3m[data-page="kosten"] .ks-intro { display: none; }
+body.v3m[data-page="kosten"] .ks h2 { font-size: 23px !important; margin-top: 0; }
+body.v3m[data-page="kosten"] .kosten-grid .form-card { margin: 0 0 34px; }
+body[data-page="kosten"] #kontakt { scroll-margin-top: 84px; }
+/* Formularkarte auf dunklem Grund: Überschrift war weiß auf weiß */
+:is(body.v3d, body.v3m) :is(#faktoren, #ablauf, #wege) .kosten-grid > .form-card > :is(h2, h3) { color: var(--m-navy) !important; }
+/* Häkchen erst zeigen, wenn wirklich angekreuzt */
+:is(body.v3d, body.v3m) .consent .cbox svg { visibility: hidden; }
+:is(body.v3d, body.v3m) .consent input:checked ~ .cbox svg { visibility: visible; stroke: #fff !important; }
+.ks-next .nb { white-space: nowrap; }
+:is(body.v3d, body.v3m) .consent input:not(:checked) ~ .cbox { border-color: #7C8A9C; }

@@ -38,5 +38,26 @@ let f = 0; const ok = (b, t) => { console.log((b ? '  ✓ ' : '  ✗ ') + t); if
   ok((await cron.lauf(store, req)).keine_reaktion === 0, 'Cron: Notiz nur einmal');
   const m = require('fs').readdirSync(process.env.SO_MAIL_DIR).map((n) => JSON.parse(require('fs').readFileSync(process.env.SO_MAIL_DIR + '/' + n)));
   ok(m.filter((y) => /Es fehlt noch etwas/.test(y.betreff)).length === 2 && /Unterschrift/.test(m[0].text) && /\/m\//.test(m[0].text), 'Cron: A1.4 mit Fehlliste und Link');
+  // Persönliche Links
+  const mailLib = require('../../api/_lib/mail');
+  const links = require('../../api/_lib/links');
+  const alleMails = () => require('fs').readdirSync(process.env.SO_MAIL_DIR).sort().map((n) => JSON.parse(require('fs').readFileSync(process.env.SO_MAIL_DIR + '/' + n)));
+  const link = 'https://x.de/m/' + 'a'.repeat(43);
+  const roh = await store.insert('so_mails', { anfrage_id: a.id, vorlage: 'A1.2', an: 'x@example.de', betreff: 'Erneut', text: 'Guten Tag,\n\nMandat & Fragebogen öffnen: ' + link + '\n\nMit freundlichen Grüßen\nJanine D. Wagner\n\nFuß', status: 'fehler' });
+  await mailLib.erneut(store, roh, a, 'test', req);
+  ok(alleMails().find((y) => y.betreff === 'Erneut').html.includes('<a href="' + link + '"'), 'Mail: erneut gesendet → Link bleibt Button');
+  const lb = process.env.LINK_BASE_URL, ve = process.env.VERCEL_ENV; delete process.env.LINK_BASE_URL; process.env.VERCEL_ENV = 'production';
+  ok(mailLib.basisUrl({ headers: { host: 'scheidung-online-abc-weblyfe-ug.vercel.app' } }) === 'https://www.scheidung-online-direkt.de', 'Link: Erinnerungslauf nutzt die Live-Domain');
+  ok(mailLib.basisUrl({ headers: { host: 'www.scheidung-online-direkt.de', 'x-forwarded-proto': 'https' } }) === 'https://www.scheidung-online-direkt.de', 'Link: HQ nutzt die Live-Domain');
+  if (lb === undefined) delete process.env.LINK_BASE_URL; else process.env.LINK_BASE_URL = lb;
+  if (ve === undefined) delete process.env.VERCEL_ENV; else process.env.VERCEL_ENV = ve;
+  for (const zweck of links.ZWECKE) {
+    const t = await links.erzeugen(store, a.id, zweck);
+    ok(!(await links.pruefen(store, t, [zweck])).fehler, 'Link ' + zweck + ': gültig');
+  }
+  const alt = await links.erzeugen(store, a.id, 'mandat'); const neuT = await links.erzeugen(store, a.id, 'mandat');
+  ok((await links.pruefen(store, alt, ['mandat'])).fehler === 'link_revoked' && !(await links.pruefen(store, neuT, ['mandat'])).fehler, 'Link: neuer ersetzt alten');
+  await store.deleteAnfrage(a.id);
+  ok((await links.pruefen(store, neuT, ['mandat'])).fehler === 'link_invalid', 'Link: Anfrage gelöscht → ungültig');
   console.log(f ? f + ' FEHLER' : 'UNIT OK');
 })();

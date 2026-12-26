@@ -8,7 +8,7 @@
 
   var teile = location.pathname.split('/').filter(Boolean);
   var MODUS = { m: 'mandat', f: 'fragebogen', s: 'status' }[teile[0]] || '';
-  var TOKEN = teile[1] || '';
+  var TOKEN = (teile[1] || '').replace(/[^A-Za-z0-9_-].*$/, ''); /* angehängte Satzzeichen aus Mailprogrammen abschneiden */
   var app = document.getElementById('app');
 
   /* ---------- Helfer ---------- */
@@ -53,7 +53,7 @@
   /* Link ungültig / abgelaufen / ersetzt */
   function linkFehler(j) {
     var texte = {
-      link_invalid: ['Dieser Link ist leider ungültig.', 'Bitte prüfen Sie, ob Sie den Link vollständig aus unserer E-Mail übernommen haben.'],
+      link_invalid: ['Dieser Link ist nicht mehr gültig.', 'Der Link ist unvollständig oder die zugehörige Anfrage ist bei uns nicht mehr gespeichert. Bitte öffnen Sie den Link direkt aus unserer letzten E-Mail oder melden Sie sich kurz bei uns.'],
       link_expired: ['Dieser Link ist abgelaufen.', 'Aus Sicherheitsgründen gelten persönliche Links nur begrenzte Zeit. Wir senden Ihnen gern einen neuen Link.'],
       link_revoked: ['Dieser Link wurde durch einen neueren ersetzt.', 'Bitte verwenden Sie den Link aus unserer letzten E-Mail – oder fordern Sie einen neuen an.']
     }[j.error] || ['Die Seite ist nicht verfügbar.', 'Bitte rufen Sie uns an, wir helfen gern weiter.'];

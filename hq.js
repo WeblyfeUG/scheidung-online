@@ -646,7 +646,7 @@
   }
   function loeschenDialog(a, art) {
     var grund = h('input', { placeholder: 'z. B. Löschwunsch, Spam, Testeintrag', maxlength: '300' });
-    modalOeffnen({ titel: 'Endgültig löschen?', sub: (art || 'Anfrage') + ' ' + (a.nummer || '') + ' mit allen Dokumenten, E-Mails und Links. Das kann nicht rückgängig gemacht werden.', inhalt: [h('label', null, ['Grund (für den Löschnachweis, ohne Personendaten)', grund])], okText: 'Endgültig löschen', gefahr: true, onOk: function () {
+    modalOeffnen({ titel: 'Endgültig löschen?', sub: (art || 'Anfrage') + ' ' + (a.nummer || '') + ' mit allen Dokumenten, E-Mails und Links. Bereits versendete Links funktionieren danach nicht mehr. Das kann nicht rückgängig gemacht werden.', inhalt: [h('label', null, ['Grund (für den Löschnachweis, ohne Personendaten)', grund])], okText: 'Endgültig löschen', gefahr: true, onOk: function () {
       return api('DELETE', 'anfragen', 'id=' + a.id, { grund: grund.value }).then(function (r) {
         if (!r.ok) { toast(fehlerText(r), 'fehler'); return false; }
         toast('Gelöscht. Löschnachweis gespeichert.');

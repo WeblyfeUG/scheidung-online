@@ -20,6 +20,9 @@ function esc(s) {
 function basisUrl(req) {
   if (process.env.LINK_BASE_URL) return process.env.LINK_BASE_URL.replace(/\/+$/, '');
   const host = req && req.headers && (req.headers['x-forwarded-host'] || req.headers.host);
+  /* Produktion: nie eine Deployment-Adresse (*.vercel.app) verlinken. Der Cron-Lauf kommt über
+     diese Adresse herein; sie ist für Mandanten geschützt, der Link liefe ins Leere. */
+  if (istProduktion() && (!host || /\.vercel\.app(:\d+)?$/i.test(String(host)))) return 'https://www.scheidung-online-direkt.de';
   if (host) return ((req.headers['x-forwarded-proto'] || (process.env.VERCEL ? 'https' : 'http')) + '://' + host).replace(/\/+$/, '');
   return 'https://www.scheidung-online-direkt.de';
 }
@@ -187,7 +190,11 @@ async function vorschau(store, { anfrage, vorlageId, werte, fragebogen, eigenerT
 /* Bereits protokollierte Mail (Entwurf oder Fehler) erneut zustellen */
 async function erneut(store, mailZeile, anfrage, benutzer, req) {
   const e = await einstLib.laden(store);
-  const bl = mailZeile.text.split(/\n\s*\n/).map((p) => ({ art: 'absatz', text: p }));
+  const bl = mailZeile.text.split(/\n\s*\n/).map((p) => {
+    // Persönlicher Link steht im gespeicherten Text als „Beschriftung: Adresse“ → wieder als Button
+    const k = /^([^\n]+?): (https?:\/\/\S+\/[mfs]\/[A-Za-z0-9_-]+)$/.exec(p.trim());
+    return k ? { art: 'button', text: k[1], href: k[2] } : { art: 'absatz', text: p };
+  });
   // Der gespeicherte Text enthält bereits Gruß und Fußzeile → nur als Text zustellen
   const r = await zustellen({ an: mailZeile.an, betreff: mailZeile.betreff, html: html(bl.slice(0, -2), e, basisUrl(req)), text: mailZeile.text, absender: e.mail.absender, replyTo: e.kanzlei.email });
   const patch = r.ok ? { status: 'gesendet', provider_id: r.provider_id || '', fehler: '', gesendet_am: new Date().toISOString(), text: maskieren(mailZeile.text) } : { status: 'fehler', fehler: r.fehler || 'unbekannt' };

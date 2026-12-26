@@ -124,4 +124,33 @@ function bloecke(text, werte) {
   return out;
 }
 
-module.exports = { STANDARD, PLATZHALTER, MANDAT_DOKUMENTE, TESTTEXT, laden, zusammenfuehren, unbekanntePlatzhalter, fuellen, bloecke };
+/* Gruß und Signatur hängt mail.js an jede E-Mail an. Steht am Textende schon ein eigener Gruß,
+   wird er entfernt, sonst stünde er doppelt. Folgt danach noch etwas anderes als Name/Titel
+   (z. B. „PS: …“), bleibt der Text unverändert. */
+const GRUSS = /^\s*(mit\s+(vielen\s+)?(freundlich|best|herzlich|lieb)\S*\s+gr(ü|ue)(ß|ss)en|(freundliche|beste|herzliche|viele|liebe)\s+gr(ü|ue)(ß|ss)e|mfg|hochachtungsvoll)[\s,.!]*$/i;
+const SIGNATUR = /janine|wagner|rechtsanw|anwält|kanzlei|familienrecht|schiffgraben|\b30159\b|scheidung-online|@|^\s*(tel|telefon|fax|telefax|i\.\s?a\.)\b/i;
+function ohneGruss(text) {
+  const z = String(text || '').replace(/\r\n?/g, '\n').split('\n');
+  for (let i = z.length - 1; i >= 0; i--) {
+    if (!GRUSS.test(z[i])) continue;
+    const rest = z.slice(i + 1).filter((l) => l.trim());
+    return rest.every((l) => SIGNATUR.test(l)) ? z.slice(0, i).join('\n').trimEnd() : String(text);
+  }
+  return String(text || '');
+}
+
+/* Persönlicher Text mit eigener Anrede („Sehr geehrter Herr …,“): sie ersetzt die Anrede der Vorlage.
+   Liefert { vorlage, text } — vorlage mit passender erster Zeile, text ohne Anrede und Gruß. */
+const ANREDE = /^\s*((?:sehr\s+geehrte|guten\s+(?:tag|morgen|abend)|hallo|liebe)[^\n]{0,120}[,!])[ \t]*(?:\n+|$)/i;
+function persoenlichEinpassen(vorlage, text) {
+  let t = ohneGruss(text).trim();
+  let v = String(vorlage || '');
+  const m = ANREDE.exec(t);
+  if (m && /^Guten Tag \{\{\s*as_anrede\s*\}\},/.test(v) && /\{\{\s*persoenlicher_text\s*\}\}/.test(v)) {
+    v = v.replace(/^Guten Tag \{\{\s*as_anrede\s*\}\},/, () => m[1].trim());
+    t = t.slice(m[0].length).trim();
+  }
+  return { vorlage: v, text: t };
+}
+
+module.exports = { ohneGruss, persoenlichEinpassen, STANDARD, PLATZHALTER, MANDAT_DOKUMENTE, TESTTEXT, laden, zusammenfuehren, unbekanntePlatzhalter, fuellen, bloecke };

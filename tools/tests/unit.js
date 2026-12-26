@@ -38,25 +38,11 @@ let f = 0; const ok = (b, t) => { console.log((b ? '  ✓ ' : '  ✗ ') + t); if
   ok((await cron.lauf(store, req)).keine_reaktion === 0, 'Cron: Notiz nur einmal');
   const m = require('fs').readdirSync(process.env.SO_MAIL_DIR).map((n) => JSON.parse(require('fs').readFileSync(process.env.SO_MAIL_DIR + '/' + n)));
   ok(m.filter((y) => /Es fehlt noch etwas/.test(y.betreff)).length === 2 && /Unterschrift/.test(m[0].text) && /\/m\//.test(m[0].text), 'Cron: A1.4 mit Fehlliste und Link');
-  // Anrede, Gruß und Signatur: nie doppelt; alle persönlichen Links funktionieren
+  // Persönliche Links
   const mailLib = require('../../api/_lib/mail');
   const links = require('../../api/_lib/links');
-  const vl = require('../../api/_lib/vorlagen');
-  const zahl = (t, re) => (t.match(re) || []).length;
   const alleMails = () => require('fs').readdirSync(process.env.SO_MAIL_DIR).sort().map((n) => JSON.parse(require('fs').readFileSync(process.env.SO_MAIL_DIR + '/' + n)));
-  const eigen = 'Sehr geehrter Herr Muster,\n\nvielen Dank für Ihre Anfrage.\n\nMit freundlichen Grüßen\n\nJanine D. Wagner\nRechtsanwältin';
   const link = 'https://x.de/m/' + 'a'.repeat(43);
-  const senden = async (text) => { const vor = new Set(alleMails().map((y) => y.text + y.html)); await mailLib.senden(store, { anfrage: await store.getAnfrage(a.id), vorlageId: 'A1.2', werte: { persoenlicher_text: text, link_mandat: link }, req, erzwingen: true }); return alleMails().find((y) => !vor.has(y.text + y.html)); };
-  let mm = await senden(eigen);
-  ok(mm && mm.text.startsWith('Sehr geehrter Herr Muster,') && !/Guten Tag/.test(mm.text + mm.html), 'Mail: eigene Anrede ersetzt „Guten Tag“');
-  ok(zahl(mm.text, /Mit freundlichen Grüßen/g) === 1 && zahl(mm.html, /Mit freundlichen Grüßen/g) === 1 && zahl(mm.html, /<b>Janine D. Wagner<\/b>/g) === 1, 'Mail: Gruß und Signatur genau einmal');
-  ok(mm.html.includes('href="' + link + '"') && mm.html.indexOf(link) < mm.html.indexOf('Mit freundlichen'), 'Mail: Link-Button vor dem Gruß');
-  mm = await senden('ich übernehme Ihr Verfahren gern.');
-  ok(mm && /^Guten Tag /.test(mm.text) && zahl(mm.text, /Mit freundlichen Grüßen/g) === 1, 'Mail: ohne eigene Anrede wie bisher');
-  ok(vl.ohneGruss('Text\n\nMit freundlichen Grüßen\nJanine D. Wagner\nPS: Bitte Unterlagen mitbringen.').includes('PS: Bitte'), 'Mail: Text nach dem Gruß geht nicht verloren');
-  ok(vl.STANDARD.every((s) => vl.ohneGruss(s.text) === s.text), 'Mail: Standardvorlagen bleiben unverändert');
-  const vs = await mailLib.vorschau(store, { anfrage: a, vorlageId: 'A1.2', werte: { persoenlicher_text: eigen } });
-  ok(vs.text.startsWith('Sehr geehrter Herr Muster,') && !/Grüßen/.test(vs.text) && vs.text.includes('{{link_mandat}}'), 'Mail: Vorschau zeigt denselben Text');
   const roh = await store.insert('so_mails', { anfrage_id: a.id, vorlage: 'A1.2', an: 'x@example.de', betreff: 'Erneut', text: 'Guten Tag,\n\nMandat & Fragebogen öffnen: ' + link + '\n\nMit freundlichen Grüßen\nJanine D. Wagner\n\nFuß', status: 'fehler' });
   await mailLib.erneut(store, roh, a, 'test', req);
   ok(alleMails().find((y) => y.betreff === 'Erneut').html.includes('<a href="' + link + '"'), 'Mail: erneut gesendet → Link bleibt Button');

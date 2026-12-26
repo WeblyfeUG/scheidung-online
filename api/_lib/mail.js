@@ -140,9 +140,7 @@ async function senden(store, opts) {
   const basis = basisUrl(opts.req);
   const werte = werteFuer(a, e, { fragebogen: opts.fragebogen, werte: opts.werte });
   const betreff = vorlagenLib.fuellen(v.betreff, werte).replace(/\s+/g, ' ').trim();
-  const passend = vorlagenLib.persoenlichEinpassen(typeof opts.eigenerText === 'string' ? opts.eigenerText : v.text, werte.persoenlicher_text);
-  werte.persoenlicher_text = passend.text;
-  const quelltext = vorlagenLib.ohneGruss(passend.vorlage);
+  const quelltext = typeof opts.eigenerText === 'string' ? opts.eigenerText : v.text;
   const bl = vorlagenLib.bloecke(quelltext, werte);
   const anhaenge = (opts.anhaenge || []).slice();
   if (v.anhang === 'checkliste') {
@@ -181,12 +179,10 @@ async function vorschau(store, { anfrage, vorlageId, werte, fragebogen, eigenerT
   const links = {};
   ['link_mandat', 'link_fragebogen', 'link_status'].forEach((k) => { links[k] = '{{' + k + '}}'; });
   const w = werteFuer(anfrage, e, { fragebogen, werte: Object.assign(links, werte) });
-  const passend = vorlagenLib.persoenlichEinpassen(typeof eigenerText === 'string' ? eigenerText : v.text, w.persoenlicher_text);
-  w.persoenlicher_text = passend.text;
   return {
     vorlage: v.id, name: v.name, an: anfrage.email || '',
     betreff: vorlagenLib.fuellen(v.betreff, w).replace(/\s+/g, ' ').trim(),
-    text: vorlagenLib.fuellen(vorlagenLib.ohneGruss(passend.vorlage), w),
+    text: vorlagenLib.fuellen(typeof eigenerText === 'string' ? eigenerText : v.text, w),
     automatisch: v.automatisch
   };
 }

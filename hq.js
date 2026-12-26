@@ -197,7 +197,7 @@
     else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
   });
   function mailVorschauBox(v) {
-    return [h('p', { class: 'modal-an' }, ['An ' + (v.an || '—') + ' · Betreff: ', h('b', { text: v.betreff })]), h('div', { class: 'mail-text', text: v.text.replace(/\[button:\s*([^|\]]+?)\s*\|[^\]]*\]/g, '[ $1 ]').replace(/\[hinweis:\s*([\s\S]+?)\s*\]/g, '$1').replace(/\{\{(link_\w+)\}\}/g, '(persönlicher Link)').replace(/\[tabelle\]/g, '[Kostentabelle]') + '\n\nMit freundlichen Grüßen\nJanine D. Wagner\nRechtsanwältin · Fachanwältin für Familienrecht' })];
+    return [h('p', { class: 'modal-an' }, ['An ' + (v.an || '—') + ' · Betreff: ', h('b', { text: v.betreff })]), h('div', { class: 'mail-text', text: v.text.replace(/\[button:\s*([^|\]]+?)\s*\|[^\]]*\]/g, '[ $1 ]').replace(/\[hinweis:\s*([\s\S]+?)\s*\]/g, '$1').replace(/\{\{(link_\w+)\}\}/g, '(persönlicher Link)').replace(/\[tabelle\]/g, '[Kostentabelle]') })];
   }
 
   /* ===================== 7 Login (B1) ===================== */
@@ -526,7 +526,7 @@
         ]),
         h('div', null, [
           kiKarte(a),
-          h('section', { class: 'karte' }, [h('div', { class: 'karten-kopf' }, [h('h3', { text: 'Antwortentwurf' }), wahl]), entwurf, h('p', { class: 'muted small', text: 'Der Entwurf wird beim Senden der jeweiligen Aktion als persönlicher Text übernommen. Anrede, „Mit freundlichen Grüßen“ und Ihre Signatur werden automatisch ergänzt. Eine eigene Anrede in der ersten Zeile ersetzt die automatische.' })]),
+          h('section', { class: 'karte' }, [h('div', { class: 'karten-kopf' }, [h('h3', { text: 'Antwortentwurf' }), wahl]), entwurf, h('p', { class: 'muted small', text: 'Der Entwurf wird beim Senden der jeweiligen Aktion als persönlicher Text übernommen.' })]),
           h('section', { class: 'karte' }, [h('h3', { text: 'Verlauf' }), verlaufListe(d.verlauf), h('p', { class: 'small' }, h('button', { type: 'button', class: 'link rot', text: 'Anfrage endgültig löschen …', onclick: function () { loeschenDialog(a); } }))])
         ])
       ])

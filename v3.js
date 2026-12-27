@@ -27,7 +27,7 @@ function initConsent(){
   });});
 }
 /* R\u00fcckruf-Baustein — Zustand offen/geschlossen */
-var HOURS='Mo\u2013Do 8\u201317 Uhr \u00b7 Fr 8\u201314 Uhr';
+var HOURS='Mo\u2013Do 9\u201317 Uhr \u00b7 Fr 9\u201313 Uhr';
 /* Uhrzeit in Hannover (unabhängig von der Zeitzone des Besuchers) */
 function berlinNow(){
   try{
@@ -42,16 +42,16 @@ function cbState(){
   if(p==='geschlossen')return 'closed';
   if(p==='offen')return 'open';
   var t=berlinNow();
-  if(t.d>=1&&t.d<=4)return (t.h>=8&&t.h<17)?'open':'closed';
-  if(t.d===5)return (t.h>=8&&t.h<14)?'open':'closed';
+  if(t.d>=1&&t.d<=4)return (t.h>=9&&t.h<17)?'open':'closed';
+  if(t.d===5)return (t.h>=9&&t.h<13)?'open':'closed';
   return 'closed';
 }
 /* Wann ist das Sekretariat wieder erreichbar? */
 function nextOpen(){
   var t=berlinNow();
-  if(t.d>=1&&t.d<=5&&t.h<8)return 'Heute ab 8 Uhr';
-  if(t.d>=1&&t.d<=3)return 'Morgen ab 8 Uhr';
-  return 'Montag ab 8 Uhr';
+  if(t.d>=1&&t.d<=5&&t.h<9)return 'Heute ab 9 Uhr';
+  if(t.d>=0&&t.d<=4)return 'Morgen ab 9 Uhr';
+  return 'Montag ab 9 Uhr';
 }
 function chipsHtml(){return '<div class="chips" data-chips><button type="button" data-v="Vormittag">Vormittag</button><button type="button" data-v="Nachmittag">Nachmittag</button><button type="button" data-v="Abend">Abend</button></div>';}
 function cbFormHtml(i){

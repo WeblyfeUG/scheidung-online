@@ -39,8 +39,8 @@ const anfrage = (vorname) => api('POST', '/api/lead', {
 (async () => {
   let r = await api('POST', '/api/hq/login', { name: 'janine', passwort: 'Test-Passwort-1' });
   ok(r.ok && r.admin, 'Admin angemeldet');
-  await api('PUT', '/api/hq/vorlagen', { id: 'DOK.widerruf', zuruecksetzen: true });
-  await api('PUT', '/api/hq/vorlagen', { id: 'DOK.gebuehren', zuruecksetzen: true });
+  await api('PUT', '/api/hq/vorlagen', { id: 'DOK.widerruf', text: '' });
+  await api('PUT', '/api/hq/vorlagen', { id: 'DOK.gebuehren', text: '' });
   await api('PUT', '/api/hq/einstellungen', { test: { mandat_ohne_texte: false } });
   r = await api('GET', '/api/hq/einstellungen');
   ok(r.ok && r.einstellungen.test.mandat_ohne_texte === false, 'Testbetrieb standardmäßig aus');

@@ -63,8 +63,8 @@ const linkAus = (m, art) => { const x = new RegExp('http://localhost:' + PORT + 
   ok(r.status === 200 && r.body.anfragen.length >= 1 && r.body.kpi.neu >= 1, 'Liste + Kennzahlen (neu=' + r.body.kpi.neu + ')');
   const id = r.body.anfragen[0].id;
   // Ausgangslage unabhängig vom Datenbestand: Mandatstexte auf Standard (leer) zurücksetzen
-  await api('PUT', '/api/hq/vorlagen', { id: 'DOK.widerruf', zuruecksetzen: true });
-  await api('PUT', '/api/hq/vorlagen', { id: 'DOK.gebuehren', zuruecksetzen: true });
+  await api('PUT', '/api/hq/vorlagen', { id: 'DOK.widerruf', text: '' });
+  await api('PUT', '/api/hq/vorlagen', { id: 'DOK.gebuehren', text: '' });
   r = await api('GET', '/api/hq/anfragen?id=' + id);
   ok(r.status === 200 && r.body.mandat_freigabe.frei === false, 'Mandat-Freigabe gesperrt (Texte fehlen)');
   r = await api('POST', '/api/hq/aktion?id=' + id, { art: 'mandat_anbieten', text: 'Test' });

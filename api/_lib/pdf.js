@@ -67,7 +67,8 @@ async function mandatPdf({ kanzlei, mandant, dokumente, bestaetigungen, sofortTa
 
   if (y < RAND + 260) neueSeite();
   schreibe('Erklärungen', { f: fett, groesse: 12.5, farbe: NAVY });
-  schreibe((sofortTaetig ? '[x] ' : '[ ] ') + 'Ich verlange ausdrücklich, dass die Kanzlei vor Ablauf der Widerrufsfrist tätig wird.', { groesse: 10 });
+  schreibe('Erklärung zum vorzeitigen Tätigkeitsbeginn (in Sachen: Durchführung der Ehescheidung):', { f: fett, groesse: 10 });
+  schreibe((sofortTaetig ? '[x] ' : '[ ] ') + 'Ich verlange ausdrücklich und stimme ausdrücklich zu, dass die Kanzlei vor Ablauf der Widerrufsfrist mit der Tätigkeit beginnt. Mir ist bekannt, dass ich im Fall des Widerrufs für die bis dahin erbrachten Leistungen einen angemessenen anteiligen Betrag zu zahlen habe. Mir ist bekannt, dass mein Widerrufsrecht mit vollständiger Erbringung der Dienstleistung erlischt.', { groesse: 10 });
   schreibe('Bestätigt: ' + Object.keys(bestaetigungen).filter((k) => bestaetigungen[k]).join(', '), { groesse: 9.5, farbe: GRAU, abstand: 12 });
   schreibe(ort + ', den ' + datum, { groesse: 10.5, abstand: 6 });
 

@@ -316,6 +316,8 @@
         p.then(function (res) {
           if (!res.ok) return;
           var typ = body.type || 'antrag';
+          /* Ein Widerruf ist keine Anfrage: nie an Google melden */
+          if (typ === 'widerruf') return;
           var email = body.email || body.c_email || (body.kontakt && body.kontakt.email) || '';
           /* Testmodus: Anfragen von der Test-Adresse lösen keine Conversion aus */
           if (String(email).trim().toLowerCase() === 'test@scheidung-online-direkt.de') return;

@@ -14,7 +14,7 @@ const crypto = require('crypto');
 
 const STATUS = ['neu', 'in_pruefung', 'mandat_angeboten', 'unterschrieben', 'fragebogen_vollstaendig',
   'antrag_vorbereitung', 'eingereicht', 'termin', 'abgeschlossen', 'erstgespraech', 'abgesagt', 'widerrufen'];
-const TYPEN = ['antrag', 'kostenrahmen', 'nachricht', 'checkliste_pdf'];
+const TYPEN = ['antrag', 'kostenrahmen', 'nachricht', 'checkliste_pdf', 'widerruf'];
 const LISTE_LIMIT = 200;
 const BUCKET = () => process.env.SUPABASE_STORAGE_BUCKET || 'so-dokumente';
 

@@ -96,6 +96,13 @@ function looksLikeBot(g) {
 
 /* Prüft den Payload je Formulartyp; liefert Fehlercode oder null. */
 function validate(b) {
+  if (b.type === 'widerruf') {
+    // Online-Widerrufsfunktion (/widerruf): Name + E-Mail genügen zur Zuordnung, Rest freiwillig
+    if (!nonBlank(b.name, 160) || !isEmail(b.email)) return 'missing_fields';
+    if (!ok('name', b.name, guard.isTest(b.email))) return 'invalid_fields';
+    if ((b.anschrift && !str(b.anschrift, 200)) || (b.mandat_datum && !str(b.mandat_datum, 40)) || (b.aktenzeichen && !str(b.aktenzeichen, 60))) return 'invalid_fields';
+    return null;
+  }
   if (b.type === 'checkliste_pdf') {
     if (b.dsgvo_zugestimmt !== true) return 'consent_required';
     if (!isEmail(b.email)) return 'invalid_email';
@@ -146,7 +153,12 @@ function toRow(b) {
   /* Werbe-Herkunft (gclid/UTM) für spätere Offline-Conversions; nur bekannte Schlüssel */
   const attr = pick(meta.attribution, ['gclid', 'gbraid', 'wbraid', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'landing', 'referrer', 'zeit'], 300);
   if (Object.keys(attr).length) row.daten.meta.attribution = attr;
-  if (b.type === 'checkliste_pdf') {
+  if (b.type === 'widerruf') {
+    const name = clean(b.name, 160);
+    const i = name.lastIndexOf(' ');
+    Object.assign(row, { typ: 'widerruf', vorname: i > 0 ? name.slice(0, i) : name, nachname: i > 0 ? name.slice(i + 1) : '', email: clean(b.email) });
+    row.daten.widerruf = { name, anschrift: clean(b.anschrift, 200), email: clean(b.email), mandat_datum: clean(b.mandat_datum, 40), aktenzeichen: clean(b.aktenzeichen, 60) };
+  } else if (b.type === 'checkliste_pdf') {
     Object.assign(row, { typ: 'checkliste_pdf', email: clean(b.email) });
     Object.assign(row.daten, pick(b, ['email', 'dsgvo_zugestimmt']));
   } else if (b.type === 'nachricht') {
@@ -200,6 +212,32 @@ async function eingangsmail(store, saved, req) {
       await ablauf.setStatus(store, saved, 'abgeschlossen', 'system');
     }
   } catch (e) { console.error('[lead] Eingangsbestätigung fehlgeschlagen:', e.message); }
+}
+
+/* Online-Widerruf: Eingangsbestätigung (Inhalt + Datum/Uhrzeit) an die Mandantin/den Mandanten,
+   Ereignis in der passenden Akte (gleiche E-Mail) und Meldung an die Kanzlei. Status bleibt manuell. */
+function widerrufInhalt(w) {
+  return ['Hiermit widerrufe ich den von mir abgeschlossenen Vertrag über die Erbringung der folgenden Dienstleistung: Durchführung der Ehescheidung.',
+    'Scheidungsmandat vom: ' + (w.mandat_datum || '–'), 'Aktenzeichen: ' + (w.aktenzeichen || '–'),
+    'Name: ' + w.name, 'Anschrift: ' + (w.anschrift || '–'), 'E-Mail: ' + w.email].join('\n');
+}
+async function widerrufVerarbeiten(store, saved, req, eingang) {
+  const w = (saved.daten && saved.daten.widerruf) || {};
+  const r = await mailLib.senden(store, { anfrage: saved, vorlageId: 'A1.wr', werte: { widerruf_eingang: eingang, widerruf_inhalt: widerrufInhalt(w) }, benutzer: 'system', req });
+  let akte = null;
+  try {
+    const treffer = (await store.rows('so_anfragen', { where: { email: saved.email }, order: 'created_at.desc', limit: 20 }))
+      .filter((x) => x.id !== saved.id && x.typ === 'antrag');
+    akte = treffer[0] || null;
+    if (akte) await store.addEreignis({ anfrage_id: akte.id, benutzer: 'mandant', art: 'widerruf_eingegangen', details: { widerruf: saved.nummer, eingang } });
+  } catch (e) { console.error('[lead] Widerruf-Zuordnung:', e.message); }
+  try {
+    await mailLib.intern(store, 'Widerruf eingegangen · ' + (akte ? (akte.az_kanzlei || akte.nummer) : saved.nummer),
+      ['Über die Online-Widerrufsfunktion ist am ' + eingang + ' ein Widerruf eingegangen (' + saved.nummer + ').',
+        akte ? 'Zugeordnet zur Akte ' + (akte.az_kanzlei || akte.nummer) + ' (gleiche E-Mail-Adresse). Bitte Status und Fristen prüfen.' : 'Keine Akte mit dieser E-Mail-Adresse gefunden. Bitte manuell zuordnen.',
+        r.gesendet ? 'Die Eingangsbestätigung wurde automatisch versendet.' : 'ACHTUNG: Die Eingangsbestätigung konnte nicht versendet werden. Bitte manuell bestätigen.'], req);
+  } catch (e) { console.error('[lead] Widerruf-Meldung:', e.message); }
+  return r.gesendet;
 }
 
 /* KI-Einordnung (darf dauern, Fehler nur im Log) */
@@ -285,6 +323,12 @@ module.exports = async (req, res) => {
   try {
     const saved = await store.insertAnfrage(toRow(b));
     await store.addEreignis({ anfrage_id: saved.id, benutzer: 'website', art: 'eingang', details: { typ: saved.typ, quelle: saved.quelle } });
+    if (saved.typ === 'widerruf') {
+      const eingang = new Date(saved.created_at || Date.now()).toLocaleString('de-DE', { timeZone: 'Europe/Berlin', day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }) + ' Uhr';
+      const bestaetigt = await widerrufVerarbeiten(store, saved, req, eingang);
+      res.status(200).json({ ok: true, nummer: saved.nummer, eingang, bestaetigung_gesendet: bestaetigt });
+      return;
+    }
     const wu = waitUntil();
     // Ohne waitUntil könnte die Instanz nach der Antwort einfrieren → Eingangsbestätigung vorher senden
     const mails = Promise.all([meldung(store, saved, req), eingangsmail(store, saved, req)]);

@@ -45,7 +45,7 @@ function render(root){
   '<a class="ks-cta" href="'+ueb+'">Pers\u00f6nliche \u00dcbersicht <span class="nb">per E-Mail</span></a>'+
   '<p class="ks-next-n">Schriftlich, in der Regel innerhalb von zwei Werktagen</p>'+
   '<a class="ks-tel" href="tel:+4951154368383">Kurz anrufen: 0511\u00a054\u00a036\u00a083\u00a083</a>'+
-  '<p class="ks-next-n">Mo\u2013Do 8\u201317 Uhr, Fr 8\u201314 Uhr</p>'+
+  '<p class="ks-next-n">Mo\u2013Do 9\u201317 Uhr, Fr 9\u201313 Uhr</p>'+
   '<a class="ks-link" href="'+cta+'">Oder gleich online starten</a></div>'+
   '</div></div>'+
   '<p class="ks-foot">Berechnet nach den gesetzlichen Geb\u00fchrentabellen (RVG, FamGKG) f\u00fcr Scheidung und Versorgungsausgleich bei einvernehmlichem Verlauf, inkl. MwSt. Unverbindliche Orientierung, keine abschlie\u00dfende Kostenberechnung. Die Geb\u00fchren sind gesetzlich festgelegt \u2014 keine Kanzlei darf sie unterschreiten (\u00a7\u00a049b BRAO).</p>'+

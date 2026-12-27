@@ -3,7 +3,7 @@
    Änderungen aus dem HQ (B6) überschreiben sie je Schlüssel.
    ============================================================ */
 const STANDARD = {
-  oeffnungszeiten: { mo_do: '8–17 Uhr', fr: '8–14 Uhr' },
+  oeffnungszeiten: { mo_do: '9–17 Uhr', fr: '9–13 Uhr' },
   antwortzeiten: { anfrage: '48 Stunden', kosten: '2 Werktage' },
   mail: { absender: process.env.MAIL_FROM || 'Kanzlei Janine D. Wagner <kontakt@scheidung-online-direkt.de>', empfaenger_intern: process.env.MAIL_INTERN || '', termin_link: '' },
   ki: { aktiv: true, pseudonymisiert: true },

@@ -251,7 +251,7 @@
         h('li', null, [h('span', { class: 'nr', text: '3' }), h('span', { text: 'Danach füllen Sie den Fragebogen aus. Vieles ist schon vorausgefüllt.' })])
       ]),
       h('div', null, dokKarten),
-      h('label', { class: 'check-karte' }, [sofort, h('span', null, ['Ich wünsche, dass die Kanzlei ', h('b', { text: 'vor Ablauf der Widerrufsfrist' }), ' tätig wird. Mir ist bekannt, dass ich bei einem Widerruf die bis dahin erbrachten Leistungen zu vergüten habe.'])]),
+      h('label', { class: 'check-karte' }, [sofort, h('span', null, [h('b', { text: 'Erklärung zum vorzeitigen Tätigkeitsbeginn (freiwillig): ' }), 'Ich verlange ausdrücklich und stimme ausdrücklich zu, dass die Kanzlei vor Ablauf der Widerrufsfrist mit der Tätigkeit beginnt. Mir ist bekannt, dass ich im Fall des Widerrufs für die bis dahin erbrachten Leistungen einen angemessenen anteiligen Betrag zu zahlen habe. Mir ist bekannt, dass mein Widerrufsrecht mit vollständiger Erbringung der Dienstleistung erlischt.'])]),
       h('article', { class: 'karte pad' }, [
         h('div', { class: 'sig-kopf' }, [h('b', { text: 'Ihre Unterschrift' }), h('button', { type: 'button', class: 'link-btn', text: 'Löschen', onclick: loeschen })]),
         canvas, sigHinweis,

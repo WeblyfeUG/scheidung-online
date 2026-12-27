@@ -542,3 +542,8 @@ body[data-page="kosten"] #kontakt { scroll-margin-top: 84px; }
 .wz-legal-note[hidden] { display: none !important; }
 /* Danke-Text nach dem Absenden war weiß auf weiß */
 :is(body.v3d, body.v3m) .hero .form-success p { color: var(--m-soft) !important; }
+
+/* Rechtsseiten/Widerruf mobil: Kopf wie auf den übrigen Mobilseiten (nur Telefon-Symbol) */
+body.v3m .v3-top .v3-tel span { display: none; }
+body.v3m .v3-top .v3-nav, body.v3m .v3-top .v3-cta { display: none; }
+.wr .wr-karte { scroll-margin-top: 110px; }

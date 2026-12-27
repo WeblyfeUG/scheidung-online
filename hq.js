@@ -13,7 +13,7 @@
   var LABEL = { neu: 'Neu', in_pruefung: 'In Prüfung', mandat_angeboten: 'Mandat angeboten', unterschrieben: 'Unterschrieben', fragebogen_vollstaendig: 'Fragebogen vollständig', antrag_vorbereitung: 'Antrag in Vorbereitung', eingereicht: 'Eingereicht', termin: 'Termin steht', abgeschlossen: 'Abgeschlossen', erstgespraech: 'Erstgespräch', abgesagt: 'Abgesagt', widerrufen: 'Widerrufen' };
   var KETTE = ['neu', 'in_pruefung', 'mandat_angeboten', 'unterschrieben', 'fragebogen_vollstaendig', 'antrag_vorbereitung', 'eingereicht', 'termin', 'abgeschlossen'];
   var KETTE_KURZ = ['Neu', 'In Prüfung', 'Mandat angeboten', 'Unterschrieben', 'Fragebogen', 'Antrag', 'Eingereicht', 'Termin', 'Abgeschlossen'];
-  var QUELLEN = [['antrag', 'Online-Antrag'], ['kostenrahmen', 'Kostenformular'], ['nachricht', 'Kontakt'], ['checkliste_pdf', 'Checkliste']];
+  var QUELLEN = [['antrag', 'Online-Antrag'], ['kostenrahmen', 'Kostenformular'], ['nachricht', 'Kontakt'], ['checkliste_pdf', 'Checkliste'], ['widerruf', 'Widerruf']];
   var KI = { gruen: 'Online-Weg passt', gelb: 'Gespräch empfohlen', rot: 'Dringend / Konflikt' };
   var REITER = [['uebersicht', 'Übersicht'], ['angaben', 'Angaben'], ['dokumente', 'Dokumente'], ['kosten', 'Gegenstandswert & Kosten'], ['antrag', 'Scheidungsantrag'], ['termine', 'Termine'], ['kommunikation', 'Kommunikation']];
   var ENTWURF = {
@@ -27,7 +27,7 @@
   var QUELLE_DOK = { mandant: 'Mandant', kanzlei: 'Kanzlei', system: 'System' };
   var MAIL_STATUS = { gesendet: 'Gesendet', fehler: 'Fehler', geplant: 'Entwurf' };
   var EREIGNIS = {
-    eingang: 'Anfrage eingegangen', status: 'Status geändert', notiz: 'Notizen gespeichert', wiedervorlage: 'Wiedervorlage', mail_gesendet: 'E-Mail gesendet', mail_fehler: 'Mail nicht gesendet', mail_geplant: 'E-Mail-Entwurf angelegt',
+    eingang: 'Anfrage eingegangen', status: 'Status geändert', notiz: 'Notizen gespeichert', wiedervorlage: 'Wiedervorlage', mail_gesendet: 'E-Mail gesendet', mail_fehler: 'Mail nicht gesendet', widerruf_eingegangen: 'Widerruf eingegangen (online)', mail_geplant: 'E-Mail-Entwurf angelegt',
     ki: 'KI-Einordnung', spam: 'Als Spam markiert', kein_spam: 'Spam-Markierung aufgehoben', akte: 'Akte geändert', dokument: 'Word-Dokument erzeugt', dokument_hochgeladen: 'Dokument hochgeladen', dokument_geloescht: 'Dokument gelöscht',
     angaben_geaendert: 'Angaben geändert (Kanzlei)', kosten: 'Kosten angepasst', kosten_gesendet: 'Kostenübersicht gesendet', termin: 'Termin eingetragen', termin_geloescht: 'Termin gelöscht',
     link_neu: 'Neuer Link angefordert', keine_reaktion: 'Keine Reaktion nach Erinnerungen', checkliste_gesendet: 'Checkliste gesendet', fragebogen_vollstaendig: 'Fragebogen vollständig', antrag: 'Antragsfelder geändert'

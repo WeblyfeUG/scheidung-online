@@ -48,7 +48,7 @@ function personen(a, daten) {
 async function mandatsTexte(store, a, req) {
   const [vorlagen, e] = await Promise.all([vorlagenLib.laden(store), einstLib.laden(store)]);
   const fb = await ablauf.fragebogenDaten(store, a.id);
-  const werte = mailLib.werteFuer(a, e, { fragebogen: Object.assign({}, fbLib.vorbelegung(a), fb && fb.daten), werte: {} });
+  const werte = mailLib.werteFuer(a, e, { fragebogen: Object.assign({}, fbLib.vorbelegung(a), fb && fb.daten), werte: { datum: DE(tagBerlin(new Date())) } });
   const dokumente = vorlagenLib.MANDAT_DOKUMENTE.map((id) => {
     const v = vorlagen.find((x) => x.id === id) || {};
     const text = vorlagenLib.fuellen(v.text || '', werte).trim();

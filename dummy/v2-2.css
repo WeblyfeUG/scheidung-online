@@ -1,0 +1,32 @@
+/* v2.2 — Abstimmung 02.12.2026: Seite „weniger dominant“ (Schrift kleiner/dünner), Ablauf mittig.
+   Wird nach v2-desktop.css / v2-mobile.css / v3.css geladen und überschreibt nur Typografie. */
+h1, h2, h3, h4 { font-weight: 600; letter-spacing: -0.015em; }
+
+/* Startseite Desktop */
+@media (min-width: 1100px) {
+  .hero h1 { font-size: 44px; }
+  :where(body:not(.v3d):not(.v3m)) h2 { font-size: 30px; }
+  :where(body:not(.v3d):not(.v3m)) h3 { font-size: 20px; }
+}
+.process-step h3, .suit-head h3 { font-weight: 600; }
+
+/* Ablauf: vier Schritte mittig (vorher 5er-Raster mit leerer Spalte) */
+@media (min-width: 981px) {
+  .process-timeline { grid-template-columns: repeat(4, 1fr); max-width: 1040px; margin-left: auto; margin-right: auto; }
+  .process-timeline::before { left: 12.5%; right: 12.5%; }
+}
+
+/* Mobil */
+@media (max-width: 767px) {
+  .m-hero h1 { font-size: 28px; }
+  :where(body:not(.v3d):not(.v3m)) h2 { font-size: 22px; }
+}
+
+/* Ratgeberseiten (v3) */
+body.v3d h1 { font-size: 40px; }
+body.v3d h2 { font-size: 28px; }
+
+/* Hinweis Trennungsjahr im Online-Antrag (trennungsjahr.js) */
+.tj-hinweis { margin-top: 12px; background: #FBF6EC; border-color: #E9D6B2; }
+.tj-hinweis[hidden] { display: none; }
+.tj-hinweis svg { color: #AD7F3D; }

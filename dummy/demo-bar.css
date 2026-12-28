@@ -1,0 +1,22 @@
+.dm-bar{--dm-bg:#14273a;--dm-ink:#f4f1ea;--dm-gold:#c9a45c;position:fixed;left:max(12px,env(safe-area-inset-left,0px));bottom:max(12px,env(safe-area-inset-bottom,0px));z-index:2147483000;font:14px/1.45 Inter,system-ui,sans-serif;display:flex;flex-direction:column;align-items:flex-start;gap:8px;max-width:calc(100vw - 24px)}
+.dm-knopf{background:var(--dm-gold);color:#14273a;border:0;border-radius:999px;padding:8px 16px;font:700 13px/1 Inter,system-ui,sans-serif;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.dm-knopf:focus-visible,.dm-btn:focus-visible,.dm-reset:focus-visible{outline:2px solid var(--dm-gold);outline-offset:2px}
+.dm-panel{background:var(--dm-bg);color:var(--dm-ink);border-radius:12px;padding:14px 16px;width:min(380px,calc(100vw - 24px));max-height:min(70vh,620px);overflow:auto;box-shadow:0 6px 24px rgba(0,0,0,.3)}
+.dm-titel{margin:0 0 10px;font-weight:700}
+.dm-zwischen{margin:14px 0 6px;font-weight:600;color:var(--dm-gold);font-size:13px}
+.dm-klein{margin:8px 0 0;font-size:13px;opacity:.85}
+.dm-nav{display:flex;flex-wrap:wrap;gap:6px}
+.dm-btn{display:inline-block;background:#f4f1ea;color:#14273a;text-decoration:none;border-radius:8px;padding:6px 10px;font-weight:600;font-size:13px}
+.dm-btn.dm-zweit{background:transparent;color:var(--dm-ink);border:1px solid rgba(244,241,234,.35)}
+.dm-liste{display:flex;flex-direction:column;gap:4px}
+.dm-eintrag{border-top:1px solid rgba(244,241,234,.15);padding:6px 0}
+.dm-eintrag summary{cursor:pointer;display:flex;flex-direction:column}
+.dm-betreff{font-weight:600}
+.dm-an,.dm-mail-kopf{font-size:12px;opacity:.75}
+.dm-mail{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;background:rgba(255,255,255,.06);border-radius:8px;padding:10px;margin-top:6px}
+.dm-inline{color:var(--dm-gold);font-weight:600}
+.dm-leer{opacity:.7;margin:0}
+.dm-reset{margin-top:14px;background:transparent;color:var(--dm-ink);border:1px solid rgba(244,241,234,.35);border-radius:8px;padding:6px 10px;cursor:pointer;font-size:13px}
+.dm-meldung{margin:0;background:#14273a;color:#f4f1ea;border-left:3px solid #c9a45c;border-radius:8px;padding:8px 12px;max-width:360px;box-shadow:0 4px 16px rgba(0,0,0,.25)}
+@media print{.dm-bar{display:none}}
+.dm-mail b{display:block;margin:2px 0 8px}

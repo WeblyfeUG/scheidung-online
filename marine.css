@@ -547,3 +547,7 @@ body[data-page="kosten"] #kontakt { scroll-margin-top: 84px; }
 body.v3m .v3-top .v3-tel span { display: none; }
 body.v3m .v3-top .v3-nav, body.v3m .v3-top .v3-cta { display: none; }
 .wr .wr-karte { scroll-margin-top: 110px; }
+
+/* Sprungziel Nachrichtenformular (/anwaeltin-hannover#rueckruf): nicht unter dem fixierten Kopf */
+#rueckruf { scroll-margin-top: 100px; }
+body.v3m #rueckruf { scroll-margin-top: 76px; }

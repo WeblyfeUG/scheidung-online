@@ -107,7 +107,7 @@ var __RM = window.matchMedia && window.matchMedia('(prefers-reduced-motion: redu
     current = n;
     updateProgress();
     btnBack.disabled = (n === 1);
-    btnNext.querySelector('.label').textContent = (n === TOTAL) ? 'Scheidung jetzt starten' : 'Weiter';
+    btnNext.querySelector('.label').textContent = (n === TOTAL) ? 'Unverbindlich absenden' : 'Weiter';
     /* Karte statt Fortschrittsleiste messen: die Leiste klebt beim Scrollen oben (sticky) */
     const top = progressWrap.parentElement.getBoundingClientRect().top + window.pageYOffset - 66;
     if (window.pageYOffset > top + 40 || dir === 'back') {

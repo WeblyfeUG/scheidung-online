@@ -31,33 +31,46 @@ var HOURS='Mo\u2013Do 9\u201317 Uhr \u00b7 Fr 9\u201313 Uhr';
 /* Uhrzeit in Hannover (unabhängig von der Zeitzone des Besuchers) */
 function berlinNow(){
   try{
-    var parts=new Intl.DateTimeFormat('de-DE',{timeZone:'Europe/Berlin',weekday:'short',hour:'numeric',hour12:false}).formatToParts(new Date());
+    var parts=new Intl.DateTimeFormat('de-DE',{timeZone:'Europe/Berlin',weekday:'short',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',hour12:false}).formatToParts(new Date());
     var wd={'Mo':1,'Di':2,'Mi':3,'Do':4,'Fr':5,'Sa':6,'So':0},o={};
     parts.forEach(function(x){o[x.type]=x.value;});
-    return {d:wd[o.weekday.replace('.','')],h:parseInt(o.hour,10)%24};
-  }catch(e){var n=new Date();return {d:n.getDay(),h:n.getHours()};}
+    return {d:wd[o.weekday.replace('.','')],h:parseInt(o.hour,10)%24,j:+o.year,m:+o.month,t:+o.day};
+  }catch(e){var n=new Date();return {d:n.getDay(),h:n.getHours(),j:n.getFullYear(),m:n.getMonth()+1,t:n.getDate()};}
+}
+/* Gesetzliche Feiertage in Niedersachsen: dann ist die Kanzlei nicht erreichbar */
+function feiertag(j,m,t){
+  if(['1-1','5-1','10-3','10-31','12-25','12-26'].indexOf(m+'-'+t)!==-1)return true;
+  var a=j%19,b=Math.floor(j/100),c=j%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),
+    h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,n=Math.floor((a+11*h+22*l)/451),x=h+l-7*n+114;
+  var ostern=Date.UTC(j,Math.floor(x/31)-1,x%31+1),diff=Math.round((Date.UTC(j,m-1,t)-ostern)/864e5);
+  return [-2,1,39,50].indexOf(diff)!==-1; /* Karfreitag, Ostermontag, Himmelfahrt, Pfingstmontag */
 }
 function cbState(){
   var p=new URLSearchParams(location.search).get('rueckruf');
   if(p==='geschlossen')return 'closed';
   if(p==='offen')return 'open';
   var t=berlinNow();
+  if(feiertag(t.j,t.m,t.t))return 'closed';
   if(t.d>=1&&t.d<=4)return (t.h>=9&&t.h<17)?'open':'closed';
   if(t.d===5)return (t.h>=9&&t.h<13)?'open':'closed';
   return 'closed';
 }
 /* Wann ist das Sekretariat wieder erreichbar? */
 function nextOpen(){
-  var t=berlinNow();
-  if(t.d>=1&&t.d<=5&&t.h<9)return 'Heute ab 9 Uhr';
-  if(t.d>=0&&t.d<=4)return 'Morgen ab 9 Uhr';
-  return 'Montag ab 9 Uhr';
+  var t=berlinNow(),TAGE=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];
+  for(var n=(t.h<9?0:1);n<12;n++){
+    var x=new Date(Date.UTC(t.j,t.m-1,t.t+n)),w=x.getUTCDay();
+    if(w===0||w===6||feiertag(x.getUTCFullYear(),x.getUTCMonth()+1,x.getUTCDate()))continue;
+    return (n===0?'Heute':n===1?'Morgen':TAGE[w])+' ab 9 Uhr';
+  }
+  return 'Ab 9 Uhr';
 }
 function chipsHtml(){return '<div class="chips" data-chips><button type="button" data-v="Vormittag">Vormittag</button><button type="button" data-v="Nachmittag">Nachmittag</button><button type="button" data-v="Abend">Abend</button></div>';}
 function cbFormHtml(i){
   return '<form data-demo novalidate>'+
     '<div class="fld"><label for="cb-name-'+i+'">Ihr Name</label><input id="cb-name-'+i+'" name="name" type="text" autocomplete="name" data-req data-check="name"><span class="err">Bitte geben Sie Ihren Namen an.</span></div>'+
   '<div class="fld"><label for="cb-mail-'+i+'">E-Mail-Adresse</label><input id="cb-mail-'+i+'" name="email" type="email" inputmode="email" autocomplete="email" data-req data-check="email"><span class="err">Bitte geben Sie Ihre E-Mail-Adresse an.</span></div>'+
+  '<div class="fld"><label for="cb-tel-'+i+'">Telefonnummer <span class="opt">(optional, f\u00fcr R\u00fcckfragen)</span></label><input id="cb-tel-'+i+'" name="telefon" type="tel" inputmode="tel" autocomplete="tel" data-check="phone"><span class="err">Bitte pr\u00fcfen Sie die Telefonnummer.</span></div>'+
   '<div class="fld"><label for="cb-msg-'+i+'">Ihre Nachricht</label><textarea id="cb-msg-'+i+'" name="nachricht" maxlength="1000" rows="4" placeholder="Schildern Sie kurz Ihr Anliegen \u2014 z. B. Trennung seit wann, Kinder, einvernehmlich?" data-req></textarea><span class="err">Bitte schreiben Sie uns kurz Ihr Anliegen.</span></div>'+
   '<div class="fld"><label class="consent"><input type="checkbox" data-req-check><span class="cbox"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span>Ich habe die <a href="/datenschutz">Datenschutzerkl\u00e4rung</a> gelesen und willige ein, dass meine Angaben zur Bearbeitung meiner Anfrage gespeichert und verarbeitet werden.</span></label><span class="err">Bitte stimmen Sie der Datenschutzerkl\u00e4rung zu.</span></div>'+
   '<button type="submit" class="btn '+(cbState()==='closed'?'btn-gold':'btn-line')+' btn-block">Nachricht senden</button>'+
@@ -102,11 +115,17 @@ function buildPayload(form){
   var val=function(sel){var el=form.querySelector(sel);return el?el.value.trim():'';};
   if(form.closest('[data-callback]')){
     p.type='nachricht';p.meta.quelle='Kontakt-Baustein';
-    p.name=val('[name=name]');p.email=val('[name=email]');p.nachricht=val('[name=nachricht]');
+    p.name=val('[name=name]');p.email=val('[name=email]');p.telefon=val('[name=telefon]');p.nachricht=val('[name=nachricht]');
     p.dsgvo_zugestimmt=true;
   }else if(form.querySelector('#dl-email')){
     p.type='checkliste_pdf';p.meta.quelle='Scheidungsunterlagen-Checkliste';
     p.email=val('#dl-email');p.dsgvo_zugestimmt=true;
+  }else if(form.classList.contains('ks-form')){
+    /* Kurzformular am Rechner: nur Name und E-Mail. Die Betr\u00e4ge bleiben im Browser (Datenschutzerkl\u00e4rung, Ziffer 4). */
+    var nm=SOGuard.teileName(val('#ks-name'));
+    p.type='kostenrahmen';p.meta.quelle='Kostenrechner (Kurzformular)';
+    p.c_vorname=nm.vorname;p.c_nachname=nm.nachname;p.c_email=val('#ks-mail');
+    p.c_telefon='';p.c_nachricht='';p.cost_dsgvo=true;
   }else{
     p.type='kostenrahmen';p.meta.quelle='Kostenorientierung (Landingpage)';
     p.c_vorname=val('#k-vorname');p.c_nachname=val('#k-nachname');
@@ -140,7 +159,8 @@ function wireForm(form){
       f.classList.toggle('bad',!cb.checked);
       if(!cb.checked&&!bad)bad=cb;
     });
-    if(bad){bad.focus();return;}
+    var tipp=window.SOGuard&&SOGuard.tippVorSenden?SOGuard.tippVorSenden(form):null;
+    if(bad||tipp){(bad||tipp).focus();return;}
     var wrap=form.parentNode,su=wrap.querySelector('.form-success');
     var btn=form.querySelector('[type=submit]');
     if(btn){btn.disabled=true;btn.style.opacity='.6';}
@@ -275,5 +295,6 @@ function initSoloChips(){
     });});
   });
 }
+window.SOForm={wire:wireForm};
 initConsent();initCallback();initSoloChips();qsa('form[data-demo]').forEach(wireForm);initChecklist();initFaq();initQuiz();initSticky();initRevDots();initHeader();
 })();

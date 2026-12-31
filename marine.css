@@ -551,3 +551,22 @@ body.v3m .v3-top .v3-nav, body.v3m .v3-top .v3-cta { display: none; }
 /* Sprungziel Nachrichtenformular (/anwaeltin-hannover#rueckruf): nicht unter dem fixierten Kopf */
 #rueckruf { scroll-margin-top: 100px; }
 body.v3m #rueckruf { scroll-margin-top: 76px; }
+
+/* ---- Kurzformular direkt am Rechner-Ergebnis: eigene helle Fläche auf dem dunklen Kasten ---- */
+.ks-kurz { background: #fff; color: var(--m-text); border-radius: 12px; padding: 18px; margin-bottom: 16px; scroll-margin-top: 90px; }
+.ks-kurz h3 { margin: 0; font-size: 18px; line-height: 1.3; color: var(--m-navy) !important; }
+.ks-kurz p { margin: 6px 0 0; font-size: 14.5px; line-height: 1.5; color: var(--m-soft) !important; }
+.ks-kurz label { color: var(--m-navy) !important; }
+.ks-kurz .consent span:not(.cbox) { color: var(--m-soft) !important; }
+.ks-kurz .consent a { color: var(--m-navy) !important; }
+.ks-kurz .btn-block { margin-top: 16px; }
+/* Kostenseite: kürzerer Kopf, damit der Rechner schneller sichtbar ist */
+body.v3d[data-page="kosten"] .hero { padding: 44px 0 40px; }
+body.v3d[data-page="kosten"] #kostenrechner { padding-top: 36px; }
+body.v3m[data-page="kosten"] .hero { padding: 22px 0 24px; }
+body.v3m[data-page="kosten"] #kostenrechner { padding-top: 20px; }
+.ks-kurz label.consent { display: flex; gap: 11px; align-items: flex-start; }
+.ks-kurz label.consent .cbox { flex: none; }
+/* Satz im Kontakt-Baustein war weiß auf weiß */
+body.v3d .hero [data-callback] .cb-sub, body.v3m .hero [data-callback] .cb-sub, .hero [data-callback] .cb-tel-min { color: var(--m-soft) !important; }
+body.v3d .hero.center h1 { margin-left: auto !important; margin-right: auto !important; }

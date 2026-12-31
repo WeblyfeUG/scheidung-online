@@ -23,6 +23,20 @@ function render(root){
   var cta=root.getAttribute('data-ctahref')||'#vorbereiten';
   var vkh=root.getAttribute('data-vkhhref')||'/scheidungskosten#vkh';
   var ueb=root.getAttribute('data-uebersicht')||'/scheidungskosten#kontakt';
+  /* Kurzformular direkt am Ergebnis (nur auf der Kostenseite, dort l\u00e4uft v3.js) */
+  var kurz=root.hasAttribute('data-kurzformular')&&!!window.SOForm;
+  if(kurz)ueb='#ks-kurz';
+  var weiter=kurz?
+    '<div class="ks-kurz" id="ks-kurz"><form class="ks-form" novalidate>'+
+    '<h3>Pers\u00f6nliche \u00dcbersicht per E-Mail</h3>'+
+    '<p>Schriftlich von der Kanzlei, in der Regel innerhalb von zwei Werktagen.</p>'+
+    '<div class="fld"><label for="ks-name">Vor- und Nachname</label><input id="ks-name" type="text" autocomplete="name" data-req data-check="fullname"><span class="err">Bitte geben Sie Ihren Vor- und Nachnamen an.</span></div>'+
+    '<div class="fld"><label for="ks-mail">E-Mail-Adresse</label><input id="ks-mail" type="email" inputmode="email" autocomplete="email" data-req data-check="email"><span class="err">Bitte geben Sie Ihre E-Mail-Adresse an.</span></div>'+
+    '<div class="fld"><label class="consent"><input type="checkbox" id="ks-dsgvo" data-req-check><span class="cbox"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span>Ich habe die <a href="/datenschutz">Datenschutzerkl\u00e4rung</a> gelesen und willige ein, dass meine Angaben zur Bearbeitung meiner Anfrage gespeichert und verarbeitet werden.</span></label><span class="err">Bitte stimmen Sie der Datenschutzerkl\u00e4rung zu.</span></div>'+
+    '<button type="submit" class="btn btn-gold btn-block">Kosten\u00fcbersicht anfordern</button></form>'+
+    '<div class="form-success"><h3>Vielen Dank.</h3><p>Wir melden uns mit Ihrer pers\u00f6nlichen Kosten\u00fcbersicht per E-Mail \u2014 in der Regel innerhalb von zwei Werktagen.</p></div></div>'
+    :'<a class="ks-cta" href="'+ueb+'">Pers\u00f6nliche \u00dcbersicht <span class="nb">per E-Mail</span></a>'+
+    '<p class="ks-next-n">Schriftlich, in der Regel innerhalb von zwei Werktagen</p>';
   root.innerHTML='<div class="ks" data-screen-label="Kostenspanne">'+
   '<span class="ks-tag">Kostenspanne \u00b7 in 30 Sekunden</span>'+
   '<h2>Was kostet Ihre Scheidung voraussichtlich?</h2>'+
@@ -42,8 +56,7 @@ function render(root){
   '<a class="ks-cta ks-start" href="'+cta+'">'+TICK+' Unverbindlich online starten</a>'+
   /* Nach dem Ergebnis: zuerst die leichten Schritte, der Antrag als dritter Weg */
   '<div class="ks-next"><p class="ks-next-t">Wie m\u00f6chten Sie weitermachen?</p>'+
-  '<a class="ks-cta" href="'+ueb+'">Pers\u00f6nliche \u00dcbersicht <span class="nb">per E-Mail</span></a>'+
-  '<p class="ks-next-n">Schriftlich, in der Regel innerhalb von zwei Werktagen</p>'+
+  weiter+
   '<a class="ks-tel" href="tel:+4951154368383">Kurz anrufen: 0511\u00a054\u00a036\u00a083\u00a083</a>'+
   '<p class="ks-next-n">Mo\u2013Do 9\u201317 Uhr, Fr 9\u201313 Uhr</p>'+
   '<a class="ks-link" href="'+cta+'">Oder gleich online starten</a></div>'+
@@ -53,6 +66,7 @@ function render(root){
   var a=root.querySelector('#ks-a'),b=root.querySelector('#ks-b'),chips=root.querySelectorAll('.ks-chips button');
   var range=root.querySelector('#ks-range'),sub=root.querySelector('#ks-sub'),brk=root.querySelector('#ks-break'),anw=root.querySelector('#ks-anw'),ger=root.querySelector('#ks-ger'),vkhEl=root.querySelector('#ks-vkh'),capEl=root.querySelector('#ks-cap');
   var kids=0;
+  if(kurz)SOForm.wire(root.querySelector('.ks-form'));
   /* Fester Knopf unten (Handy): nach dem Rechnen führt er zur Übersicht statt zurück zum Rechner */
   var fest=document.querySelector('.sticky-cta a[href="#kostenrechner"]'),festT=fest&&fest.textContent;
   function fertig(ja){

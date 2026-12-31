@@ -111,6 +111,7 @@ function validate(b) {
     if (b.dsgvo_zugestimmt !== true) return 'consent_required';
     if (!nonBlank(b.name, 160) || !isEmail(b.email) || !nonBlank(b.nachricht, 2000)) return 'missing_fields';
     if (!ok('name', b.name, guard.isTest(b.email))) return 'invalid_fields';
+    if (b.telefon && (!str(b.telefon, 60) || !ok('phone', b.telefon))) return 'invalid_phone';
   } else if (b.type === 'kostenrahmen') {
     // Stand 12.10.2026: E-Mail Pflicht (schriftliche Kostenübersicht binnen zwei Werktagen), Telefon optional
     if (b.cost_dsgvo !== true) return 'consent_required';
@@ -168,9 +169,9 @@ function toRow(b) {
       typ: 'nachricht',
       vorname: i > 0 ? name.slice(0, i) : name,
       nachname: i > 0 ? name.slice(i + 1) : '',
-      email: clean(b.email)
+      email: clean(b.email), telefon: clean(b.telefon, 60)
     });
-    Object.assign(row.daten, pick(b, ['name', 'email', 'nachricht', 'dsgvo_zugestimmt']));
+    Object.assign(row.daten, pick(b, ['name', 'email', 'telefon', 'nachricht', 'dsgvo_zugestimmt']));
   } else if (b.type === 'kostenrahmen') {
     Object.assign(row, {
       typ: 'kostenrahmen', vorname: clean(b.c_vorname), nachname: clean(b.c_nachname),

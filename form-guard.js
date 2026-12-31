@@ -42,11 +42,22 @@
     return v.length >= 2 && v.length <= 80 && /^[\p{L}\p{N}][\p{L}\p{N}'’ .:-]*$/u.test(v);
   }
 
+  /* „Anna Maria Muster“ → Vorname „Anna Maria“, Nachname „Muster“ */
+  function teileName(v) {
+    var s = String(v || '').trim().replace(/\s+/g, ' '), i = s.lastIndexOf(' ');
+    return i > 0 ? { vorname: s.slice(0, i), nachname: s.slice(i + 1) } : { vorname: s, nachname: '' };
+  }
+
   var NAME_CHARS = /^[\p{L}][\p{L}'’ .-]*$/u;
   var ORT_CHARS = /^[\p{L}][\p{L}'’ .()\/-]*$/u;
   var RULES = {
     name: function (v) {
       return v.length >= 2 && v.length <= 80 && NAME_CHARS.test(v) && !gibberish(v);
+    },
+    /* Vor- und Nachname in einem Feld: jeder der beiden Teile muss für sich gültig sein */
+    fullname: function (v) {
+      var t = teileName(v);
+      return !!t.nachname && RULES.name(t.vorname) && RULES.name(t.nachname);
     },
     ort: function (v) {
       return v.length >= 2 && v.length <= 60 && ORT_CHARS.test(v) && !gibberish(v);
@@ -70,6 +81,7 @@
   var MSG = {
     name: 'Bitte prüfen Sie den Namen — er wirkt unvollständig oder zufällig.',
     name_chars: 'Bitte nur Buchstaben, Leerzeichen, Apostroph und Bindestriche verwenden.',
+    fullname: 'Bitte geben Sie Ihren Vor- und Nachnamen an.',
     ort: 'Bitte geben Sie einen gültigen Ort an.',
     plz: 'Bitte geben Sie eine fünfstellige Postleitzahl an.',
     phone: 'Bitte geben Sie eine gültige Telefonnummer an (Ziffern, + und Leerzeichen).',
@@ -94,6 +106,10 @@
       if (test && testName(v)) return '';
       if (!NAME_CHARS.test(v)) return MSG.name_chars;
     }
+    if (type === 'fullname' && test) {
+      var t = teileName(v);
+      if (testName(t.vorname) && testName(t.nachname)) return '';
+    }
     return RULES[type](v) ? '' : MSG[type];
   }
 
@@ -112,7 +128,75 @@
     return { hp: hp ? hp.value : '', fill_ms: Date.now() - T0 };
   }
 
-  var api = { check: check, gibberish: gibberish, protect: protect, meta: meta, isTest: isTest };
+  /* ---- Tippfehler in der E-Mail-Adresse (z. B. „t-online.dr“) ----
+     Nur ein Hinweis zum Antippen, nie eine Sperre: die Adresse kann ja stimmen. */
+  var DOMAINS = ['gmail.com', 'googlemail.com', 'gmx.de', 'gmx.net', 'web.de', 't-online.de', 'outlook.de', 'outlook.com',
+    'hotmail.de', 'hotmail.com', 'yahoo.de', 'yahoo.com', 'icloud.com', 'freenet.de', 'arcor.de', 'aol.com', 'posteo.de', 'mailbox.org'];
+  /* Echte Anbieter, die einem der obigen ähnlich sehen: kein Hinweis */
+  var ECHT = ['gmx.at', 'gmx.ch', 'gmx.com', 'gmx.org', 'gmx.info', 'gmx.eu', 'mail.de', 'mail.com', 'email.de', 'email.com', 'online.de',
+    'ymail.com', 'aol.de', 'live.de', 'live.com', 'me.com', 'mac.com', 'outlook.at', 'hotmail.at', 'hotmail.ch', 'yahoo.at', 'yahoo.fr', 'yahoo.it', 'hotmail.fr', 'hotmail.it', 'icloud.de'];
+  var FEST = { 'gmail.de': 'gmail.com', 'googlemail.de': 'googlemail.com' };
+  function abstand(a, b) {
+    var i, j, v2 = [], v1 = [], v0;
+    for (j = 0; j <= b.length; j++) v1[j] = j;
+    for (i = 1; i <= a.length; i++) {
+      v0 = [i];
+      for (j = 1; j <= b.length; j++) {
+        v0[j] = Math.min(v1[j] + 1, v0[j - 1] + 1, v1[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+        /* vertauschte Nachbarn („gmial“) zählen als ein Fehler */
+        if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) v0[j] = Math.min(v0[j], v2[j - 2] + 1);
+      }
+      v2 = v1; v1 = v0;
+    }
+    return v1[b.length];
+  }
+  /* Liefert die vermutlich gemeinte Adresse oder '' */
+  function emailTipp(value) {
+    var v = String(value || '').trim(), at = v.lastIndexOf('@');
+    if (at < 1) return '';
+    var dom = v.slice(at + 1).toLowerCase();
+    if (!dom || DOMAINS.indexOf(dom) !== -1 || ECHT.indexOf(dom) !== -1) return '';
+    var ziel = FEST[dom] || '';
+    for (var i = 0; !ziel && i < DOMAINS.length; i++) if (abstand(dom, DOMAINS[i]) === 1) ziel = DOMAINS[i];
+    return ziel ? v.slice(0, at + 1) + ziel : '';
+  }
+  function zeigeTipp(inp) {
+    var alt = inp.nextElementSibling;
+    if (alt && alt.classList.contains('so-tipp')) alt.parentNode.removeChild(alt);
+    var tipp = emailTipp(inp.value);
+    if (!tipp) return;
+    inp.__tippFuer = inp.value;
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'so-tipp';
+    b.setAttribute('aria-live', 'polite');
+    b.style.cssText = 'display:block;width:100%;margin:8px 0 0;padding:11px 14px;min-height:44px;border:1px solid #C99A51;border-radius:10px;background:#FFF6E6;color:#172D4C;font:600 14px/1.4 inherit;font-family:inherit;text-align:left;cursor:pointer;overflow-wrap:anywhere;';
+    b.textContent = 'Meinten Sie ' + tipp + '? Zum Übernehmen antippen.';
+    b.addEventListener('click', function () {
+      inp.value = tipp;
+      inp.dispatchEvent(new Event('input', { bubbles: true }));
+      inp.dispatchEvent(new Event('change', { bubbles: true }));
+      if (b.parentNode) b.parentNode.removeChild(b);
+      inp.focus();
+    });
+    inp.insertAdjacentElement('afterend', b);
+  }
+  if (typeof document !== 'undefined') {
+    document.addEventListener('change', function (e) {
+      var inp = e.target;
+      /* Verzögert: sonst verschiebt der Hinweis den Senden-Knopf mitten im Klick */
+      if (inp && inp.type === 'email') setTimeout(function () { if (inp.__tippFuer !== inp.value || !emailTipp(inp.value)) zeigeTipp(inp); }, 350);
+    });
+  }
+  /* Vor dem Absenden: beim ersten Mal anhalten und nachfragen; danach gilt die Adresse als bestätigt */
+  function tippVorSenden(form) {
+    var inp = form.querySelector('input[type="email"]');
+    if (!inp || !emailTipp(inp.value) || inp.__tippFuer === inp.value) return null;
+    zeigeTipp(inp);
+    return inp;
+  }
+
+  var api = { check: check, teileName: teileName, emailTipp: emailTipp, tippVorSenden: tippVorSenden, gibberish: gibberish, protect: protect, meta: meta, isTest: isTest };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; /* api/lead.js */
   else window.SOGuard = api;
 })();
